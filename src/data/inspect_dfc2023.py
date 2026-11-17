@@ -42,10 +42,23 @@ CLUSTER_RADIUS_KM = 50.0
 def find_role(path: Path) -> str:
     """Guess what a tif is from its parent folder names."""
     parts = [p.lower() for p in path.parts]
-    for role in ("height", "rgb", "sar", "merge"):
+    for role in ("height", "dsm", "rgb", "sar", "merge"):
         if role in parts:
-            return role
+            return "height" if role == "dsm" else role
     return "other"
+
+
+# Released training tiles are named SENSOR_City_lat_lon.tif,
+# e.g. GF2_Brasilia_-15.8652_-47.9337.tif. Validation tiles are P_0000.tif.
+NAME_RE = re.compile(r"^(?P<sensor>[A-Za-z0-9]+)_(?P<city>.+)_(?P<lat>-?\d+\.\d+)_(?P<lon>-?\d+\.\d+)$")
+
+
+def parse_name(path: Path) -> dict:
+    m = NAME_RE.match(path.stem)
+    if not m:
+        return {"sensor": "", "city": "", "name_lat": "", "name_lon": ""}
+    return {"sensor": m["sensor"], "city": m["city"],
+            "name_lat": float(m["lat"]), "name_lon": float(m["lon"])}
 
 
 def find_split(path: Path) -> str:
@@ -57,7 +70,7 @@ def find_split(path: Path) -> str:
 
 
 def tile_id(path: Path) -> int | None:
-    m = re.search(r"(\d+)", path.stem)
+    m = re.fullmatch(r"P_?(\d+)", path.stem)
     return int(m.group(1)) if m else None
 
 
@@ -70,7 +83,7 @@ def haversine_km(a, b) -> float:
 
 def read_tif(path: Path, with_heights: bool) -> dict:
     row = {"path": str(path), "role": find_role(path), "split": find_split(path),
-           "tile_id": tile_id(path)}
+           "tile_id": tile_id(path), **parse_name(path)}
     with rasterio.open(path) as ds:
         tags = {k: v for k, v in ds.tags().items() if k != "AREA_OR_POINT"}
         row.update(width=ds.width, height=ds.height, count=ds.count,
@@ -196,6 +209,24 @@ def main() -> None:
             print(f"  {name:>6} m: {n / tot:7.3%}")
         print(f"  max height over all tiles: {max(r['h_max'] for r in hrows):.1f} m; "
               f"min {min(r['h_min'] for r in hrows):.1f} m")
+
+    named = [r for r in hrows if r["city"]]
+    if named:
+        print("\n== Per city, from filenames (height tiles; band shares are of pixels >= 3 m) ==")
+        print(f"  {'city':<16}{'sensor':<10}{'tiles':>6}{'>=3m px':>9}"
+              + "".join(f"{b:>9}" for b in BAND_NAMES[1:]) + f"{'max m':>8}")
+        by_city = defaultdict(list)
+        for r in named:
+            by_city[r["city"]].append(r)
+        for city, rr in sorted(by_city.items(), key=lambda kv: -len(kv[1])):
+            sensors = "/".join(sorted({r["sensor"] for r in rr}))
+            tot = sum(r["n_px"] for r in rr)
+            above = sum(r["n_px"] - r["px_0-3"] for r in rr)
+            # share of non-ground pixels (>= 3 m) in each upper band
+            pos = sum(r["px_3-10"] + r["px_10-30"] + r["px_>30"] for r in rr) or 1
+            shares = "".join(f"{sum(r[f'px_{b}'] for r in rr) / pos:>9.1%}" for b in BAND_NAMES[1:])
+            print(f"  {city:<16}{sensors:<10}{len(rr):>6}{above / tot:>9.1%}{shares}"
+                  f"{max(r['h_max'] for r in rr):>8.1f}")
 
     inspect_json(jsons)
 
