@@ -1,2 +1,5 @@
 numpy
 rasterio
+matplotlib
+ipykernel
+nbconvert
