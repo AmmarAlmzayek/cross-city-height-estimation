@@ -120,6 +120,9 @@ def main() -> None:
                     r, b = vals(city, setting, subset, band), vals(city, setting, subset, band, "bias")
                     cells.append(f"{st.mean(r):.2f} / {st.mean(b):+.2f}" if r and r[0] == r[0] else "n/a")
                 md.append(f"| {city} | {setting} | " + " | ".join(cells) + " |")
+    notes = Path(RES / "notes.md")
+    if notes.exists():
+        md += ["", notes.read_text().rstrip()]
     (RES / "summary.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
