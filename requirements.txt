@@ -3,3 +3,5 @@ rasterio
 matplotlib
 ipykernel
 nbconvert
+torch
+huggingface_hub
