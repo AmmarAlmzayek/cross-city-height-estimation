@@ -99,10 +99,46 @@ Two metrics defined in the survey, to be reported in any experiment here:
         / (RMSE(source to target) - RMSE(target to target)).
   The fraction of the available gap an adaptation method closes.
 
+## Start here (for a new session)
+
+Read these before doing anything substantive:
+- docs/experiment_plan.md: the agreed experiments (split, models, E1 to E4,
+  reporting rules, order, status table). The single source of truth for
+  what to build next.
+- docs/gpu_server.md: how to reach and use the GPU server (VPN, `ssh gpu`,
+  conda env `height`, data and code on the server, remote Jupyter kernel,
+  screen for long runs, fp16 only).
+- docs/discussion_log.md: team discussion points with one-line verdicts.
+- docs/dfc2023_metadata_check.md: DFC2023 facts and per-city statistics.
+- docs/datasets.md: other datasets considered.
+- docs/survey.pdf: the final survey (21 pages).
+
+## Repo layout
+
+- src/data/dfc2023.py: list tiles by city, load RGB and nDSM, building mask.
+- src/eval/height_metrics.py: additive per-tile error sums, RMSE / MAE /
+  bias by true-height band, all pixels and building pixels.
+- src/eval/zero_shot_rs3dada.py: RS3DAda zero-shot on all tiles.
+- src/models/rs3dada/: RS3DAda model copied from SynRS3D (MIT), loader.
+- scripts/gpu_check.py, notebooks/00_gpu_check.ipynb: GPU check.
+- notebooks/01: a training sample; notebooks/02: RS3DAda results viewer.
+- results/: committed small result tables. data/ is gitignored (raw data,
+  weights in data/weights/, saved predictions in data/preds/).
+- configs/: split files and run configs go here (configs/splits/ planned).
+- Local Python: .venv (uv); Jupyter kernel "Python (cross-city-height)".
+
+## Results so far
+
+- RS3DAda zero-shot (direct transfer, no DFC2023 labels), all 1773 tiles:
+  pixel RMSE 8.45 m, building-pixel RMSE 13.21 m, building bias -7.30 m.
+  Error follows city height: SanDiego 2.99 m, Brasilia 3.11 m, NewYork
+  16.35 m; above 30 m the RMSE is about 30 m in every city. Model finds
+  buildings but compresses heights (regression to the mean).
+
 ## The project
 
-Two candidate directions, not yet settled. The early experiments are meant
-to decide between them on evidence.
+Decided (2026-11-24): direction 1 as the core with a slice of direction 2,
+run as the experiments in docs/experiment_plan.md.
 
 Direction 1, leave-city-out benchmark (gaps G1, G7). DFC2023 is a
 multi-city satellite collection labelled by one process (nDSMs from
@@ -119,34 +155,27 @@ Direction 2, long-tail models under shift (gaps G2, G3). Cross height heads
 split, and report height-band RMSE and signed bias before and after a change
 of city.
 
-Current plan is direction 1 as the core with a slice of direction 2 inside
-it: split DFC2023 by city, run models across the split, report error by
-height band.
+## Next steps
 
-## Next steps, in order
+Follow the order in docs/experiment_plan.md and update its status table as
+items finish. Next up: write the split files (configs/splits/), then the
+U-Net training code, then E1 and E2 for U-Net (first gamma). If gamma is near
+1, transfer within DFC2023 is easy and the direction needs rethinking.
 
-1. Done. DFC2023 carries per-city information (city and lat/lon in each
-   training filename, georeferenced tiles). Per-city height distributions
-   are in docs/dfc2023_metadata_check.md.
-2. Get one model with public code running in-domain on a few DFC2023 cities
-   and roughly reproduce its published number. HTC-DC Net has public code
-   (no weights); no public code was found for Depth2Elevation. Already done
-   as a reference point: RS3DAda (SynRS3D) zero-shot on all 11 cities, a
-   direct-transfer result (results/rs3dada_zero_shot/).
-3. First real experiment: train on some cities, test on held-out ones,
-   compute gamma. If gamma is near 3 the effect is real; if near 1, transfer
-   within DFC2023 is easy and the direction needs rethinking.
-4. Bucket test pixels by true height (0-3, 3-10, 10-30, above 30 m) and
-   report error per bucket, before and after the city change. Cheap once
-   step 3 runs, and it probes direction 2.
-
-Sequenced so the cheap checks can kill the plan before the expensive ones.
+Decisions already made, do not reopen without new evidence:
+- Compare methods under our own protocol; do not rank against numbers from
+  other papers (HeightCLIP, THE Benchmark, BuildMamba).
+- Training runs on the AUS lab GPU server (docs/gpu_server.md), not the Mac.
+- HTC-DC Net and Depth2Elevation code are not used (old PyTorch3D
+  dependency; no public code). The BINS model is our own AdaBins-style head
+  and must not be called HTC-DC Net.
 
 ## Open questions
 
-- Where training will run. Local GPU or the AUS cluster. Not yet decided,
-  and it changes the setup.
 - Whether the repo is solo or shared with the two teammates.
+- Two survey fixes found while reading sources (docs/discussion_log.md,
+  points 5 and 7): THE Benchmark's 17.6 m Atlanta figure comes from an
+  impossible MAE > RMSE row, and HeightCLIP's Vaihingen input is not RGB.
 
 ## Terms used throughout
 
