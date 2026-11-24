@@ -124,6 +124,8 @@ target-label adaptation if target labels are used.
 | DFC2023 per-city metadata check | Done (docs/dfc2023_metadata_check.md) |
 | RS3D zero-shot on all 1773 tiles | Done (results/rs3dada_zero_shot/) |
 | GPU server set up | Done (docs/gpu_server.md) |
-| Split files | Not started |
-| UNET / BINS / DAV2 training code | Not started |
-| E1 / E2 / E3 / E4 | Not started |
+| Split files | Done (configs/splits/, src/data/make_splits.py) |
+| UNET / BINS / DAV2 training code | UNET done (src/train.py); BINS, DAV2 not started |
+| E1 / E2 | UNET done, 2 seeds each (results/e1e2/summary.md); RS3D re-scored on test halves; DAV2, BINS not started |
+| E3 | Not started |
+| E4 | UNET and RS3D bands in results/e1e2/summary.md |

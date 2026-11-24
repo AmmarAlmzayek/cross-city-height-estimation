@@ -135,6 +135,16 @@ Read these before doing anything substantive:
   16.35 m; above 30 m the RMSE is about 30 m in every city. Model finds
   buildings but compresses heights (regression to the mean).
 
+- UNET E1 / E2 on the target test halves (results/e1e2/summary.md, 2 seeds
+  each, ResNet-34 U-Net, L1, 5000 steps). Pixel RMSE E1 / E2 / gamma:
+  NewYork 14.72 / 22.99 / 1.56, Barcelona 8.41 / 11.08 / 1.32,
+  Rio 10.66 / 9.48 / 0.89, SanDiego 1.97 / 2.42 / 1.23,
+  Brasilia 1.53 / 3.88 / 2.54. RS3DAda on the same halves: 17.15, 12.79,
+  8.50, 2.58, 3.30. Caveats: the NewYork E2 model predicts about 0 m
+  everywhere (low-contrast imagery), so its gamma understates the failure;
+  Rio gamma < 1 because its two halves differ and 36 local tiles are few.
+  Gamma is clearly above 1 in 4 of 5 cities, so the direction holds.
+
 ## The project
 
 Decided (2026-11-24): direction 1 as the core with a slice of direction 2,
@@ -158,9 +168,10 @@ of city.
 ## Next steps
 
 Follow the order in docs/experiment_plan.md and update its status table as
-items finish. Next up: write the split files (configs/splits/), then the
-U-Net training code, then E1 and E2 for U-Net (first gamma). If gamma is near
-1, transfer within DFC2023 is easy and the direction needs rethinking.
+items finish. Split files, UNET code and UNET E1/E2 are
+done. Next up: DAV2 E1/E2, then BINS, then E3. Consider a contrast
+normalisation or colour augmentation check for the NewYork collapse, applied
+to every model alike.
 
 Decisions already made, do not reopen without new evidence:
 - Compare methods under our own protocol; do not rank against numbers from
