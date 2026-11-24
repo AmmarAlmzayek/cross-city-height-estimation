@@ -31,7 +31,7 @@ import warnings
 
 warnings.filterwarnings("ignore", category=NotGeoreferencedWarning)
 
-# Height bands from CLAUDE.md / survey Section XI, in metres.
+# Height bands from CLAUDE.md / survey Section X-B (gap G3), in metres.
 BANDS = [(0, 3), (3, 10), (10, 30), (30, math.inf)]
 BAND_NAMES = ["0-3", "3-10", "10-30", ">30"]
 COCO_IMAGE_KEYS = {"id", "file_name", "width", "height", "license",

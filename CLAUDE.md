@@ -16,41 +16,81 @@ substantive. Everything below is a summary of it.
 Title: Cross-City Generalization and Transfer Learning for Building-Height
 Estimation from Optical Remote-Sensing Imagery: A Survey
 
-It reviews 56 papers on predicting building height from a single optical
-satellite or aerial image, and asks what stops those models working in a
-city they were not trained on.
+It reviews 58 core papers (available by November 2026) on predicting
+building height from a single optical satellite or aerial image, and asks
+how much the literature actually knows about moving a model to a city it
+was not trained on.
+
+Thesis: comparable cross-city evaluation, rather than another architecture,
+is the main unmet need.
 
 Two-axis taxonomy, every paper gets one label on each axis:
 
 Axis M, what the model outputs:
-- M1 continuous dense regression, one height value per pixel (30 papers)
-- M2 distribution-aware, pixels sorted into height bands or ordinal classes,
-  built to stop the model underestimating rare tall buildings (14)
+- M1 continuous dense regression, one height value per pixel (31 papers)
+- M2 distribution-aware, pixels sorted into height bins, levels or ordinal
+  classes, or balanced regression, built to stop the model underestimating
+  rare tall buildings (15)
 - M3 instance and offset, one height per building, or height derived from
   the roof-to-footprint displacement in an angled view (8)
-- M4 geometric, height from a shadow or view-angle formula (4)
+- M4 geometric, height from a shadow or side-wall formula (4)
 
 Axis T, where knowledge beyond in-domain labels comes from:
-- T1 pretrained depth or foundation prior (5)
+- T1 pretrained depth or vision-language prior (5)
 - T2 synthetic-to-real (4)
 - T3 unsupervised domain adaptation, unlabelled target images (2)
 - T4 unlabelled or unpaired data (3)
-- T5 cheaper or fewer target labels (4)
-- T0 none (38)
+- T5 cheaper height supervision (4)
+- T0 none (40)
 
 ## Key findings the project follows from
 
-- Only 11 of 56 papers test on a held-out city, dataset or resolution.
-  10 of those 11 are papers whose method is itself a transfer method.
-- The transfer gap is large where measured: Potsdam to Vaihingen triples
-  RMSE, 2.032 m in-domain against 6.564 m transferred.
-- Results cannot be pooled. Only two source-target settings appear in more
-  than one paper, and three of those come from one research group.
-- Reported numbers are not comparable even within one dataset. Four papers
-  report relative error on Vaihingen from 0.185 to 0.314.
-- Gap G2: no M2 paper has ever been combined with T2 or T3. The models built
-  for the long tail have never met the methods built for transfer.
-- Gap G3: no paper reports error by height band after a change of city.
+- Only 20 of 58 papers report a held-out test (a city, dataset or
+  resolution that gave no height labels to training): 17 direct transfer,
+  3 adaptation with unlabelled target images, 4 with some target labels
+  (rows overlap). 33 papers have no held-out test. 12 of the 18 papers with
+  a transfer strategy test held-out, against 8 of the 40 without one.
+- The share with a held-out test has barely moved: 33% up to 2022, 33% in
+  2023-2024, 37% from 2025 on.
+- The transfer gap is large where measured, but not stable across studies.
+  Potsdam to Vaihingen, the only setting reused by independent groups, gives
+  gamma 3.2 in Zhao et al. (2.032 m in-domain, 6.564 m transferred) and 1.72
+  in Amirkolaee and Arefi (2.871 m, 4.930 m).
+- Results cannot be pooled. Five source-target settings recur, but four are
+  reused only by the same authors. 8 of the 20 held-out tests come from one
+  research group.
+- Under controlled comparisons the target city changes the error more than
+  the network: on held-out GBH cities the same U-Net goes from 3.58 m (Los
+  Angeles) to 10.20 m (Sao Paulo), while networks differ by at most 2.9 m
+  within one city. Fine-tuned depth foundation models come within 0.16 m of
+  the best height-specific network in-domain.
+- Reported numbers are not comparable even within one dataset. At least six
+  papers report relative error on Vaihingen, from 0.185 to 1.163.
+- Gap G2: distribution-aware (M2) models have not been the primary design of
+  any synthetic-transfer or UDA study. TSE-Net applies an M2 design to a
+  synthetic-to-real direction, but its gains reverse in other directions, so
+  the question is open: which height heads and transfer mechanisms work
+  together under matched conditions.
+- Gap G3: errors by height band on unseen cities are almost never reported.
+  Only LRE plots errors by height range on held-out cities (two GBH cities).
+  The survey asks for height-band RMSE and signed bias before and after
+  transfer.
+
+Reporting checklist from the survey (Table XIII, with Section X-B), to
+follow in every experiment here:
+- Training and test cities, with spatial buffers between them.
+- Target images and labels used during learning. Direct transfer, adaptation
+  with unlabelled target images and adaptation with target labels are
+  reported separately, never ranked together.
+- Sensor, GSD and reference-height source.
+- Metric formula, units, mask and aggregation. Pixel, building-pixel and
+  instance errors kept separate.
+- In-domain, transferred and adapted results, so gamma and rho can be
+  computed.
+- Height-band errors (0-3, 3-10, 10-30, above 30 m), signed bias per band,
+  share of target heights outside a learned bin range, and run-to-run
+  variation.
+- Code, weights and split files.
 
 Two metrics defined in the survey, to be reported in any experiment here:
 - gamma = RMSE(source to target) / RMSE(target to target).
@@ -64,14 +104,20 @@ Two metrics defined in the survey, to be reported in any experiment here:
 Two candidate directions, not yet settled. The early experiments are meant
 to decide between them on evidence.
 
-Direction 1, leave-city-out benchmark. DFC2023 contains 17 cities labelled
-by a single process (nDSMs from Gaofen-7 and WorldView stereo, about 2 m
-GSD). Five papers in the corpus use it and none splits it by city. Train on
-some cities, test on the held-out ones, report gamma and rho.
+Direction 1, leave-city-out benchmark (gaps G1, G7). DFC2023 is a
+multi-city satellite collection labelled by one process (nDSMs from
+satellite stereo, Gaofen-7 and WorldView, about 2 m GSD). Five papers in the
+corpus use it and none makes explicit use of its city structure; Chen et al.
+report Brasilia, New Delhi, Sao Luis and Rio subsets, but not as a
+city-disjoint split. The public Track 2 release has 1773 labelled tiles
+from 11 cities, with the city in each filename (see
+docs/dfc2023_metadata_check.md). Train on some cities, test on the held-out
+ones, report gamma and rho.
 
-Direction 2, long-tail models under shift. Give an M2 (bin-based) model a
-transfer strategy and report error by height band, before and after a change
-of city. Addresses gaps G2 and G3.
+Direction 2, long-tail models under shift (gaps G2, G3). Cross height heads
+(continuous M1 against bin-based M2) with transfer settings on the same
+split, and report height-band RMSE and signed bias before and after a change
+of city.
 
 Current plan is direction 1 as the core with a slice of direction 2 inside
 it: split DFC2023 by city, run models across the split, report error by
@@ -79,12 +125,14 @@ height band.
 
 ## Next steps, in order
 
-1. Download DFC2023 and check whether the public release carries per-city
-   metadata. Everything rests on this. Also pull the height distribution per
-   city, which decides what a meaningful split looks like.
+1. Done. DFC2023 carries per-city information (city and lat/lon in each
+   training filename, georeferenced tiles). Per-city height distributions
+   are in docs/dfc2023_metadata_check.md.
 2. Get one model with public code running in-domain on a few DFC2023 cities
-   and roughly reproduce its published number. Candidates from the corpus:
-   Depth2Elevation, HTC-DC Net.
+   and roughly reproduce its published number. HTC-DC Net has public code
+   (no weights); no public code was found for Depth2Elevation. Already done
+   as a reference point: RS3DAda (SynRS3D) zero-shot on all 11 cities, a
+   direct-transfer result (results/rs3dada_zero_shot/).
 3. First real experiment: train on some cities, test on held-out ones,
    compute gamma. If gamma is near 3 the effect is real; if near 1, transfer
    within DFC2023 is easy and the direction needs rethinking.
@@ -98,7 +146,6 @@ Sequenced so the cheap checks can kill the plan before the expensive ones.
 
 - Where training will run. Local GPU or the AUS cluster. Not yet decided,
   and it changes the setup.
-- Whether DFC2023 per-city metadata is actually in the public release.
 - Whether the repo is solo or shared with the two teammates.
 
 ## Terms used throughout
