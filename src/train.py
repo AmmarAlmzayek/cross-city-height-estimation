@@ -1,4 +1,8 @@
-"""Train a height regressor (UNET: U-Net, ImageNet encoder, L1 on raw metres).
+"""Train a height regressor on raw metres with L1.
+
+Models: UNET (U-Net, ImageNet ResNet-34 encoder, M1) and DAV2 (Depth Anything
+V2 Base fine-tuned, T1; backbone at --backbone-lr-factor times the head's
+learning rate, src/models/dav2.py).
 
 Recipe (docs/experiment_plan.md): RGB input, L1 loss on raw nDSM heights,
 fp16 autocast with GradScaler (the RTX 4000 has no fast bf16), AdamW,
@@ -32,9 +36,18 @@ from torch.utils.data import DataLoader
 from src.data.dataset import TileDataset, read_split
 
 
-def build_model(encoder: str = "resnet34", pretrained: bool = True) -> torch.nn.Module:
+def build_model(encoder: str = "resnet34", pretrained: bool = True, model: str = "unet") -> torch.nn.Module:
+    if model == "dav2":
+        from src.models.dav2 import DAV2
+        return DAV2(pretrained=pretrained)
     return smp.Unet(encoder, encoder_weights="imagenet" if pretrained else None,
                     in_channels=3, classes=1)
+
+
+def param_groups(model: torch.nn.Module, args) -> list[dict] | object:
+    if hasattr(model, "param_groups"):
+        return model.param_groups(args.lr, args.backbone_lr_factor)
+    return model.parameters()
 
 
 def seed_all(seed: int) -> None:
@@ -71,7 +84,10 @@ def main() -> None:
     ap.add_argument("--name", required=True)
     ap.add_argument("--train", nargs="+", required=True, help="split file(s)")
     ap.add_argument("--val", nargs="*", default=[])
-    ap.add_argument("--encoder", default="resnet34")
+    ap.add_argument("--model", choices=["unet", "dav2"], default="unet")
+    ap.add_argument("--encoder", default="resnet34", help="UNET encoder")
+    ap.add_argument("--backbone-lr-factor", type=float, default=0.1, help="DAV2 backbone lr = lr * factor")
+    ap.add_argument("--accum", type=int, default=1, help="gradient accumulation steps (effective batch bs*accum)")
     ap.add_argument("--steps", type=int, default=5000)
     ap.add_argument("--warmup", type=int, default=200)
     ap.add_argument("--bs", type=int, default=8)
@@ -92,7 +108,7 @@ def main() -> None:
     train_names = read_split(*args.train)
     val_names = read_split(*args.val) if args.val else []
     cfg = {**vars(args), "runs": str(args.runs), "n_train": len(train_names), "n_val": len(val_names),
-           "model": "UNET", "loss": "L1 raw metres", "precision": "fp16 autocast + GradScaler"}
+           "model_code": args.model.upper(), "loss": "L1 raw metres", "precision": "fp16 autocast + GradScaler"}
     (out / "config.json").write_text(json.dumps(cfg, indent=2))
     log = (out / "log.txt").open("w")
 
@@ -109,27 +125,31 @@ def main() -> None:
     val_loader = (DataLoader(TileDataset(val_names), batch_size=args.bs, num_workers=args.workers)
                   if val_names else None)
 
-    model = build_model(args.encoder).to(dev)
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.wd)
+    model = build_model(args.encoder, model=args.model).to(dev)
+    opt = torch.optim.AdamW(param_groups(model, args), lr=args.lr, weight_decay=args.wd)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: (s + 1) / args.warmup if s < args.warmup
         else 0.5 * (1 + math.cos(math.pi * (s - args.warmup) / max(1, args.steps - args.warmup))))
     scaler = torch.amp.GradScaler("cuda")
 
-    step, t0, run_loss = 0, time.time(), 0.0
+    step, micro, t0, run_loss = 0, 0, time.time(), 0.0
+    opt.zero_grad(set_to_none=True)
     while step < args.steps:
         for x, y in loader:
             x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
             with torch.autocast("cuda", dtype=torch.float16):
                 p = model(x)
             loss = torch.nn.functional.l1_loss(p.float(), y)
-            opt.zero_grad(set_to_none=True)
-            scaler.scale(loss).backward()
+            scaler.scale(loss / args.accum).backward()
+            run_loss += loss.item() / args.accum
+            micro += 1
+            if micro % args.accum:
+                continue
             scaler.step(opt)
             scaler.update()
+            opt.zero_grad(set_to_none=True)
             sched.step()
             step += 1
-            run_loss += loss.item()
             if step % args.log_every == 0:
                 el = time.time() - t0
                 say(f"step {step}/{args.steps}  L1 {run_loss / args.log_every:.3f}  "

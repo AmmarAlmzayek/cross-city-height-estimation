@@ -41,7 +41,7 @@ def main() -> None:
 
     dev = torch.device("cuda")
     ck = torch.load(args.run / "last.pt", map_location=dev, weights_only=False)  # own checkpoints
-    model = build_model(ck["config"]["encoder"], pretrained=False).to(dev).eval()
+    model = build_model(ck["config"]["encoder"], pretrained=False, model=ck["config"].get("model", "unet")).to(dev).eval()
     model.load_state_dict(ck["model"])
 
     out = args.out / args.run.name
