@@ -145,6 +145,14 @@ Read these before doing anything substantive:
   Rio gamma < 1 because its two halves differ and 36 local tiles are few.
   Gamma is clearly above 1 in 4 of 5 cities, so the direction holds.
 
+- DAV2 E1 / E2 (Depth Anything V2 Base fine-tuned, same recipe, 2 seeds).
+  Pixel RMSE E1 / E2 / gamma: NewYork 13.16 / 18.10 / 1.38, Barcelona
+  6.67 / 8.55 / 1.28, Rio 7.85 / 7.61 / 0.97, SanDiego 1.92 / 2.09 / 1.09,
+  Brasilia 1.42 / 1.90 / 1.34. Better than UNET everywhere, smaller gamma in
+  4 of 5 cities, no NewYork collapse (RS3DAda still slightly better there).
+  Above 30 m transfer still doubles the underestimate (NewYork bias -20.5 to
+  -37.2 m). DAV2 has 4x UNET's parameters; capacity is not controlled.
+
 ## The project
 
 Decided (2026-11-24): direction 1 as the core with a slice of direction 2,
@@ -168,8 +176,8 @@ of city.
 ## Next steps
 
 Follow the order in docs/experiment_plan.md and update its status table as
-items finish. Split files, UNET code and UNET E1/E2 are
-done. Next up: DAV2 E1/E2, then BINS, then E3. Consider a contrast
+items finish. Split files, UNET and DAV2 code, and UNET and
+DAV2 E1/E2 are done. Next up: BINS, then E3. Consider a contrast
 normalisation or colour augmentation check for the NewYork collapse, applied
 to every model alike.
 
