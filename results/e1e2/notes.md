@@ -1,4 +1,4 @@
-## Notes on reading these numbers (2026-11-24)
+## Notes on reading these numbers (UNET 2026-11-24, DAV2 2026-11-25)
 
 - NewYork E2 is a collapse, not a degraded estimate: both source seeds predict
   about 0 m everywhere on the NewYork test half (mean prediction 0.01 m, 0.1% of
@@ -17,3 +17,19 @@
   overpredicting ground (0-3 m bias +1.09 m) on low-rise blocks.
 - Tall buildings: above 30 m every setting underestimates heavily (bias -8 to
   -49 m); the change of city roughly doubles that bias in NewYork and Barcelona.
+
+- DAV2 (Depth Anything V2 Base, fine-tuned) beats UNET in every target city,
+  both in-domain (E1) and transferred (E2), and has the smaller gamma in 4 of 5
+  cities (Brasilia 1.34 vs 2.54, NewYork 1.38 vs 1.56, SanDiego 1.09 vs 1.23,
+  Barcelona 1.28 vs 1.32; Rio about 1 for both). So in this setup the
+  foundation-model parity seen in-domain by HeightCLIP survives a change of
+  city, and the pretrained prior shrinks but does not close the gap. Caveat:
+  DAV2 has about 4x the parameters of UNET (97M vs 24M); capacity is not
+  controlled.
+- DAV2 does not collapse on NewYork (E2 18.10 m, below the 22.99 m all-zero
+  error), but RS3DAda zero-shot is still slightly better there (17.15 m).
+  DAV2 E2 beats RS3DAda in the other four cities.
+- Tall buildings stay the weak point under transfer for both trained models:
+  above 30 m the DAV2 bias goes from -20.5 m (E1) to -37.2 m (E2) in NewYork and
+  from -5.8 to -11.6 m in Barcelona (all pixels). The depth prior does not fix
+  the long tail after a change of city (gap G3).
