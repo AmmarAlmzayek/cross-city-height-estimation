@@ -3,7 +3,7 @@
 # from the project root, one job at a time:
 #   screen -dmS e1e2 bash -c "bash scripts/run_e1e2.sh > logs/e1e2.log 2>&1"
 # Optional env: STEPS (default 5000), SEEDS_E1 (default "0"), SEEDS_E2 (default "0 1"),
-# MODEL (unet or dav2, default unet). UNET runs are named e1_*/e2_*, other
+# MODEL (unet, dav2 or bins, default unet). UNET runs are named e1_*/e2_*, other
 # models get a prefix, e.g. dav2_e1_NewYork_s0.
 set -euo pipefail
 PY=~/miniforge3/envs/height/bin/python
@@ -15,6 +15,7 @@ S=configs/splits
 MODEL=${MODEL:-unet}
 case $MODEL in
   unet) PREFIX=""; ARGS="" ;;
+  bins) PREFIX="bins_"; ARGS="--model bins" ;;
   dav2) PREFIX="dav2_"; ARGS="--model dav2 --lr 5e-5 --backbone-lr-factor 0.1 --bs 4 --accum 2" ;;
   *) echo "unknown MODEL $MODEL"; exit 1 ;;
 esac

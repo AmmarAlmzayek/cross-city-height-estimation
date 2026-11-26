@@ -1,8 +1,9 @@
 """Train a height regressor on raw metres with L1.
 
-Models: UNET (U-Net, ImageNet ResNet-34 encoder, M1) and DAV2 (Depth Anything
+Models: UNET (U-Net, ImageNet ResNet-34 encoder, M1), DAV2 (Depth Anything
 V2 Base fine-tuned, T1; backbone at --backbone-lr-factor times the head's
-learning rate, src/models/dav2.py).
+learning rate, src/models/dav2.py) and BINS (the UNET backbone with an
+AdaBins-style bin head, M2, src/models/bins.py; adds its chamfer loss).
 
 Recipe (docs/experiment_plan.md): RGB input, L1 loss on raw nDSM heights,
 fp16 autocast with GradScaler (the RTX 4000 has no fast bf16), AdamW,
@@ -37,6 +38,9 @@ from src.data.dataset import TileDataset, read_split
 
 
 def build_model(encoder: str = "resnet34", pretrained: bool = True, model: str = "unet") -> torch.nn.Module:
+    if model == "bins":
+        from src.models.bins import BINS
+        return BINS(encoder, pretrained=pretrained)
     if model == "dav2":
         from src.models.dav2 import DAV2
         return DAV2(pretrained=pretrained)
@@ -84,7 +88,7 @@ def main() -> None:
     ap.add_argument("--name", required=True)
     ap.add_argument("--train", nargs="+", required=True, help="split file(s)")
     ap.add_argument("--val", nargs="*", default=[])
-    ap.add_argument("--model", choices=["unet", "dav2"], default="unet")
+    ap.add_argument("--model", choices=["unet", "dav2", "bins"], default="unet")
     ap.add_argument("--encoder", default="resnet34", help="UNET encoder")
     ap.add_argument("--backbone-lr-factor", type=float, default=0.1, help="DAV2 backbone lr = lr * factor")
     ap.add_argument("--accum", type=int, default=1, help="gradient accumulation steps (effective batch bs*accum)")
@@ -140,6 +144,8 @@ def main() -> None:
             with torch.autocast("cuda", dtype=torch.float16):
                 p = model(x)
             loss = torch.nn.functional.l1_loss(p.float(), y)
+            if hasattr(model, "aux_loss"):
+                loss = loss + model.aux_loss(y)
             scaler.scale(loss / args.accum).backward()
             run_loss += loss.item() / args.accum
             micro += 1

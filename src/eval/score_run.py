@@ -7,6 +7,9 @@ Usage (from the project root, on the GPU server):
 Writes results/e1e2/<run name>/tiles.csv (one row per tile: city plus the
 n / sum err / sum |err| / sum err^2 per subset and height band, see
 src/eval/height_metrics.py). Predictions are clamped at 0 m. No TTA.
+For bin models (BINS) it also counts, per subset, the pixels whose true
+height lies above the tile's top bin centre (column "<subset>|oor"), so the
+share of target heights outside the learned range can be reported.
 """
 
 from __future__ import annotations
@@ -29,7 +32,9 @@ def predict(model, rgb: np.ndarray, dev) -> np.ndarray:
     x = to_input(rgb)[None].to(dev)
     with torch.autocast("cuda", dtype=torch.float16):
         p = model(x)
-    return p.float().clamp_min(0)[0, 0].cpu().numpy()
+    top = getattr(model, "last_centres", None)
+    top = None if top is None else float(top[0].max())
+    return p.float().clamp_min(0)[0, 0].cpu().numpy(), top
 
 
 def main() -> None:
@@ -50,9 +55,14 @@ def main() -> None:
     rows = []
     for n in names:
         rgb, true = load_rgb(n), load_ndsm(n)
-        pred = predict(model, rgb, dev)
+        pred, top = predict(model, rgb, dev)
         masks = {"px": np.ones_like(true, bool), "bldg": building_mask(n, true.shape)}
-        rows.append({"tile": n, "city": city_of(n), **tile_sums(pred, true, masks)})
+        row = {"tile": n, "city": city_of(n), **tile_sums(pred, true, masks)}
+        if top is not None:
+            row["top_centre"] = top
+            for k, m in masks.items():
+                row[f"{k}|oor"] = int((m & (true > top)).sum())
+        rows.append(row)
     with (out / "tiles.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

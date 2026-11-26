@@ -37,7 +37,7 @@ def load(path: Path) -> list[dict]:
         return [{k: (v if k in ("tile", "city") else float(v)) for k, v in r.items()} for r in csv.DictReader(f)]
 
 
-MODELS = ["UNET", "DAV2"]  # trained by us; run dirs e1_*/e2_* (UNET) or <model>_e1_* etc.
+MODELS = ["UNET", "DAV2", "BINS"]  # trained by us; run dirs e1_*/e2_* (UNET) or <model>_e1_* etc.
 
 
 def main() -> None:
@@ -52,6 +52,7 @@ def main() -> None:
 
     long_rows = []
     stats: dict[tuple[str, str, str, str, str], dict] = {}  # (city, setting, seed, subset, band)
+    oor: dict[tuple[str, str, str, str], float] = {}  # (city, setting, seed, subset) -> share above top bin
     for city in TARGETS:
         test = set(read_split(SPLITS / f"{city}_test.txt"))
         groups = {k: [r for r in v if r["tile"] in test] for k, v in runs.items()}
@@ -60,6 +61,10 @@ def main() -> None:
             if not rows:
                 continue
             assert len(rows) == len(test), (city, setting, seed, len(rows), len(test))
+            if "px|oor" in rows[0]:
+                for subset in ("px", "bldg"):
+                    n_all = sum(r[f"{subset}|all|n"] for r in rows)
+                    oor[(city, setting, seed, subset)] = sum(r[f"{subset}|oor"] for r in rows) / max(n_all, 1)
             for subset in ("px", "bldg"):
                 for band in BANDS:
                     s = summarise(rows, subset, band)
@@ -90,8 +95,9 @@ def main() -> None:
           "target's local-train and test halves). E1 = model trained on the target's local-train",
           "half (target labels). E2 = model trained on the six source cities, no target data",
           "(direct transfer). UNET = U-Net, ImageNet ResNet-34 encoder (M1). DAV2 = Depth",
-          "Anything V2 Base fine-tuned (T1). Both: L1 on raw metres, 5000 steps of effective",
-          "batch 8, fp16. RS3D = RS3DAda released weights, zero-shot (synthetic source plus",
+          "Anything V2 Base fine-tuned (T1). BINS = the UNET backbone with an AdaBins-style head",
+          "(128 adaptive bins over 0-200 m, expected value, plus chamfer loss; M2). All: L1 on",
+          "raw metres, 5000 steps of effective batch 8, fp16. RS3D = RS3DAda released weights, zero-shot (synthetic source plus",
           "UDA to other real datasets, no DFC2023 data). SuperView-1 / Gaofen-2 RGB at 0.5 m,",
           "reference nDSM from DFC2023. RMSE, MAE and bias in metres, pooled over pixels of the",
           "test half; bias = mean(pred - true). px = all pixels, bldg = inside COCO building",
@@ -114,6 +120,18 @@ def main() -> None:
                     g = "n/a"
                 md.append(f"| {city} | {n} | {subset} | {model} | {fmt(e1)} | {fmt(e2)} | {g} |")
             md.append(f"| {city} | {n} | {subset} | RS3D | n/a | {fmt(vals(city, 'RS3D', subset, 'all'))} | n/a |")
+
+    if oor:
+        md += ["", "## BINS: share of target pixels above the tile's top bin centre", "",
+               "Pixels whose true height exceeds the highest bin centre the model chose for that tile;",
+               "a bin head cannot predict them. Seed means, in percent.", "",
+               "| City | subset | " + " | ".join(sorted({k[1] for k in oor})) + " |",
+               "|---|---|" + "---|" * len({k[1] for k in oor})]
+        for city in TARGETS:
+            for subset in ("px", "bldg"):
+                cells = [st.mean([v for (c, s_, _, sb), v in oor.items() if c == city and s_ == setting and sb == subset] or [float("nan")])
+                         for setting in sorted({k[1] for k in oor})]
+                md.append(f"| {city} | {subset} | " + " | ".join(f"{100 * x:.3f}%" for x in cells) + " |")
 
     settings = [f"{m} {e}" for m in models for e in ("E1", "E2")] + ["RS3D"]
     for subset, label in (("px", "all pixels"), ("bldg", "building pixels")):
