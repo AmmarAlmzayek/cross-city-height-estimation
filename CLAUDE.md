@@ -153,6 +153,14 @@ Read these before doing anything substantive:
   Above 30 m transfer still doubles the underestimate (NewYork bias -20.5 to
   -37.2 m). DAV2 has 4x UNET's parameters; capacity is not controlled.
 
+- BINS E1 / E2 (UNET backbone, AdaBins-style 128-bin head, 2 seeds).
+  Pixel RMSE E1 / E2 / gamma: NewYork 14.81 / 22.88 / 1.54, Barcelona
+  8.28 / 10.33 / 1.25, Rio 11.80 / 11.20 / 0.95, SanDiego 1.95 / 2.40 / 1.23,
+  Brasilia 1.58 / 5.36 / 3.40 (source seeds 4.04 and 6.68). No better than
+  UNET, same NewYork collapse and same tall-building bias; under 0.07% of
+  target pixels lie above the top bin, so range is not the limit. A bin head
+  alone does not fix the long tail under city shift (G2); DAV2 does more.
+
 ## The project
 
 Decided (2026-11-24): direction 1 as the core with a slice of direction 2,
@@ -176,8 +184,8 @@ of city.
 ## Next steps
 
 Follow the order in docs/experiment_plan.md and update its status table as
-items finish. Split files, UNET and DAV2 code, and UNET and
-DAV2 E1/E2 are done. Next up: BINS, then E3. Consider a contrast
+items finish. Split files, model code and E1/E2 for UNET,
+DAV2 and BINS are done. Next up: E3 few-shot (UNET and DAV2). Consider a contrast
 normalisation or colour augmentation check for the NewYork collapse, applied
 to every model alike.
 

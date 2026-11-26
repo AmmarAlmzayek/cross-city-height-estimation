@@ -125,7 +125,7 @@ target-label adaptation if target labels are used.
 | RS3D zero-shot on all 1773 tiles | Done (results/rs3dada_zero_shot/) |
 | GPU server set up | Done (docs/gpu_server.md) |
 | Split files | Done (configs/splits/, src/data/make_splits.py) |
-| UNET / BINS / DAV2 training code | UNET and DAV2 done (src/train.py, src/models/dav2.py); BINS not started |
-| E1 / E2 | UNET and DAV2 done, 2 seeds each (results/e1e2/summary.md); RS3D re-scored on test halves; BINS not started |
+| UNET / BINS / DAV2 training code | Done (src/train.py, src/models/dav2.py, src/models/bins.py) |
+| E1 / E2 | UNET, DAV2 and BINS done, 2 seeds each (results/e1e2/summary.md); RS3D re-scored on test halves |
 | E3 | Not started |
-| E4 | UNET, DAV2 and RS3D bands in results/e1e2/summary.md |
+| E4 | UNET, DAV2, BINS and RS3D bands, BINS out-of-range share, in results/e1e2/summary.md |
