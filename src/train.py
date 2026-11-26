@@ -17,6 +17,9 @@ Usage (from the project root):
   python -m src.train --name e2_source_s0 --train configs/splits/source_train.txt \
       --val configs/splits/source_val.txt --seed 0
 
+E3 few-shot: --init runs/e2_source_s0/last.pt fine-tunes the source model
+(src/data/make_fewshot.py, scripts/run_e3.sh).
+
 Writes runs/<name>/{config.json, log.txt, last.pt}.
 """
 
@@ -102,6 +105,8 @@ def main() -> None:
     ap.add_argument("--log-every", type=int, default=100)
     ap.add_argument("--val-every", type=int, default=1000)
     ap.add_argument("--runs", type=Path, default=Path("runs"))
+    ap.add_argument("--init", type=Path, default=None,
+                    help="start from this checkpoint's weights (E3 few-shot: the E2 source model)")
     args = ap.parse_args()
 
     out = args.runs / args.name
@@ -111,7 +116,7 @@ def main() -> None:
 
     train_names = read_split(*args.train)
     val_names = read_split(*args.val) if args.val else []
-    cfg = {**vars(args), "runs": str(args.runs), "n_train": len(train_names), "n_val": len(val_names),
+    cfg = {**vars(args), "runs": str(args.runs), "init": str(args.init) if args.init else None, "n_train": len(train_names), "n_val": len(val_names),
            "model_code": args.model.upper(), "loss": "L1 raw metres", "precision": "fp16 autocast + GradScaler"}
     (out / "config.json").write_text(json.dumps(cfg, indent=2))
     log = (out / "log.txt").open("w")
@@ -129,7 +134,10 @@ def main() -> None:
     val_loader = (DataLoader(TileDataset(val_names), batch_size=args.bs, num_workers=args.workers)
                   if val_names else None)
 
-    model = build_model(args.encoder, model=args.model).to(dev)
+    model = build_model(args.encoder, pretrained=args.init is None, model=args.model).to(dev)
+    if args.init is not None:
+        model.load_state_dict(torch.load(args.init, map_location=dev, weights_only=False)["model"])
+        say(f"initialised from {args.init}")
     opt = torch.optim.AdamW(param_groups(model, args), lr=args.lr, weight_decay=args.wd)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: (s + 1) / args.warmup if s < args.warmup

@@ -1,0 +1,10 @@
+SV_NewYork_40.7345_-74.0020.tif
+SV_NewYork_40.7346_-74.0090.tif
+SV_NewYork_40.7346_-74.0108.tif
+SV_NewYork_40.7359_-73.9990.tif
+SV_NewYork_40.7359_-74.0034.tif
+SV_NewYork_40.7387_-73.9989.tif
+SV_NewYork_40.7387_-74.0020.tif
+SV_NewYork_40.7388_-74.0052.tif
+SV_NewYork_40.7388_-74.0108.tif
+SV_NewYork_40.7401_-74.0019.tif
