@@ -1,4 +1,4 @@
-## Notes on reading these numbers (UNET 2026-11-24, DAV2 2026-11-25)
+## Notes on reading these numbers (UNET 2026-11-24, DAV2 2026-11-25, BINS 2026-11-26)
 
 - NewYork E2 is a collapse, not a degraded estimate: both source seeds predict
   about 0 m everywhere on the NewYork test half (mean prediction 0.01 m, 0.1% of
@@ -33,3 +33,15 @@
   above 30 m the DAV2 bias goes from -20.5 m (E1) to -37.2 m (E2) in NewYork and
   from -5.8 to -11.6 m in Barcelona (all pixels). The depth prior does not fix
   the long tail after a change of city (gap G3).
+- BINS (same U-Net backbone, AdaBins-style bin head) is no better than UNET
+  under transfer: pixel E2 RMSE within 0.1 m of UNET in NewYork and SanDiego,
+  0.75 m better in Barcelona, 1.7 m worse in Rio and 1.5 m worse in Brasilia,
+  where its two source seeds disagree (4.04 vs 6.68 m, gamma 3.40). It also
+  collapses on NewYork like UNET. Above 30 m its transferred bias is the same
+  as UNET's (NewYork -48.3 vs -48.6 m).
+- The bin range is not what limits BINS: at most 0.07% of target pixels (Rio)
+  lie above the tile's top bin centre, 0% in Barcelona, SanDiego and Brasilia.
+  The underestimate comes from where the head puts probability, not from bins
+  that cannot reach tall heights. So on this split a distribution-aware head
+  alone does not fix tall-building underestimation after a change of city
+  (gap G2), while the pretrained depth prior (DAV2) does far more.
