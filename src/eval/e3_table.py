@@ -58,7 +58,7 @@ def main() -> None:
                                    f"{st.mean(rho):.2f} ({min(rho):.2f}-{max(rho):.2f}) | {len(draws)} |")
                     for i, d in enumerate(draws):
                         for band in BANDS:
-                            long_rows.append({"city": city, "model": model, "n": n, "draw": i, "subset": subset,
+                            long_rows.append({"city": city, "model": model, "tiles": n, "draw": i, "subset": subset,
                                               "band": band, **{k: round(v, 3) for k, v in d[(subset, band)].items()}})
                     cells = []
                     for band in BANDS:
