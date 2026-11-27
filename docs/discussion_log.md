@@ -67,3 +67,16 @@ One-line verdict per point, in order. Add new points at the bottom.
    E3 few-shot 10 and 25 tiles over 3 draws (rho), E4 height bands and bias.
    Minimum viable: E1 + E2 + E4 with UNET, DAV2, RS3D. Full plan:
    docs/experiment_plan.md.
+
+10. Teammate's Experiment Atlas (PDF, 26 Nov 2026, not in repo). Verdict:
+    a separate study on a different protocol (DFC2019 Jacksonville to Omaha
+    pilot; DFC2023 Berlin-only source, Copenhagen development, New York and
+    San Diego sealed final; dual-head ResNet34 U-Net, partial HTC-DC, frozen
+    DINOv3 ViT-S/16; few-shot = 17-parameter height-head only or 1 to 2
+    parameter calibration; MAE on reference building pixels). It has no
+    in-domain baseline, so no gamma or rho, and its numbers cannot be pooled
+    with ours. Its "few-shot hurts New York" (15.47 to 17.11 m) is not in
+    conflict with our full fine-tuning result (UNET 22.99 to 15.58 m pixel
+    RMSE): different adaptation (head-only vs full), source (Berlin vs six
+    cities) and metric. Worth borrowing: the 2-parameter affine calibration
+    as a cheap E3 baseline. Team must pick one main protocol for the report.
