@@ -15,9 +15,21 @@ estimation). The head's ray branch still runs but gets no loss.
 Output: the depth head normally applies exp() to predict log-depth from the
 camera. Probing DFC2023 tiles showed its log-depth is positive everywhere
 (about 0.3 to 0.5) and barely correlated with nDSM height (-0.2 to 0.1,
-sign varying by city), so no sign flip is imposed. Instead the head's linear
-output goes through a ReLU, as DAV2's head does: non-negative, gradients
-flow everywhere at the start, and fine-tuning learns the scale and sign.
+sign varying by city), so no sign is imposed. Height = OUT_SCALE x the
+head's linear output, OUT_SCALE = 10 m, with no activation; predictions are
+clamped at 0 m only when scoring (src/eval/score_run.py), as for all models.
+
+Why, from three failed E2 starts (all stuck at the all-zero L1 of about
+4.6 m while DAV2 reached 2.0 m by step 400):
+- ReLU (as in DAV2's head) and softplus both saturate. Tracing training
+  showed predictions fall from about 7 m to exactly 0 m by step 60 to 80
+  (most labels are 0 m, so the first updates push everything down) and the
+  head then sits where the activation's slope is 0, so it never recovers.
+- Without a scale the pretrained output (about 0.4) would need its last
+  weights to grow about 75x to reach tens of metres, too slow at lr 5e-5.
+A linear output never loses its gradient. OUT_SCALE was fixed before any
+target data was seen. This differs from DAV2 (ReLU head, no scale): state it
+when comparing the two.
 
 Input: ImageNet mean/std (as DA3's own preprocessing), 512 px tiles resized
 to 518 (patch size 14) and the prediction resized back to 512, as for DAV2.
@@ -30,6 +42,7 @@ import torch.nn.functional as F
 from torch import nn
 
 HF_ID = "depth-anything/DA3-BASE"
+OUT_SCALE = 10.0  # metres per unit of head output; see docstring
 
 
 class DA3(nn.Module):
@@ -58,7 +71,7 @@ class DA3(nn.Module):
         feats, _ = self.backbone(x[:, None], cam_token=None, export_feat_layers=[],
                                  ref_view_strategy="saddle_balanced")
         d = self.head(feats, self.side, self.side, patch_start_idx=0)["depth"]
-        d = F.relu(d.reshape(-1, 1, self.side, self.side))
+        d = OUT_SCALE * d.reshape(-1, 1, self.side, self.side)  # linear; clamped at 0 m only when scoring
         return F.interpolate(d, size=(h, w), mode="bilinear", align_corners=False)
 
     def param_groups(self, lr: float, backbone_factor: float) -> list[dict]:
