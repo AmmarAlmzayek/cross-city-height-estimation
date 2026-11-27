@@ -7,7 +7,7 @@
 # cosine, effective batch 8, learning rate one third of the model's E1/E2 rate.
 # Env: MODELS (default "unet dav2"), STEPS (default 1000).
 set -euo pipefail
-PY=~/miniforge3/envs/height/bin/python
+PY=${PY:-~/miniforge3/envs/height/bin/python}  # DA3 runs: PY=~/miniforge3/envs/height-da3/bin/python
 STEPS=${STEPS:-1000}
 MODELS=${MODELS:-"unet dav2"}
 S=configs/splits
@@ -16,6 +16,7 @@ for model in $MODELS; do
   case $model in
     unet) PREFIX=""; ARGS="--lr 1e-4" ;;
     dav2) PREFIX="dav2_"; ARGS="--model dav2 --lr 1.7e-5 --backbone-lr-factor 0.1 --bs 4 --accum 2" ;;
+    da3) PREFIX="da3_"; ARGS="--model da3 --lr 1.7e-5 --backbone-lr-factor 0.1 --bs 4 --accum 2" ;;
     *) echo "unknown model $model"; exit 1 ;;
   esac
   init=runs/${PREFIX}e2_source_s0/last.pt

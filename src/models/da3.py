@@ -1,0 +1,67 @@
+"""DA3: Depth Anything 3 Base fine-tuned to regress nDSM height in metres
+(T1, pretrained depth prior; the newer counterpart of DAV2).
+
+Uses the official `depth-anything-3` package (ByteDance Seed, code Apache
+2.0; DA3-BASE weights Apache 2.0 on Hugging Face). Installed with --no-deps
+into a separate env (height-da3) because its full dependency list (xformers,
+open3d, moviepy, ...) would replace the server's PyTorch; only einops,
+omegaconf and addict are added. The high-level API is not used (it imports
+video and 3D export code); the network is built from its config.
+
+Kept: the DINOv2-style ViT-B backbone and the DualDPT depth head, the same
+two parts DAV2 uses. Dropped: the camera encoder and decoder (pose
+estimation). The head's ray branch still runs but gets no loss.
+
+Output: the depth head normally applies exp() to predict log-depth from the
+camera. Probing DFC2023 tiles showed its log-depth is positive everywhere
+(about 0.3 to 0.5) and barely correlated with nDSM height (-0.2 to 0.1,
+sign varying by city), so no sign flip is imposed. Instead the head's linear
+output goes through a ReLU, as DAV2's head does: non-negative, gradients
+flow everywhere at the start, and fine-tuning learns the scale and sign.
+
+Input: ImageNet mean/std (as DA3's own preprocessing), 512 px tiles resized
+to 518 (patch size 14) and the prediction resized back to 512, as for DAV2.
+"""
+
+from __future__ import annotations
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+HF_ID = "depth-anything/DA3-BASE"
+
+
+class DA3(nn.Module):
+    def __init__(self, pretrained: bool = True, side: int = 518):
+        super().__init__()
+        from depth_anything_3.cfg import create_object, load_config
+        from depth_anything_3.registry import MODEL_REGISTRY
+
+        self.side = side
+        net = create_object(load_config(MODEL_REGISTRY["da3-base"]))
+        net.cam_enc, net.cam_dec = None, None
+        if pretrained:
+            from huggingface_hub import hf_hub_download
+            from safetensors.torch import load_file
+
+            sd = load_file(hf_hub_download(HF_ID, "model.safetensors"))
+            sd = {k[len("model."):]: v for k, v in sd.items() if not k.startswith(("model.cam_enc", "model.cam_dec"))}
+            missing, unexpected = net.load_state_dict(sd, strict=False)
+            assert not unexpected and all("output_conv2_aux" in k for k in missing), (missing, unexpected)
+        net.head.activation = "linear"
+        self.backbone, self.head = net.backbone, net.head
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h, w = x.shape[-2:]
+        x = F.interpolate(x, size=(self.side, self.side), mode="bilinear", align_corners=False)
+        feats, _ = self.backbone(x[:, None], cam_token=None, export_feat_layers=[],
+                                 ref_view_strategy="saddle_balanced")
+        d = self.head(feats, self.side, self.side, patch_start_idx=0)["depth"]
+        d = F.relu(d.reshape(-1, 1, self.side, self.side))
+        return F.interpolate(d, size=(h, w), mode="bilinear", align_corners=False)
+
+    def param_groups(self, lr: float, backbone_factor: float) -> list[dict]:
+        bb = [p for n, p in self.named_parameters() if n.startswith("backbone.")]
+        rest = [p for n, p in self.named_parameters() if not n.startswith("backbone.")]
+        return [{"params": bb, "lr": lr * backbone_factor}, {"params": rest, "lr": lr}]
