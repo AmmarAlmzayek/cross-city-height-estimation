@@ -1,0 +1,26 @@
+{
+  "name": "bins_e1_Barcelona_s0",
+  "train": [
+    "configs/splits/Barcelona_train.txt"
+  ],
+  "val": [],
+  "model": "bins",
+  "encoder": "resnet34",
+  "backbone_lr_factor": 0.1,
+  "accum": 1,
+  "steps": 5000,
+  "warmup": 200,
+  "bs": 8,
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "seed": 0,
+  "workers": 8,
+  "log_every": 100,
+  "val_every": 1000,
+  "runs": "runs",
+  "n_train": 36,
+  "n_val": 0,
+  "model_code": "BINS",
+  "loss": "L1 raw metres",
+  "precision": "fp16 autocast + GradScaler"
+}

@@ -1,0 +1,57 @@
+e2_source_s1: 955 train tiles, 86 val tiles, 5000 steps
+step 100/5000  L1 4.604  lr 1.51e-04  0.157s/step  ~13 min left
+step 200/5000  L1 3.612  lr 3.00e-04  0.155s/step  ~12 min left
+step 300/5000  L1 3.156  lr 3.00e-04  0.155s/step  ~12 min left
+step 400/5000  L1 2.722  lr 2.99e-04  0.155s/step  ~12 min left
+step 500/5000  L1 2.781  lr 2.97e-04  0.155s/step  ~12 min left
+step 600/5000  L1 2.568  lr 2.95e-04  0.155s/step  ~11 min left
+step 700/5000  L1 2.547  lr 2.92e-04  0.155s/step  ~11 min left
+step 800/5000  L1 2.524  lr 2.89e-04  0.155s/step  ~11 min left
+step 900/5000  L1 2.371  lr 2.85e-04  0.155s/step  ~11 min left
+step 1000/5000  L1 2.295  lr 2.80e-04  0.155s/step  ~10 min left
+step 1000  source-val MAE 2.529  RMSE 6.301
+step 1100/5000  L1 2.307  lr 2.75e-04  0.156s/step  ~10 min left
+step 1200/5000  L1 2.268  lr 2.69e-04  0.156s/step  ~10 min left
+step 1300/5000  L1 2.212  lr 2.63e-04  0.156s/step  ~10 min left
+step 1400/5000  L1 2.209  lr 2.56e-04  0.156s/step  ~9 min left
+step 1500/5000  L1 2.163  lr 2.49e-04  0.156s/step  ~9 min left
+step 1600/5000  L1 2.139  lr 2.41e-04  0.156s/step  ~9 min left
+step 1700/5000  L1 2.037  lr 2.33e-04  0.155s/step  ~9 min left
+step 1800/5000  L1 2.033  lr 2.25e-04  0.155s/step  ~8 min left
+step 1900/5000  L1 2.006  lr 2.16e-04  0.155s/step  ~8 min left
+step 2000/5000  L1 1.952  lr 2.07e-04  0.155s/step  ~8 min left
+step 2000  source-val MAE 2.461  RMSE 6.276
+step 2100/5000  L1 1.967  lr 1.98e-04  0.156s/step  ~8 min left
+step 2200/5000  L1 1.840  lr 1.89e-04  0.156s/step  ~7 min left
+step 2300/5000  L1 1.945  lr 1.79e-04  0.156s/step  ~7 min left
+step 2400/5000  L1 1.811  lr 1.70e-04  0.156s/step  ~7 min left
+step 2500/5000  L1 1.827  lr 1.60e-04  0.156s/step  ~6 min left
+step 2600/5000  L1 1.785  lr 1.50e-04  0.156s/step  ~6 min left
+step 2700/5000  L1 1.783  lr 1.40e-04  0.156s/step  ~6 min left
+step 2800/5000  L1 1.705  lr 1.30e-04  0.156s/step  ~6 min left
+step 2900/5000  L1 1.704  lr 1.21e-04  0.155s/step  ~5 min left
+step 3000/5000  L1 1.666  lr 1.11e-04  0.155s/step  ~5 min left
+step 3000  source-val MAE 2.356  RMSE 6.242
+step 3100/5000  L1 1.633  lr 1.02e-04  0.156s/step  ~5 min left
+step 3200/5000  L1 1.622  lr 9.26e-05  0.156s/step  ~5 min left
+step 3300/5000  L1 1.614  lr 8.37e-05  0.156s/step  ~4 min left
+step 3400/5000  L1 1.560  lr 7.50e-05  0.156s/step  ~4 min left
+step 3500/5000  L1 1.500  lr 6.67e-05  0.156s/step  ~4 min left
+step 3600/5000  L1 1.562  lr 5.87e-05  0.156s/step  ~4 min left
+step 3700/5000  L1 1.488  lr 5.11e-05  0.155s/step  ~3 min left
+step 3800/5000  L1 1.470  lr 4.39e-05  0.155s/step  ~3 min left
+step 3900/5000  L1 1.463  lr 3.72e-05  0.155s/step  ~3 min left
+step 4000/5000  L1 1.440  lr 3.10e-05  0.155s/step  ~3 min left
+step 4000  source-val MAE 2.288  RMSE 6.106
+step 4100/5000  L1 1.458  lr 2.53e-05  0.156s/step  ~2 min left
+step 4200/5000  L1 1.376  lr 2.01e-05  0.155s/step  ~2 min left
+step 4300/5000  L1 1.384  lr 1.55e-05  0.155s/step  ~2 min left
+step 4400/5000  L1 1.385  lr 1.14e-05  0.155s/step  ~2 min left
+step 4500/5000  L1 1.393  lr 7.96e-06  0.155s/step  ~1 min left
+step 4600/5000  L1 1.360  lr 5.11e-06  0.155s/step  ~1 min left
+step 4700/5000  L1 1.389  lr 2.88e-06  0.155s/step  ~1 min left
+step 4800/5000  L1 1.407  lr 1.28e-06  0.155s/step  ~1 min left
+step 4900/5000  L1 1.335  lr 3.21e-07  0.155s/step  ~0 min left
+step 5000/5000  L1 1.344  lr 0.00e+00  0.155s/step  ~0 min left
+step 5000  source-val MAE 2.268  RMSE 6.047
+done in 13.0 min

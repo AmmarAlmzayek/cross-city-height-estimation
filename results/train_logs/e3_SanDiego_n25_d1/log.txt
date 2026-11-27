@@ -1,0 +1,13 @@
+e3_SanDiego_n25_d1: 25 train tiles, 0 val tiles, 1000 steps
+initialised from runs/e2_source_s0/last.pt
+step 100/1000  L1 1.514  lr 9.93e-05  0.177s/step  ~3 min left
+step 200/1000  L1 0.772  lr 9.40e-05  0.174s/step  ~2 min left
+step 300/1000  L1 0.628  lr 8.39e-05  0.174s/step  ~2 min left
+step 400/1000  L1 0.550  lr 7.01e-05  0.174s/step  ~2 min left
+step 500/1000  L1 0.499  lr 5.41e-05  0.174s/step  ~1 min left
+step 600/1000  L1 0.455  lr 3.77e-05  0.174s/step  ~1 min left
+step 700/1000  L1 0.424  lr 2.27e-05  0.174s/step  ~1 min left
+step 800/1000  L1 0.406  lr 1.05e-05  0.174s/step  ~1 min left
+step 900/1000  L1 0.397  lr 2.71e-06  0.174s/step  ~0 min left
+step 1000/1000  L1 0.396  lr 0.00e+00  0.174s/step  ~0 min left
+done in 2.9 min

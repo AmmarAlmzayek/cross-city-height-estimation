@@ -1,0 +1,13 @@
+dav2_e3_Barcelona_n25_d2: 25 train tiles, 0 val tiles, 1000 steps
+initialised from runs/dav2_e2_source_s0/last.pt
+step 100/1000  L1 2.931  lr 1.69e-06  0.625s/step  ~9 min left
+step 200/1000  L1 2.022  lr 1.60e-06  0.624s/step  ~8 min left
+step 300/1000  L1 1.702  lr 1.43e-06  0.624s/step  ~7 min left
+step 400/1000  L1 1.521  lr 1.19e-06  0.624s/step  ~6 min left
+step 500/1000  L1 1.398  lr 9.20e-07  0.624s/step  ~5 min left
+step 600/1000  L1 1.309  lr 6.41e-07  0.623s/step  ~4 min left
+step 700/1000  L1 1.255  lr 3.85e-07  0.623s/step  ~3 min left
+step 800/1000  L1 1.223  lr 1.79e-07  0.623s/step  ~2 min left
+step 900/1000  L1 1.205  lr 4.61e-08  0.623s/step  ~1 min left
+step 1000/1000  L1 1.202  lr 0.00e+00  0.623s/step  ~0 min left
+done in 10.4 min

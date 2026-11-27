@@ -1,0 +1,27 @@
+{
+  "name": "dav2_e3_Barcelona_n25_d2",
+  "train": [
+    "configs/splits/fewshot/Barcelona_n25_d2.txt"
+  ],
+  "val": [],
+  "model": "dav2",
+  "encoder": "resnet34",
+  "backbone_lr_factor": 0.1,
+  "accum": 2,
+  "steps": 1000,
+  "warmup": 50,
+  "bs": 4,
+  "lr": 1.7e-05,
+  "wd": 0.0001,
+  "seed": 2,
+  "workers": 4,
+  "log_every": 100,
+  "val_every": 1000,
+  "runs": "runs",
+  "init": "runs/dav2_e2_source_s0/last.pt",
+  "n_train": 25,
+  "n_val": 0,
+  "model_code": "DAV2",
+  "loss": "L1 raw metres",
+  "precision": "fp16 autocast + GradScaler"
+}

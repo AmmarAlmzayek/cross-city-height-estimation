@@ -1,0 +1,23 @@
+{
+  "name": "e1_SanDiego_s1",
+  "train": [
+    "configs/splits/SanDiego_train.txt"
+  ],
+  "val": [],
+  "encoder": "resnet34",
+  "steps": 5000,
+  "warmup": 200,
+  "bs": 8,
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "seed": 1,
+  "workers": 8,
+  "log_every": 100,
+  "val_every": 1000,
+  "runs": "runs",
+  "n_train": 36,
+  "n_val": 0,
+  "model": "UNET",
+  "loss": "L1 raw metres",
+  "precision": "fp16 autocast + GradScaler"
+}

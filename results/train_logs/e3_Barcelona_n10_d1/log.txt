@@ -1,0 +1,13 @@
+e3_Barcelona_n10_d1: 10 train tiles, 0 val tiles, 1000 steps
+initialised from runs/e2_source_s0/last.pt
+step 100/1000  L1 7.849  lr 9.93e-05  0.205s/step  ~3 min left
+step 200/1000  L1 6.639  lr 9.40e-05  0.203s/step  ~3 min left
+step 300/1000  L1 5.788  lr 8.39e-05  0.202s/step  ~2 min left
+step 400/1000  L1 4.960  lr 7.01e-05  0.203s/step  ~2 min left
+step 500/1000  L1 4.359  lr 5.41e-05  0.202s/step  ~2 min left
+step 600/1000  L1 3.865  lr 3.77e-05  0.202s/step  ~1 min left
+step 700/1000  L1 3.481  lr 2.27e-05  0.202s/step  ~1 min left
+step 800/1000  L1 3.308  lr 1.05e-05  0.202s/step  ~1 min left
+step 900/1000  L1 3.246  lr 2.71e-06  0.202s/step  ~0 min left
+step 1000/1000  L1 3.197  lr 0.00e+00  0.202s/step  ~0 min left
+done in 3.4 min

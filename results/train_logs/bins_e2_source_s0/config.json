@@ -1,0 +1,28 @@
+{
+  "name": "bins_e2_source_s0",
+  "train": [
+    "configs/splits/source_train.txt"
+  ],
+  "val": [
+    "configs/splits/source_val.txt"
+  ],
+  "model": "bins",
+  "encoder": "resnet34",
+  "backbone_lr_factor": 0.1,
+  "accum": 1,
+  "steps": 5000,
+  "warmup": 200,
+  "bs": 8,
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "seed": 0,
+  "workers": 8,
+  "log_every": 100,
+  "val_every": 1000,
+  "runs": "runs",
+  "n_train": 955,
+  "n_val": 86,
+  "model_code": "BINS",
+  "loss": "L1 raw metres",
+  "precision": "fp16 autocast + GradScaler"
+}

@@ -1,6 +1,7 @@
 numpy
 rasterio
 matplotlib
+pandas
 ipykernel
 nbconvert
 torch
