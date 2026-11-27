@@ -161,6 +161,13 @@ Read these before doing anything substantive:
   target pixels lie above the top bin, so range is not the limit. A bin head
   alone does not fix the long tail under city shift (G2); DAV2 does more.
 
+- E3 few-shot (results/e3/summary.md): seed-0 E2 model fine-tuned on 10 or
+  25 target tiles, 3 draws, 1000 steps. Pixel rho n=10 / n=25, NewYork,
+  Barcelona, SanDiego: UNET 0.90/0.95, 0.42/0.61, 0.79/0.88; DAV2 0.96/1.08,
+  0.89/1.02, 1.03/1.11. 10 tiles undo the NewYork UNET collapse. SanDiego
+  gap is under 0.5 m, so its rho is noise. Above 30 m few-shot returns the
+  bias to the in-domain level (NewYork DAV2 -18.8 m vs E1 -20.5 m), not to 0.
+
 ## The project
 
 Decided (2026-11-24): direction 1 as the core with a slice of direction 2,
@@ -185,7 +192,8 @@ of city.
 
 Follow the order in docs/experiment_plan.md and update its status table as
 items finish. Split files, model code and E1/E2 for UNET,
-DAV2 and BINS are done. Next up: E3 few-shot (UNET and DAV2). Consider a contrast
+DAV2 and BINS and E3 few-shot are done; the agreed core plan is complete.
+Remaining: write-up, and optionally the stretch items. Consider a contrast
 normalisation or colour augmentation check for the NewYork collapse, applied
 to every model alike.
 
