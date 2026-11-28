@@ -2,17 +2,19 @@
 
 For each target city, the test-half tile with the highest mean true height is
 the example tile (tall buildings are where models differ most). For every
-trained model (UNET, BINS, DAV2) it saves the seed-0 E1 and E2 predictions,
-and for UNET and DAV2 the E3 draw-0 predictions with 10 and 25 tiles, as
+trained model (UNET, BINS, DAV2, DA3) it saves the seed-0 E1 and E2 predictions,
+and for UNET, DAV2 and DA3 the E3 draw-0 predictions with 10 and 25 tiles, as
 float16 .npy files in data/preds/overview/<run>/<tile>.npy (metres, clamped
-at 0). Parameter counts go to results/model_params.json.
+at 0). Parameter counts are merged into results/model_params.json.
 
-Usage (GPU server, from the project root): python -m src.eval.export_examples
+Usage (GPU server, from the project root): python -m src.eval.export_examples [UNET BINS DAV2 DA3]
+(DA3 needs the height-da3 env.)
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +28,8 @@ from src.train import build_model
 TARGETS = ["NewYork", "Barcelona", "Rio", "SanDiego", "Brasilia"]
 E3_CITIES = ["NewYork", "Barcelona", "SanDiego"]
 OUT = Path("data/preds/overview")
+PREFIX = {"UNET": "", "BINS": "bins_", "DAV2": "dav2_", "DA3": "da3_"}
+PARAMS = Path("results/model_params.json")
 
 
 def load_run(name: str, dev):
@@ -41,14 +45,15 @@ def main() -> None:
              for c in TARGETS}
     (OUT).mkdir(parents=True, exist_ok=True)
     (OUT / "tiles.json").write_text(json.dumps(tiles, indent=2))
-    params = {}
-    for pre, code in (("", "UNET"), ("bins_", "BINS"), ("dav2_", "DAV2")):
+    params = json.loads(PARAMS.read_text()) if PARAMS.exists() else {}
+    for code in sys.argv[1:] or ["UNET", "BINS", "DAV2"]:
+        pre = PREFIX[code]
         jobs = [(f"{pre}e2_source_s0", TARGETS)] + [(f"{pre}e1_{c}_s0", [c]) for c in TARGETS]
         if code != "BINS":
             jobs += [(f"{pre}e3_{c}_n{n}_d0", [c]) for c in E3_CITIES for n in (10, 25)]
         for run, cities in jobs:
             model = load_run(run, dev)
-            params.setdefault(code, sum(p.numel() for p in model.parameters()))
+            params[code] = sum(p.numel() for p in model.parameters())
             (OUT / run).mkdir(exist_ok=True)
             for c in cities:
                 pred, _ = predict(model, load_rgb(tiles[c]), dev)
@@ -56,7 +61,7 @@ def main() -> None:
             print(run, "done", flush=True)
             del model
             torch.cuda.empty_cache()
-    Path("results/model_params.json").write_text(json.dumps(params, indent=2))
+    PARAMS.write_text(json.dumps(params, indent=2) + "\n")
     print(params)
 
 

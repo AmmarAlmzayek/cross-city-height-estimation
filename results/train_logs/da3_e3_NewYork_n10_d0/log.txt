@@ -1,0 +1,13 @@
+da3_e3_NewYork_n10_d0: 10 train tiles, 0 val tiles, 1000 steps
+initialised from runs/da3_e2_source_s0/last.pt
+step 100/1000  L1 6.309  lr 1.69e-06  0.822s/step  ~12 min left
+step 200/1000  L1 4.431  lr 1.60e-06  0.820s/step  ~11 min left
+step 300/1000  L1 3.844  lr 1.43e-06  0.820s/step  ~10 min left
+step 400/1000  L1 3.464  lr 1.19e-06  0.819s/step  ~8 min left
+step 500/1000  L1 3.198  lr 9.20e-07  0.819s/step  ~7 min left
+step 600/1000  L1 3.028  lr 6.41e-07  0.819s/step  ~5 min left
+step 700/1000  L1 2.919  lr 3.85e-07  0.819s/step  ~4 min left
+step 800/1000  L1 2.860  lr 1.79e-07  0.819s/step  ~3 min left
+step 900/1000  L1 2.847  lr 4.61e-08  0.819s/step  ~1 min left
+step 1000/1000  L1 2.844  lr 0.00e+00  0.819s/step  ~0 min left
+done in 13.7 min
