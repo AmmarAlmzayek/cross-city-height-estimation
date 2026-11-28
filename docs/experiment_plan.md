@@ -127,5 +127,7 @@ target-label adaptation if target labels are used.
 | Split files | Done (configs/splits/, src/data/make_splits.py) |
 | UNET / BINS / DAV2 training code | Done (src/train.py, src/models/dav2.py, src/models/bins.py) |
 | E1 / E2 | UNET, DAV2 and BINS done, 2 seeds each (results/e1e2/summary.md); RS3D re-scored on test halves |
+| DA3 (extra) | E1/E2 2 seeds and E3 done (results/e1e2, results/e3) |
+| Report | Draft in report/main.tex |
 | E3 | UNET and DAV2 done, 3 targets x n 10/25 x 3 draws, rho in results/e3/summary.md |
 | E4 | UNET, DAV2, BINS and RS3D bands, BINS out-of-range share, in results/e1e2/summary.md |

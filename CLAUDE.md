@@ -168,6 +168,16 @@ Read these before doing anything substantive:
   gap is under 0.5 m, so its rho is noise. Above 30 m few-shot returns the
   bias to the in-domain level (NewYork DAV2 -18.8 m vs E1 -20.5 m), not to 0.
 
+- DA3 (Depth Anything 3 Base, DAV2 recipe but linear output x 10 m; ReLU
+  and softplus collapsed to 0 m). E1 / E2 / gamma: NewYork 14.87 / 22.42 /
+  1.51, Barcelona 8.57 / 9.10 / 1.06, Rio 9.54 / 9.05 / 0.95, SanDiego
+  2.15 / 2.27 / 1.06, Brasilia 1.73 / 2.61 / 1.51. Worse than DAV2 in all 10
+  cells, about UNET level. E3 rho looks high (Barcelona 2.5 to 2.9) only
+  because its E1 is weak; E3 RMSE stays above DAV2 everywhere.
+
+- Report draft: report/main.tex (IEEE, 7 pages), plan in
+  docs/report_plan.md, tables and figures from src/eval/report_assets.py.
+
 ## The project
 
 Decided (2026-11-24): direction 1 as the core with a slice of direction 2,
