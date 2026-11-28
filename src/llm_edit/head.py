@@ -85,7 +85,7 @@ def fit_head(tiles: Tiles, w0, b0, md: float, iters: int = 60) -> tuple[np.ndarr
         for i, t in enumerate(tiles.true):
             loss = ((tiles.predict(i, w, b[0], md) - t) ** 2).sum() / n
             loss.backward()
-            total += float(loss)
+            total += float(loss.detach())
         return torch.tensor(total)
 
     opt.step(closure)
@@ -107,9 +107,10 @@ def fit_affine(tiles: Tiles, w, b, md: float) -> tuple[float, float]:
 @torch.no_grad()
 def band_stats(tiles: Tiles, w, b, md: float) -> dict:
     """Per true-height band: pixel share, RMSE, bias, share of total squared
-    error, and the mean of each of the 32 signals (for the LLM prompt)."""
+    error, mean true height, and the mean of each of the 32 signals (for the LLM
+    prompt)."""
     k = len(w)
-    acc = {band: {"n": 0, "se": 0.0, "sse": 0.0, "sig": np.zeros(k)} for band in BAND_NAMES}
+    acc = {band: {"n": 0, "se": 0.0, "sse": 0.0, "st": 0.0, "sig": np.zeros(k)} for band in BAND_NAMES}
     wt, bt = _t(w, tiles.dev), _t([b], tiles.dev)[0]
     for i, t in enumerate(tiles.true):
         p = tiles.predict(i, wt, bt, md).clamp_min(0)
@@ -123,6 +124,7 @@ def band_stats(tiles: Tiles, w, b, md: float) -> dict:
             e = (p - t)[sel].double()
             a = acc[band]
             a["n"] += m; a["se"] += float(e.sum()); a["sse"] += float((e * e).sum())
+            a["st"] += float(t[sel].double().sum())
             a["sig"] += f[:, sel].double().sum(1).cpu().numpy()
     n_all = sum(a["n"] for a in acc.values())
     sse_all = sum(a["sse"] for a in acc.values())
@@ -131,7 +133,7 @@ def band_stats(tiles: Tiles, w, b, md: float) -> dict:
         if not a["n"]:
             continue
         out[band] = {"pixel_share": a["n"] / n_all, "rmse": (a["sse"] / a["n"]) ** 0.5,
-                     "bias": a["se"] / a["n"], "sq_error_share": a["sse"] / sse_all,
+                     "bias": a["se"] / a["n"], "sq_error_share": a["sse"] / sse_all, "true_mean": a["st"] / a["n"],
                      "signal_means": (a["sig"] / a["n"]).tolist()}
-    out["all"] = {"rmse": (sse_all / n_all) ** 0.5, "bias": sum(a["se"] for a in acc.values()) / n_all}
+    out["all"] = {"rmse": (sse_all / n_all) ** 0.5, "bias": sum(a["se"] for a in acc.values()) / n_all, "n": n_all}
     return out
