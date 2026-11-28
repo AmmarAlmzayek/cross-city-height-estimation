@@ -41,7 +41,9 @@ LLM runs: 3 edits per run (first edit, then two revisions after seeing the
 new errors on the same 10 tiles). The final (third) edit is the one tested;
 edit 1 gives the one-shot result. 3 independent tries per draw. Per city:
 3 draws x 3 tries x 2 conditions = 18 runs. All prompts and replies logged.
-Model: Claude Opus 5.5 (`claude-opus-5-5`).
+Model: z.ai `glm-5.3` (reasoning_effort high, JSON mode) for the first round; Claude
+Opus 5.5 (`claude-opus-5-5`) planned as a rerun with the same code (`--backend anthropic`).
+Runs on the Mac (key stays local); test scoring on the server (`score_llm.py`).
 
 ## Metrics and decision rules (fixed before running)
 
