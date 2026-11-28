@@ -527,7 +527,7 @@ display(pd.DataFrame(rows).set_index(["city", "row"]).style.format(precision=2, 
 """)
 
 md(r"""
-Does feedback help? Median test RMSE after each of the 3 edits in a chat (all GLM chats), and what the final edits do per height band.
+Does feedback help? Median test RMSE after each of the 3 edits in a chat (all GLM chats), and what the final edits do per height band. The ceiling is the best any edit of these 33 weights could reach (fitted on the test half itself, so a reference, not a method).
 """)
 
 code(r"""
@@ -540,6 +540,7 @@ for k, c in enumerate(LC):
     refs = ref_rows(c)
     ax[k].axhline(refs["E2 (no edit)"], color="#555", lw=1.2, label="E2 (no edit)")
     ax[k].axhline(refs["gradient fit"], color="#2a78d6", ls="--", lw=1.2, label="gradient fit")
+    ax[k].axhline(refs["ceiling (cheat)"], color="#999", ls="-.", lw=1.2, label="ceiling (cheat)")
     ax[k].set(title=c, xticks=[1, 2, 3], xlabel="edit number within the chat", ylabel="test pixel RMSE (m)")
 ax[0].legend(frameon=False, fontsize=7.5)
 plt.tight_layout(); plt.show()
@@ -549,7 +550,8 @@ for c in LC:
     E2s = ceil[c]["E2"]
     fit = basel[c]["d0"]["head_fit"]
     fa = [r["edits"][-1] for r in glm.values() if r["city"] == c and r["condition"] == "A"]
-    for name, src in (("E2 (no edit)", [E2s]), ("gradient fit, draw 0", [fit]), ("GLM cond A, median of 9", fa)):
+    for name, src in (("E2 (no edit)", [E2s]), ("gradient fit, draw 0", [fit]), ("GLM cond A, median of 9", fa),
+                      ("ceiling (cheat)", [ceil[c]["ceiling_head"]])):
         bb.append({"city": c, "row": name, **{f"bias {b} m": np.median([s[f"px|{b}"]["bias"] for s in src]) for b in ("0-3", "10-30", ">30")}})
 display(pd.DataFrame(bb).set_index(["city", "row"]).style.format("{:+.1f}").set_caption("signed bias on the test half (m)"))
 """)
