@@ -1,0 +1,99 @@
+{
+ "NewYork_d0_A_t0": {
+  "city": "NewYork",
+  "draw": 0,
+  "condition": "A",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 20.276741397143713,
+    "weight_change_l2_rel": 2.111104061813739,
+    "px|all": {
+     "rmse": 18.017,
+     "bias": -2.181
+    },
+    "bldg|all": {
+     "rmse": 26.43,
+     "bias": -5.732
+    },
+    "px|0-3": {
+     "rmse": 10.925,
+     "bias": 2.821
+    },
+    "px|3-10": {
+     "rmse": 19.15,
+     "bias": 5.243
+    },
+    "px|10-30": {
+     "rmse": 18.151,
+     "bias": -2.78
+    },
+    "px|>30": {
+     "rmse": 32.296,
+     "bias": -20.624
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 11.290788251580523,
+    "weight_change_l2_rel": 0.21262532944493379,
+    "px|all": {
+     "rmse": 15.34,
+     "bias": -4.456
+    },
+    "bldg|all": {
+     "rmse": 22.57,
+     "bias": -11.125
+    },
+    "px|0-3": {
+     "rmse": 5.831,
+     "bias": 1.904
+    },
+    "px|3-10": {
+     "rmse": 9.742,
+     "bias": 3.368
+    },
+    "px|10-30": {
+     "rmse": 9.879,
+     "bias": -4.299
+    },
+    "px|>30": {
+     "rmse": 33.21,
+     "bias": -28.499
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 11.852706496533415,
+    "weight_change_l2_rel": 0.6073957215055875,
+    "px|all": {
+     "rmse": 14.98,
+     "bias": -4.037
+    },
+    "bldg|all": {
+     "rmse": 21.934,
+     "bias": -9.81
+    },
+    "px|0-3": {
+     "rmse": 6.231,
+     "bias": 1.868
+    },
+    "px|3-10": {
+     "rmse": 10.681,
+     "bias": 2.832
+    },
+    "px|10-30": {
+     "rmse": 10.976,
+     "bias": -4.173
+    },
+    "px|>30": {
+     "rmse": 31.613,
+     "bias": -26.031
+    }
+   }
+  ]
+ }
+}
