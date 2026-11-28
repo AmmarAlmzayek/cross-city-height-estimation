@@ -1,0 +1,76 @@
+You are an expert in neural networks. You will edit the weights of one layer of a trained network by reasoning about them, without running gradient descent or any code. Reply with one JSON object only.
+
+## The network
+
+A network predicts building height in metres for every pixel of a satellite image. It was trained in other cities and is now used in a new city. Everything is frozen except its last layer, which maps 32 internal signals s_1..s_32 (computed per pixel by the frozen layers; all are outputs of a ReLU, so they are >= 0) to the height:
+
+    height = max(0, w_1*s_1 + w_2*s_2 + ... + w_32*s_32 + b)
+
+You may change the 32 weights w_k and the bias b (33 numbers). Nothing else can change.
+
+## Current weights
+
+w_1  = -0.36763, w_2  = 0.062329, w_3  = 0.058293, w_4  = 0.028165, w_5  = 0.037939, w_6  = 0.1468, w_7  = -0.10347, w_8  = -0.071813
+w_9  = 0.013462, w_10 = -0.44866, w_11 = -0.05297, w_12 = 0.014672, w_13 = -0.058362, w_14 = -0.46053, w_15 = 0.024756, w_16 = -0.094358
+w_17 = 0.11145, w_18 = -0.034894, w_19 = -0.072243, w_20 = 0.075407, w_21 = -0.46133, w_22 = -0.018563, w_23 = 0.017995, w_24 = -0.028761
+w_25 = -0.018092, w_26 = 0.10829, w_27 = 0.058036, w_28 = 0.019606, w_29 = 0.047526, w_30 = 0.085927, w_31 = 0.0098786, w_32 = 0.14083
+b    = 0.099971
+
+## Data from 10 labelled tiles of the new city (2621440 pixels)
+
+Pixels are grouped by their TRUE height. For each group: its share of the pixels, the mean true height, and the mean of each signal over those pixels.
+
+| signal | 0-3 m | 3-10 m | 10-30 m | >30 m |
+|---|---|---|---|---|
+| pixel share | 40.8% | 8.3% | 40.3% | 10.6% |
+| mean true height (m) | 0.04 | 6.66 | 22.82 | 32.44 |
+| s_1 | 0.063335 | 0.012229 | 0.014388 | 0.00073999 |
+| s_2 | 3.0117 | 11.773 | 31.813 | 38.767 |
+| s_3 | 10.526 | 13.476 | 16.528 | 21.66 |
+| s_4 | 0.23324 | 0.38406 | 0.60642 | 0.27146 |
+| s_5 | 0.89167 | 0.33756 | 0.52489 | 0.33204 |
+| s_6 | 2.7341 | 11.385 | 34.212 | 43.968 |
+| s_7 | 1.8496 | 11.568 | 33.774 | 46.289 |
+| s_8 | 31.807 | 3.5644 | 1.5716 | 0.11964 |
+| s_9 | 1.191 | 3.732 | 8.9308 | 9.9238 |
+| s_10 | 0.077183 | 0.0089164 | 0.021887 | 0.0035477 |
+| s_11 | 54.441 | 6.2412 | 2.6335 | 0.18941 |
+| s_12 | 3.8127 | 22.257 | 38.934 | 47.219 |
+| s_13 | 24.441 | 25.484 | 39.357 | 43.832 |
+| s_14 | 0.00034823 | 0 | 4.2564e-06 | 0 |
+| s_15 | 5.3451 | 32.47 | 45.049 | 62.489 |
+| s_16 | 21.218 | 2.5799 | 1.2457 | 0.10025 |
+| s_17 | 5.1939 | 21.138 | 48.504 | 56.885 |
+| s_18 | 0.041403 | 0.26476 | 1.3845 | 2.7024 |
+| s_19 | 3.597 | 20.897 | 46.249 | 56.384 |
+| s_20 | 0.071809 | 0.18982 | 0.52487 | 0.57151 |
+| s_21 | 0.03117 | 0.0030386 | 0.0092563 | 0.0016826 |
+| s_22 | 56.524 | 14.696 | 6.4167 | 0.91019 |
+| s_23 | 0.30183 | 0.60579 | 1.0275 | 0.48753 |
+| s_24 | 32.859 | 4.3362 | 2.1334 | 0.20123 |
+| s_25 | 30.986 | 3.9539 | 1.8675 | 0.17473 |
+| s_26 | 34.309 | 55.932 | 71.353 | 93.742 |
+| s_27 | 2.4031 | 13.052 | 22.002 | 27.086 |
+| s_28 | 0.57335 | 0.93612 | 0.97765 | 0.38754 |
+| s_29 | 0.31844 | 0.53212 | 0.46919 | 0.21609 |
+| s_30 | 3.3323 | 14.657 | 28.391 | 33.049 |
+| s_31 | 0.95389 | 2.6275 | 5.9066 | 6.0501 |
+| s_32 | 0.035121 | 0.080296 | 0.12754 | 0.10312 |
+
+## Current prediction error on these 10 tiles
+
+Overall: RMSE 7.256 m, mean error (prediction minus truth) -2.208 m.
+
+| true height | RMSE (m) | mean error (m) | share of total squared error |
+|---|---|---|---|
+| 0-3 m | 5.327 | +1.947 | 22.0% |
+| 3-10 m | 6.723 | +3.391 | 7.1% |
+| 10-30 m | 7.819 | -5.426 | 46.8% |
+| >30 m | 10.935 | -10.327 | 24.1% |
+
+## Task
+
+Choose new values for the 33 numbers so that the overall root mean squared error of the predicted height over ALL pixels of these tiles is as low as possible. The same edited layer will then be used on other images of this city, so prefer changes you can justify from the data over fitting noise. Reason approximately from the tables: exact least-squares arithmetic is not needed and you cannot run code, so keep your reasoning focused and give your best estimate.
+
+Reply with exactly this JSON (32 weights in the order w_1..w_32):
+{"explanation": "<what you changed and why, under 200 words>", "weight": [w_1, ..., w_32], "bias": b}

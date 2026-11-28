@@ -1,0 +1,3494 @@
+{
+ "Barcelona_d0_A_t0": {
+  "city": "Barcelona",
+  "draw": 0,
+  "condition": "A",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 9.142106753392497,
+    "weight_change_l2_rel": 1.6358477191057448,
+    "px|all": {
+     "rmse": 9.96,
+     "bias": 0.46
+    },
+    "bldg|all": {
+     "rmse": 10.938,
+     "bias": 1.009
+    },
+    "px|0-3": {
+     "rmse": 7.354,
+     "bias": 2.141
+    },
+    "px|3-10": {
+     "rmse": 9.09,
+     "bias": -0.049
+    },
+    "px|10-30": {
+     "rmse": 11.98,
+     "bias": -0.839
+    },
+    "px|>30": {
+     "rmse": 10.264,
+     "bias": -0.207
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 8.782158032460384,
+    "weight_change_l2_rel": 1.6358477191057448,
+    "px|all": {
+     "rmse": 9.756,
+     "bias": -0.411
+    },
+    "bldg|all": {
+     "rmse": 10.715,
+     "bias": -0.326
+    },
+    "px|0-3": {
+     "rmse": 6.924,
+     "bias": 1.939
+    },
+    "px|3-10": {
+     "rmse": 8.683,
+     "bias": -0.916
+    },
+    "px|10-30": {
+     "rmse": 11.844,
+     "bias": -2.144
+    },
+    "px|>30": {
+     "rmse": 10.321,
+     "bias": -1.683
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.153556998060503,
+    "weight_change_l2_rel": 0.5000080735656818,
+    "px|all": {
+     "rmse": 8.059,
+     "bias": -0.395
+    },
+    "bldg|all": {
+     "rmse": 8.316,
+     "bias": -0.76
+    },
+    "px|0-3": {
+     "rmse": 7.129,
+     "bias": 2.537
+    },
+    "px|3-10": {
+     "rmse": 8.961,
+     "bias": 3.387
+    },
+    "px|10-30": {
+     "rmse": 8.698,
+     "bias": -2.399
+    },
+    "px|>30": {
+     "rmse": 8.106,
+     "bias": -4.618
+    }
+   }
+  ]
+ },
+ "Barcelona_d0_A_t1": {
+  "city": "Barcelona",
+  "draw": 0,
+  "condition": "A",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.874514160676604,
+    "weight_change_l2_rel": 1.0497363940730522,
+    "px|all": {
+     "rmse": 9.547,
+     "bias": 0.752
+    },
+    "bldg|all": {
+     "rmse": 10.385,
+     "bias": 1.813
+    },
+    "px|0-3": {
+     "rmse": 7.066,
+     "bias": 2.13
+    },
+    "px|3-10": {
+     "rmse": 10.132,
+     "bias": 2.897
+    },
+    "px|10-30": {
+     "rmse": 11.498,
+     "bias": -0.236
+    },
+    "px|>30": {
+     "rmse": 9.053,
+     "bias": -1.278
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 9.085407776849005,
+    "weight_change_l2_rel": 1.1369662198654393,
+    "px|all": {
+     "rmse": 9.811,
+     "bias": 0.378
+    },
+    "bldg|all": {
+     "rmse": 10.727,
+     "bias": 1.358
+    },
+    "px|0-3": {
+     "rmse": 6.86,
+     "bias": 1.93
+    },
+    "px|3-10": {
+     "rmse": 10.136,
+     "bias": 2.109
+    },
+    "px|10-30": {
+     "rmse": 12.04,
+     "bias": -0.773
+    },
+    "px|>30": {
+     "rmse": 9.471,
+     "bias": -1.467
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.284047137696012,
+    "weight_change_l2_rel": 0.18515142679415816,
+    "px|all": {
+     "rmse": 8.227,
+     "bias": -0.397
+    },
+    "bldg|all": {
+     "rmse": 8.587,
+     "bias": -0.459
+    },
+    "px|0-3": {
+     "rmse": 6.779,
+     "bias": 2.313
+    },
+    "px|3-10": {
+     "rmse": 8.995,
+     "bias": 3.211
+    },
+    "px|10-30": {
+     "rmse": 9.273,
+     "bias": -2.217
+    },
+    "px|>30": {
+     "rmse": 8.289,
+     "bias": -4.446
+    }
+   }
+  ]
+ },
+ "Barcelona_d0_A_t2": {
+  "city": "Barcelona",
+  "draw": 0,
+  "condition": "A",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.088580311219541,
+    "weight_change_l2_rel": 1.0392037892826151,
+    "px|all": {
+     "rmse": 8.978,
+     "bias": 0.261
+    },
+    "bldg|all": {
+     "rmse": 9.665,
+     "bias": 0.91
+    },
+    "px|0-3": {
+     "rmse": 6.833,
+     "bias": 2.04
+    },
+    "px|3-10": {
+     "rmse": 8.975,
+     "bias": 1.187
+    },
+    "px|10-30": {
+     "rmse": 10.726,
+     "bias": -1.155
+    },
+    "px|>30": {
+     "rmse": 8.713,
+     "bias": -1.055
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 8.394946897028264,
+    "weight_change_l2_rel": 0.9887437696809982,
+    "px|all": {
+     "rmse": 9.246,
+     "bias": 0.181
+    },
+    "bldg|all": {
+     "rmse": 9.819,
+     "bias": 0.532
+    },
+    "px|0-3": {
+     "rmse": 7.4,
+     "bias": 2.276
+    },
+    "px|3-10": {
+     "rmse": 9.343,
+     "bias": 1.836
+    },
+    "px|10-30": {
+     "rmse": 10.824,
+     "bias": -1.02
+    },
+    "px|>30": {
+     "rmse": 8.886,
+     "bias": -2.972
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.986113260429832,
+    "weight_change_l2_rel": 0.22799892549891726,
+    "px|all": {
+     "rmse": 8.906,
+     "bias": 0.13
+    },
+    "bldg|all": {
+     "rmse": 9.522,
+     "bias": 0.54
+    },
+    "px|0-3": {
+     "rmse": 6.946,
+     "bias": 2.097
+    },
+    "px|3-10": {
+     "rmse": 8.967,
+     "bias": 1.121
+    },
+    "px|10-30": {
+     "rmse": 10.538,
+     "bias": -1.424
+    },
+    "px|>30": {
+     "rmse": 8.595,
+     "bias": -1.344
+    }
+   }
+  ]
+ },
+ "Barcelona_d0_B_t0": {
+  "city": "Barcelona",
+  "draw": 0,
+  "condition": "B",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 9.071947935504411,
+    "weight_change_l2_rel": 1.0548756851654217,
+    "px|all": {
+     "rmse": 9.88,
+     "bias": -0.331
+    },
+    "bldg|all": {
+     "rmse": 10.762,
+     "bias": -0.115
+    },
+    "px|0-3": {
+     "rmse": 7.035,
+     "bias": 2.035
+    },
+    "px|3-10": {
+     "rmse": 9.435,
+     "bias": 1.237
+    },
+    "px|10-30": {
+     "rmse": 11.964,
+     "bias": -1.737
+    },
+    "px|>30": {
+     "rmse": 10.23,
+     "bias": -3.599
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 8.079451055291305,
+    "weight_change_l2_rel": 0.2573223258594546,
+    "px|all": {
+     "rmse": 8.745,
+     "bias": 0.907
+    },
+    "bldg|all": {
+     "rmse": 9.155,
+     "bias": 1.598
+    },
+    "px|0-3": {
+     "rmse": 7.511,
+     "bias": 2.534
+    },
+    "px|3-10": {
+     "rmse": 10.054,
+     "bias": 4.164
+    },
+    "px|10-30": {
+     "rmse": 9.87,
+     "bias": -0.237
+    },
+    "px|>30": {
+     "rmse": 7.738,
+     "bias": -1.919
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 8.357287074542826,
+    "weight_change_l2_rel": 0.6291461616399222,
+    "px|all": {
+     "rmse": 8.853,
+     "bias": 1.544
+    },
+    "bldg|all": {
+     "rmse": 9.362,
+     "bias": 2.676
+    },
+    "px|0-3": {
+     "rmse": 7.667,
+     "bias": 2.627
+    },
+    "px|3-10": {
+     "rmse": 10.716,
+     "bias": 5.09
+    },
+    "px|10-30": {
+     "rmse": 9.928,
+     "bias": 0.664
+    },
+    "px|>30": {
+     "rmse": 7.537,
+     "bias": -0.681
+    }
+   }
+  ]
+ },
+ "Barcelona_d0_B_t1": {
+  "city": "Barcelona",
+  "draw": 0,
+  "condition": "B",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 19.375286046186673,
+    "weight_change_l2_rel": 1.4161545021103898,
+    "px|all": {
+     "rmse": 19.216,
+     "bias": 9.35
+    },
+    "bldg|all": {
+     "rmse": 22.714,
+     "bias": 14.981
+    },
+    "px|0-3": {
+     "rmse": 12.435,
+     "bias": 3.7
+    },
+    "px|3-10": {
+     "rmse": 16.516,
+     "bias": 6.474
+    },
+    "px|10-30": {
+     "rmse": 23.462,
+     "bias": 12.838
+    },
+    "px|>30": {
+     "rmse": 22.159,
+     "bias": 16.357
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 7.678718358280473,
+    "weight_change_l2_rel": 0.5357364250621787,
+    "px|all": {
+     "rmse": 8.215,
+     "bias": 0.71
+    },
+    "bldg|all": {
+     "rmse": 8.57,
+     "bias": 1.245
+    },
+    "px|0-3": {
+     "rmse": 7.323,
+     "bias": 2.614
+    },
+    "px|3-10": {
+     "rmse": 10.514,
+     "bias": 5.346
+    },
+    "px|10-30": {
+     "rmse": 8.833,
+     "bias": -0.783
+    },
+    "px|>30": {
+     "rmse": 7.368,
+     "bias": -2.571
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 8.86125860521248,
+    "weight_change_l2_rel": 1.108211726721286,
+    "px|all": {
+     "rmse": 9.391,
+     "bias": 1.334
+    },
+    "bldg|all": {
+     "rmse": 9.925,
+     "bias": 2.175
+    },
+    "px|0-3": {
+     "rmse": 7.901,
+     "bias": 2.598
+    },
+    "px|3-10": {
+     "rmse": 10.305,
+     "bias": 3.753
+    },
+    "px|10-30": {
+     "rmse": 10.785,
+     "bias": 0.429
+    },
+    "px|>30": {
+     "rmse": 8.372,
+     "bias": -0.762
+    }
+   }
+  ]
+ },
+ "Barcelona_d0_B_t2": {
+  "city": "Barcelona",
+  "draw": 0,
+  "condition": "B",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.210982908494987,
+    "weight_change_l2_rel": 1.0033788720542067,
+    "px|all": {
+     "rmse": 9.065,
+     "bias": 0.066
+    },
+    "bldg|all": {
+     "rmse": 9.746,
+     "bias": 0.663
+    },
+    "px|0-3": {
+     "rmse": 6.751,
+     "bias": 2.005
+    },
+    "px|3-10": {
+     "rmse": 9.072,
+     "bias": 1.555
+    },
+    "px|10-30": {
+     "rmse": 10.895,
+     "bias": -1.27
+    },
+    "px|>30": {
+     "rmse": 8.879,
+     "bias": -2.193
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 7.85069476855579,
+    "weight_change_l2_rel": 1.6723243312450429,
+    "px|all": {
+     "rmse": 8.63,
+     "bias": 0.01
+    },
+    "bldg|all": {
+     "rmse": 9.037,
+     "bias": 0.04
+    },
+    "px|0-3": {
+     "rmse": 7.177,
+     "bias": 2.439
+    },
+    "px|3-10": {
+     "rmse": 9.28,
+     "bias": 3.282
+    },
+    "px|10-30": {
+     "rmse": 9.75,
+     "bias": -1.64
+    },
+    "px|>30": {
+     "rmse": 8.557,
+     "bias": -3.586
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 8.992776145731666,
+    "weight_change_l2_rel": 1.0509241901000674,
+    "px|all": {
+     "rmse": 9.394,
+     "bias": 1.991
+    },
+    "bldg|all": {
+     "rmse": 9.84,
+     "bias": 3.21
+    },
+    "px|0-3": {
+     "rmse": 8.435,
+     "bias": 2.888
+    },
+    "px|3-10": {
+     "rmse": 12.429,
+     "bias": 6.614
+    },
+    "px|10-30": {
+     "rmse": 10.317,
+     "bias": 1.363
+    },
+    "px|>30": {
+     "rmse": 7.124,
+     "bias": -0.976
+    }
+   }
+  ]
+ },
+ "Barcelona_d1_A_t0": {
+  "city": "Barcelona",
+  "draw": 1,
+  "condition": "A",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 7.745774317527366,
+    "weight_change_l2_rel": 1.1397344160653098,
+    "px|all": {
+     "rmse": 8.778,
+     "bias": -0.107
+    },
+    "bldg|all": {
+     "rmse": 9.441,
+     "bias": -0.445
+    },
+    "px|0-3": {
+     "rmse": 7.004,
+     "bias": 2.976
+    },
+    "px|3-10": {
+     "rmse": 8.404,
+     "bias": 0.842
+    },
+    "px|10-30": {
+     "rmse": 10.178,
+     "bias": -2.657
+    },
+    "px|>30": {
+     "rmse": 9.038,
+     "bias": -1.795
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 7.882528038621608,
+    "weight_change_l2_rel": 1.138495921723617,
+    "px|all": {
+     "rmse": 8.844,
+     "bias": 0.08
+    },
+    "bldg|all": {
+     "rmse": 9.625,
+     "bias": 0.278
+    },
+    "px|0-3": {
+     "rmse": 6.774,
+     "bias": 2.435
+    },
+    "px|3-10": {
+     "rmse": 8.68,
+     "bias": 1.064
+    },
+    "px|10-30": {
+     "rmse": 10.397,
+     "bias": -2.036
+    },
+    "px|>30": {
+     "rmse": 9.136,
+     "bias": -0.864
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 8.020389779363711,
+    "weight_change_l2_rel": 1.1470906439325173,
+    "px|all": {
+     "rmse": 8.904,
+     "bias": 0.293
+    },
+    "bldg|all": {
+     "rmse": 9.721,
+     "bias": 0.77
+    },
+    "px|0-3": {
+     "rmse": 6.771,
+     "bias": 2.28
+    },
+    "px|3-10": {
+     "rmse": 8.914,
+     "bias": 1.394
+    },
+    "px|10-30": {
+     "rmse": 10.473,
+     "bias": -1.602
+    },
+    "px|>30": {
+     "rmse": 9.201,
+     "bias": -0.319
+    }
+   }
+  ]
+ },
+ "Barcelona_d1_A_t1": {
+  "city": "Barcelona",
+  "draw": 1,
+  "condition": "A",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.175023216943366,
+    "weight_change_l2_rel": 1.0006090103805139,
+    "px|all": {
+     "rmse": 8.76,
+     "bias": 0.175
+    },
+    "bldg|all": {
+     "rmse": 9.283,
+     "bias": 0.682
+    },
+    "px|0-3": {
+     "rmse": 6.883,
+     "bias": 2.197
+    },
+    "px|3-10": {
+     "rmse": 9.314,
+     "bias": 2.855
+    },
+    "px|10-30": {
+     "rmse": 10.275,
+     "bias": -1.26
+    },
+    "px|>30": {
+     "rmse": 8.394,
+     "bias": -2.623
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 8.436284000385887,
+    "weight_change_l2_rel": 1.0204821029545297,
+    "px|all": {
+     "rmse": 8.992,
+     "bias": 0.568
+    },
+    "bldg|all": {
+     "rmse": 9.585,
+     "bias": 1.407
+    },
+    "px|0-3": {
+     "rmse": 7.072,
+     "bias": 2.209
+    },
+    "px|3-10": {
+     "rmse": 9.876,
+     "bias": 3.112
+    },
+    "px|10-30": {
+     "rmse": 10.597,
+     "bias": -0.587
+    },
+    "px|>30": {
+     "rmse": 8.242,
+     "bias": -1.912
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 8.99726094949113,
+    "weight_change_l2_rel": 0.5493046671467743,
+    "px|all": {
+     "rmse": 9.44,
+     "bias": 1.208
+    },
+    "bldg|all": {
+     "rmse": 10.024,
+     "bias": 2.199
+    },
+    "px|0-3": {
+     "rmse": 7.763,
+     "bias": 2.452
+    },
+    "px|3-10": {
+     "rmse": 10.755,
+     "bias": 3.714
+    },
+    "px|10-30": {
+     "rmse": 10.996,
+     "bias": 0.29
+    },
+    "px|>30": {
+     "rmse": 8.056,
+     "bias": -0.835
+    }
+   }
+  ]
+ },
+ "Barcelona_d1_A_t2": {
+  "city": "Barcelona",
+  "draw": 1,
+  "condition": "A",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.448628766193092,
+    "weight_change_l2_rel": 1.0083310054967594,
+    "px|all": {
+     "rmse": 9.091,
+     "bias": -0.106
+    },
+    "bldg|all": {
+     "rmse": 9.837,
+     "bias": 0.335
+    },
+    "px|0-3": {
+     "rmse": 6.543,
+     "bias": 1.928
+    },
+    "px|3-10": {
+     "rmse": 8.715,
+     "bias": 0.874
+    },
+    "px|10-30": {
+     "rmse": 11.014,
+     "bias": -1.771
+    },
+    "px|>30": {
+     "rmse": 9.244,
+     "bias": -1.442
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 8.198615159091911,
+    "weight_change_l2_rel": 1.0088799704082307,
+    "px|all": {
+     "rmse": 9.04,
+     "bias": -0.814
+    },
+    "bldg|all": {
+     "rmse": 9.794,
+     "bias": -0.734
+    },
+    "px|0-3": {
+     "rmse": 6.182,
+     "bias": 1.744
+    },
+    "px|3-10": {
+     "rmse": 8.358,
+     "bias": 0.033
+    },
+    "px|10-30": {
+     "rmse": 11.089,
+     "bias": -2.82
+    },
+    "px|>30": {
+     "rmse": 9.477,
+     "bias": -2.552
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 8.454601146694296,
+    "weight_change_l2_rel": 0.5184185130697565,
+    "px|all": {
+     "rmse": 8.963,
+     "bias": 0.759
+    },
+    "bldg|all": {
+     "rmse": 9.419,
+     "bias": 1.418
+    },
+    "px|0-3": {
+     "rmse": 7.456,
+     "bias": 2.392
+    },
+    "px|3-10": {
+     "rmse": 9.845,
+     "bias": 3.3
+    },
+    "px|10-30": {
+     "rmse": 10.332,
+     "bias": -0.445
+    },
+    "px|>30": {
+     "rmse": 8.065,
+     "bias": -1.557
+    }
+   }
+  ]
+ },
+ "Barcelona_d1_B_t0": {
+  "city": "Barcelona",
+  "draw": 1,
+  "condition": "B",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.678305635587721,
+    "weight_change_l2_rel": 1.0421704731754737,
+    "px|all": {
+     "rmse": 9.335,
+     "bias": -0.861
+    },
+    "bldg|all": {
+     "rmse": 10.144,
+     "bias": -0.84
+    },
+    "px|0-3": {
+     "rmse": 6.419,
+     "bias": 1.847
+    },
+    "px|3-10": {
+     "rmse": 8.683,
+     "bias": 0.612
+    },
+    "px|10-30": {
+     "rmse": 11.367,
+     "bias": -2.607
+    },
+    "px|>30": {
+     "rmse": 9.974,
+     "bias": -4.057
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 12.564240334942873,
+    "weight_change_l2_rel": 1.0788991349180341,
+    "px|all": {
+     "rmse": 12.144,
+     "bias": 3.304
+    },
+    "bldg|all": {
+     "rmse": 13.901,
+     "bias": 5.849
+    },
+    "px|0-3": {
+     "rmse": 8.385,
+     "bias": 2.439
+    },
+    "px|3-10": {
+     "rmse": 11.593,
+     "bias": 2.988
+    },
+    "px|10-30": {
+     "rmse": 14.907,
+     "bias": 3.683
+    },
+    "px|>30": {
+     "rmse": 12.385,
+     "bias": 4.751
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 8.991464138431953,
+    "weight_change_l2_rel": 0.9937928553482013,
+    "px|all": {
+     "rmse": 9.105,
+     "bias": 3.184
+    },
+    "bldg|all": {
+     "rmse": 9.859,
+     "bias": 4.263
+    },
+    "px|0-3": {
+     "rmse": 8.321,
+     "bias": 4.324
+    },
+    "px|3-10": {
+     "rmse": 10.884,
+     "bias": 6.204
+    },
+    "px|10-30": {
+     "rmse": 9.935,
+     "bias": 2.406
+    },
+    "px|>30": {
+     "rmse": 7.614,
+     "bias": 0.777
+    }
+   }
+  ]
+ },
+ "Barcelona_d1_B_t1": {
+  "city": "Barcelona",
+  "draw": 1,
+  "condition": "B",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 16.982446062525884,
+    "weight_change_l2_rel": 1.0293543097715931,
+    "px|all": {
+     "rmse": 17.92,
+     "bias": -13.099
+    },
+    "bldg|all": {
+     "rmse": 22.51,
+     "bias": -20.487
+    },
+    "px|0-3": {
+     "rmse": 0.667,
+     "bias": 0.127
+    },
+    "px|3-10": {
+     "rmse": 6.353,
+     "bias": -6.074
+    },
+    "px|10-30": {
+     "rmse": 21.615,
+     "bias": -21.121
+    },
+    "px|>30": {
+     "rmse": 30.401,
+     "bias": -30.066
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 16.928132080061612,
+    "weight_change_l2_rel": 0.9910749920084285,
+    "px|all": {
+     "rmse": 17.847,
+     "bias": -13.004
+    },
+    "bldg|all": {
+     "rmse": 22.439,
+     "bias": -20.379
+    },
+    "px|0-3": {
+     "rmse": 0.718,
+     "bias": 0.184
+    },
+    "px|3-10": {
+     "rmse": 6.121,
+     "bias": -5.836
+    },
+    "px|10-30": {
+     "rmse": 21.481,
+     "bias": -20.982
+    },
+    "px|>30": {
+     "rmse": 30.388,
+     "bias": -30.058
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 18.95210456550326,
+    "weight_change_l2_rel": 0.9962122162444187,
+    "px|all": {
+     "rmse": 19.774,
+     "bias": -14.557
+    },
+    "bldg|all": {
+     "rmse": 24.994,
+     "bias": -22.882
+    },
+    "px|0-3": {
+     "rmse": 0.301,
+     "bias": -0.043
+    },
+    "px|3-10": {
+     "rmse": 7.102,
+     "bias": -6.925
+    },
+    "px|10-30": {
+     "rmse": 23.839,
+     "bias": -23.31
+    },
+    "px|>30": {
+     "rmse": 33.582,
+     "bias": -33.272
+    }
+   }
+  ]
+ },
+ "Barcelona_d1_B_t2": {
+  "city": "Barcelona",
+  "draw": 1,
+  "condition": "B",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 9.212055774496847,
+    "weight_change_l2_rel": 1.2174967081945034,
+    "px|all": {
+     "rmse": 9.644,
+     "bias": -0.447
+    },
+    "bldg|all": {
+     "rmse": 10.695,
+     "bias": 0.185
+    },
+    "px|0-3": {
+     "rmse": 5.951,
+     "bias": 1.674
+    },
+    "px|3-10": {
+     "rmse": 9.053,
+     "bias": 0.97
+    },
+    "px|10-30": {
+     "rmse": 12.049,
+     "bias": -2.12
+    },
+    "px|>30": {
+     "rmse": 10.41,
+     "bias": -2.219
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 10.37216814960533,
+    "weight_change_l2_rel": 0.18721944831948084,
+    "px|all": {
+     "rmse": 10.187,
+     "bias": 4.566
+    },
+    "bldg|all": {
+     "rmse": 11.065,
+     "bias": 6.659
+    },
+    "px|0-3": {
+     "rmse": 9.7,
+     "bias": 4.005
+    },
+    "px|3-10": {
+     "rmse": 14.025,
+     "bias": 9.505
+    },
+    "px|10-30": {
+     "rmse": 10.48,
+     "bias": 4.574
+    },
+    "px|>30": {
+     "rmse": 8.19,
+     "bias": 3.632
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 8.12613713840884,
+    "weight_change_l2_rel": 0.9693178995088166,
+    "px|all": {
+     "rmse": 8.512,
+     "bias": 1.262
+    },
+    "bldg|all": {
+     "rmse": 8.819,
+     "bias": 1.967
+    },
+    "px|0-3": {
+     "rmse": 7.822,
+     "bias": 2.81
+    },
+    "px|3-10": {
+     "rmse": 10.762,
+     "bias": 5.512
+    },
+    "px|10-30": {
+     "rmse": 9.104,
+     "bias": 0.067
+    },
+    "px|>30": {
+     "rmse": 7.23,
+     "bias": -1.692
+    }
+   }
+  ]
+ },
+ "Barcelona_d2_A_t0": {
+  "city": "Barcelona",
+  "draw": 2,
+  "condition": "A",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.021418504477046,
+    "weight_change_l2_rel": 0.3268891841663504,
+    "px|all": {
+     "rmse": 8.611,
+     "bias": 0.081
+    },
+    "bldg|all": {
+     "rmse": 9.231,
+     "bias": 0.699
+    },
+    "px|0-3": {
+     "rmse": 6.495,
+     "bias": 2.01
+    },
+    "px|3-10": {
+     "rmse": 9.036,
+     "bias": 2.208
+    },
+    "px|10-30": {
+     "rmse": 10.247,
+     "bias": -1.43
+    },
+    "px|>30": {
+     "rmse": 8.399,
+     "bias": -1.971
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 8.079481051519041,
+    "weight_change_l2_rel": 0.17205147838477264,
+    "px|all": {
+     "rmse": 8.548,
+     "bias": 0.642
+    },
+    "bldg|all": {
+     "rmse": 8.945,
+     "bias": 1.117
+    },
+    "px|0-3": {
+     "rmse": 7.364,
+     "bias": 2.55
+    },
+    "px|3-10": {
+     "rmse": 9.582,
+     "bias": 3.886
+    },
+    "px|10-30": {
+     "rmse": 9.587,
+     "bias": -0.611
+    },
+    "px|>30": {
+     "rmse": 7.875,
+     "bias": -2.639
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.675606017727878,
+    "weight_change_l2_rel": 0.31805981825624735,
+    "px|all": {
+     "rmse": 8.492,
+     "bias": 0.243
+    },
+    "bldg|all": {
+     "rmse": 9.293,
+     "bias": 0.995
+    },
+    "px|0-3": {
+     "rmse": 6.32,
+     "bias": 2.031
+    },
+    "px|3-10": {
+     "rmse": 9.323,
+     "bias": 2.515
+    },
+    "px|10-30": {
+     "rmse": 10.039,
+     "bias": -1.491
+    },
+    "px|>30": {
+     "rmse": 8.464,
+     "bias": -0.86
+    }
+   }
+  ]
+ },
+ "Barcelona_d2_A_t1": {
+  "city": "Barcelona",
+  "draw": 2,
+  "condition": "A",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 7.759065715367863,
+    "weight_change_l2_rel": 0.18327919879322518,
+    "px|all": {
+     "rmse": 8.334,
+     "bias": 0.533
+    },
+    "bldg|all": {
+     "rmse": 8.634,
+     "bias": 0.911
+    },
+    "px|0-3": {
+     "rmse": 7.358,
+     "bias": 2.57
+    },
+    "px|3-10": {
+     "rmse": 9.865,
+     "bias": 4.316
+    },
+    "px|10-30": {
+     "rmse": 9.165,
+     "bias": -0.903
+    },
+    "px|>30": {
+     "rmse": 7.507,
+     "bias": -2.848
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 8.395357409483104,
+    "weight_change_l2_rel": 0.4528114855451875,
+    "px|all": {
+     "rmse": 8.915,
+     "bias": 0.72
+    },
+    "bldg|all": {
+     "rmse": 9.433,
+     "bias": 1.474
+    },
+    "px|0-3": {
+     "rmse": 7.256,
+     "bias": 2.323
+    },
+    "px|3-10": {
+     "rmse": 10.164,
+     "bias": 3.49
+    },
+    "px|10-30": {
+     "rmse": 10.357,
+     "bias": -0.54
+    },
+    "px|>30": {
+     "rmse": 7.902,
+     "bias": -1.467
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.82510339383483,
+    "weight_change_l2_rel": 0.4326560026075775,
+    "px|all": {
+     "rmse": 8.478,
+     "bias": 0.142
+    },
+    "bldg|all": {
+     "rmse": 8.859,
+     "bias": 0.475
+    },
+    "px|0-3": {
+     "rmse": 7.033,
+     "bias": 2.316
+    },
+    "px|3-10": {
+     "rmse": 9.667,
+     "bias": 3.463
+    },
+    "px|10-30": {
+     "rmse": 9.665,
+     "bias": -1.429
+    },
+    "px|>30": {
+     "rmse": 7.848,
+     "bias": -3.003
+    }
+   }
+  ]
+ },
+ "Barcelona_d2_A_t2": {
+  "city": "Barcelona",
+  "draw": 2,
+  "condition": "A",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.211515849544586,
+    "weight_change_l2_rel": 0.9968394381197491,
+    "px|all": {
+     "rmse": 8.847,
+     "bias": -0.195
+    },
+    "bldg|all": {
+     "rmse": 9.562,
+     "bias": 0.386
+    },
+    "px|0-3": {
+     "rmse": 6.282,
+     "bias": 1.831
+    },
+    "px|3-10": {
+     "rmse": 8.639,
+     "bias": 1.02
+    },
+    "px|10-30": {
+     "rmse": 10.767,
+     "bias": -1.772
+    },
+    "px|>30": {
+     "rmse": 8.921,
+     "bias": -1.874
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 7.732987186694316,
+    "weight_change_l2_rel": 0.17992103412330107,
+    "px|all": {
+     "rmse": 8.395,
+     "bias": -0.115
+    },
+    "bldg|all": {
+     "rmse": 8.776,
+     "bias": -0.046
+    },
+    "px|0-3": {
+     "rmse": 6.949,
+     "bias": 2.313
+    },
+    "px|3-10": {
+     "rmse": 8.853,
+     "bias": 2.627
+    },
+    "px|10-30": {
+     "rmse": 9.574,
+     "bias": -1.792
+    },
+    "px|>30": {
+     "rmse": 8.201,
+     "bias": -3.368
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.566522462529712,
+    "weight_change_l2_rel": 0.18131079637014313,
+    "px|all": {
+     "rmse": 8.246,
+     "bias": -0.139
+    },
+    "bldg|all": {
+     "rmse": 8.639,
+     "bias": -0.017
+    },
+    "px|0-3": {
+     "rmse": 6.776,
+     "bias": 2.274
+    },
+    "px|3-10": {
+     "rmse": 8.923,
+     "bias": 2.89
+    },
+    "px|10-30": {
+     "rmse": 9.397,
+     "bias": -1.895
+    },
+    "px|>30": {
+     "rmse": 8.073,
+     "bias": -3.271
+    }
+   }
+  ]
+ },
+ "Barcelona_d2_B_t0": {
+  "city": "Barcelona",
+  "draw": 2,
+  "condition": "B",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 7.860356277376998,
+    "weight_change_l2_rel": 1.0108203920912409,
+    "px|all": {
+     "rmse": 8.804,
+     "bias": -1.655
+    },
+    "bldg|all": {
+     "rmse": 9.539,
+     "bias": -2.078
+    },
+    "px|0-3": {
+     "rmse": 5.799,
+     "bias": 1.64
+    },
+    "px|3-10": {
+     "rmse": 7.834,
+     "bias": -0.598
+    },
+    "px|10-30": {
+     "rmse": 10.812,
+     "bias": -3.99
+    },
+    "px|>30": {
+     "rmse": 9.698,
+     "bias": -4.584
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 9.645935687012308,
+    "weight_change_l2_rel": 0.16705313537249883,
+    "px|all": {
+     "rmse": 9.778,
+     "bias": 3.023
+    },
+    "bldg|all": {
+     "rmse": 10.696,
+     "bias": 4.862
+    },
+    "px|0-3": {
+     "rmse": 8.362,
+     "bias": 2.939
+    },
+    "px|3-10": {
+     "rmse": 11.359,
+     "bias": 5.256
+    },
+    "px|10-30": {
+     "rmse": 10.97,
+     "bias": 2.685
+    },
+    "px|>30": {
+     "rmse": 8.908,
+     "bias": 3.107
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.774938436456513,
+    "weight_change_l2_rel": 0.143083040881146,
+    "px|all": {
+     "rmse": 8.525,
+     "bias": 0.299
+    },
+    "bldg|all": {
+     "rmse": 9.048,
+     "bias": 0.751
+    },
+    "px|0-3": {
+     "rmse": 6.939,
+     "bias": 2.237
+    },
+    "px|3-10": {
+     "rmse": 8.973,
+     "bias": 2.057
+    },
+    "px|10-30": {
+     "rmse": 9.881,
+     "bias": -1.221
+    },
+    "px|>30": {
+     "rmse": 8.073,
+     "bias": -1.57
+    }
+   }
+  ]
+ },
+ "Barcelona_d2_B_t1": {
+  "city": "Barcelona",
+  "draw": 2,
+  "condition": "B",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 8.28405320464276,
+    "weight_change_l2_rel": 0.35591059479236264,
+    "px|all": {
+     "rmse": 8.761,
+     "bias": 0.541
+    },
+    "bldg|all": {
+     "rmse": 9.253,
+     "bias": 1.136
+    },
+    "px|0-3": {
+     "rmse": 7.179,
+     "bias": 2.36
+    },
+    "px|3-10": {
+     "rmse": 9.748,
+     "bias": 3.499
+    },
+    "px|10-30": {
+     "rmse": 10.103,
+     "bias": -0.728
+    },
+    "px|>30": {
+     "rmse": 8.058,
+     "bias": -2.311
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 7.270889226145661,
+    "weight_change_l2_rel": 0.6723733389171601,
+    "px|all": {
+     "rmse": 8.011,
+     "bias": 0.033
+    },
+    "bldg|all": {
+     "rmse": 8.224,
+     "bias": 0.186
+    },
+    "px|0-3": {
+     "rmse": 7.067,
+     "bias": 2.603
+    },
+    "px|3-10": {
+     "rmse": 9.275,
+     "bias": 4.319
+    },
+    "px|10-30": {
+     "rmse": 8.616,
+     "bias": -1.751
+    },
+    "px|>30": {
+     "rmse": 7.993,
+     "bias": -4.071
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.4753059111985705,
+    "weight_change_l2_rel": 0.682493982840582,
+    "px|all": {
+     "rmse": 8.165,
+     "bias": 0.219
+    },
+    "bldg|all": {
+     "rmse": 8.405,
+     "bias": 0.548
+    },
+    "px|0-3": {
+     "rmse": 7.143,
+     "bias": 2.558
+    },
+    "px|3-10": {
+     "rmse": 9.51,
+     "bias": 4.289
+    },
+    "px|10-30": {
+     "rmse": 8.901,
+     "bias": -1.43
+    },
+    "px|>30": {
+     "rmse": 7.887,
+     "bias": -3.526
+    }
+   }
+  ]
+ },
+ "Barcelona_d2_B_t2": {
+  "city": "Barcelona",
+  "draw": 2,
+  "condition": "B",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 9.070876090532467,
+    "weight_change_l2_rel": 1.1458577026450691,
+    "px|all": {
+     "rmse": 9.432,
+     "bias": 2.169
+    },
+    "bldg|all": {
+     "rmse": 10.027,
+     "bias": 3.642
+    },
+    "px|0-3": {
+     "rmse": 8.401,
+     "bias": 2.947
+    },
+    "px|3-10": {
+     "rmse": 12.998,
+     "bias": 7.659
+    },
+    "px|10-30": {
+     "rmse": 10.274,
+     "bias": 1.729
+    },
+    "px|>30": {
+     "rmse": 7.258,
+     "bias": -1.43
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 8.635666316653145,
+    "weight_change_l2_rel": 1.0046660987148397,
+    "px|all": {
+     "rmse": 9.193,
+     "bias": 0.36
+    },
+    "bldg|all": {
+     "rmse": 9.851,
+     "bias": 0.981
+    },
+    "px|0-3": {
+     "rmse": 7.163,
+     "bias": 2.158
+    },
+    "px|3-10": {
+     "rmse": 9.203,
+     "bias": 1.479
+    },
+    "px|10-30": {
+     "rmse": 10.924,
+     "bias": -0.793
+    },
+    "px|>30": {
+     "rmse": 8.759,
+     "bias": -1.851
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 7.040752902817213,
+    "weight_change_l2_rel": 9.05954916257799e-06,
+    "px|all": {
+     "rmse": 7.976,
+     "bias": -1.823
+    },
+    "bldg|all": {
+     "rmse": 8.498,
+     "bias": -3.271
+    },
+    "px|0-3": {
+     "rmse": 6.657,
+     "bias": 2.669
+    },
+    "px|3-10": {
+     "rmse": 8.122,
+     "bias": 4.094
+    },
+    "px|10-30": {
+     "rmse": 8.047,
+     "bias": -4.616
+    },
+    "px|>30": {
+     "rmse": 10.588,
+     "bias": -9.137
+    }
+   }
+  ]
+ },
+ "NewYork_d0_A_t0": {
+  "city": "NewYork",
+  "draw": 0,
+  "condition": "A",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 13.428710107921882,
+    "weight_change_l2_rel": 0.6378912518851021,
+    "px|all": {
+     "rmse": 14.365,
+     "bias": -1.136
+    },
+    "bldg|all": {
+     "rmse": 20.55,
+     "bias": -3.635
+    },
+    "px|0-3": {
+     "rmse": 8.408,
+     "bias": 2.97
+    },
+    "px|3-10": {
+     "rmse": 14.412,
+     "bias": 6.852
+    },
+    "px|10-30": {
+     "rmse": 12.495,
+     "bias": 1.56
+    },
+    "px|>30": {
+     "rmse": 27.12,
+     "bias": -19.568
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 13.323341806717897,
+    "weight_change_l2_rel": 0.43304363211357494,
+    "px|all": {
+     "rmse": 14.811,
+     "bias": -2.342
+    },
+    "bldg|all": {
+     "rmse": 21.555,
+     "bias": -4.987
+    },
+    "px|0-3": {
+     "rmse": 6.548,
+     "bias": 1.796
+    },
+    "px|3-10": {
+     "rmse": 13.175,
+     "bias": 3.896
+    },
+    "px|10-30": {
+     "rmse": 13.664,
+     "bias": 0.361
+    },
+    "px|>30": {
+     "rmse": 29.747,
+     "bias": -20.604
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 12.773780063809463,
+    "weight_change_l2_rel": 0.4066249123392585,
+    "px|all": {
+     "rmse": 14.555,
+     "bias": -2.509
+    },
+    "bldg|all": {
+     "rmse": 21.129,
+     "bias": -5.73
+    },
+    "px|0-3": {
+     "rmse": 6.694,
+     "bias": 1.971
+    },
+    "px|3-10": {
+     "rmse": 12.665,
+     "bias": 4.159
+    },
+    "px|10-30": {
+     "rmse": 12.539,
+     "bias": -0.298
+    },
+    "px|>30": {
+     "rmse": 29.414,
+     "bias": -21.597
+    }
+   }
+  ]
+ },
+ "NewYork_d0_A_t1": {
+  "city": "NewYork",
+  "draw": 0,
+  "condition": "A",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 36.24063120788896,
+    "weight_change_l2_rel": 3.601088089844181,
+    "px|all": {
+     "rmse": 28.45,
+     "bias": 3.499
+    },
+    "bldg|all": {
+     "rmse": 39.828,
+     "bias": 2.041
+    },
+    "px|0-3": {
+     "rmse": 21.438,
+     "bias": 7.64
+    },
+    "px|3-10": {
+     "rmse": 32.897,
+     "bias": 10.746
+    },
+    "px|10-30": {
+     "rmse": 29.662,
+     "bias": 1.489
+    },
+    "px|>30": {
+     "rmse": 44.074,
+     "bias": -10.533
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 33.27132452394671,
+    "weight_change_l2_rel": 3.601088089844181,
+    "px|all": {
+     "rmse": 25.988,
+     "bias": 0.168
+    },
+    "bldg|all": {
+     "rmse": 37.156,
+     "bias": -3.643
+    },
+    "px|0-3": {
+     "rmse": 18.14,
+     "bias": 5.507
+    },
+    "px|3-10": {
+     "rmse": 28.779,
+     "bias": 6.95
+    },
+    "px|10-30": {
+     "rmse": 26.518,
+     "bias": -3.394
+    },
+    "px|>30": {
+     "rmse": 43.077,
+     "bias": -16.599
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 31.968514350150407,
+    "weight_change_l2_rel": 3.601088089844181,
+    "px|all": {
+     "rmse": 25.009,
+     "bias": -1.255
+    },
+    "bldg|all": {
+     "rmse": 36.111,
+     "bias": -6.209
+    },
+    "px|0-3": {
+     "rmse": 16.68,
+     "bias": 4.662
+    },
+    "px|3-10": {
+     "rmse": 26.902,
+     "bias": 5.348
+    },
+    "px|10-30": {
+     "rmse": 25.24,
+     "bias": -5.525
+    },
+    "px|>30": {
+     "rmse": 42.815,
+     "bias": -19.388
+    }
+   }
+  ]
+ },
+ "NewYork_d0_A_t2": {
+  "city": "NewYork",
+  "draw": 0,
+  "condition": "A",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 36.12794939876603,
+    "weight_change_l2_rel": 13.286543766722113,
+    "px|all": {
+     "rmse": 30.974,
+     "bias": 7.516
+    },
+    "bldg|all": {
+     "rmse": 37.518,
+     "bias": 1.693
+    },
+    "px|0-3": {
+     "rmse": 27.798,
+     "bias": 13.678
+    },
+    "px|3-10": {
+     "rmse": 31.085,
+     "bias": 11.157
+    },
+    "px|10-30": {
+     "rmse": 27.968,
+     "bias": 0.586
+    },
+    "px|>30": {
+     "rmse": 42.278,
+     "bias": -8.517
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 14.21178775003996,
+    "weight_change_l2_rel": 3.7776477976518006,
+    "px|all": {
+     "rmse": 15.388,
+     "bias": -1.545
+    },
+    "bldg|all": {
+     "rmse": 20.887,
+     "bias": -5.569
+    },
+    "px|0-3": {
+     "rmse": 9.023,
+     "bias": 2.907
+    },
+    "px|3-10": {
+     "rmse": 15.743,
+     "bias": 7.2
+    },
+    "px|10-30": {
+     "rmse": 13.333,
+     "bias": 0.581
+    },
+    "px|>30": {
+     "rmse": 29.027,
+     "bias": -20.797
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 13.730650706840652,
+    "weight_change_l2_rel": 0.507872608021658,
+    "px|all": {
+     "rmse": 14.677,
+     "bias": -2.001
+    },
+    "bldg|all": {
+     "rmse": 21.244,
+     "bias": -4.214
+    },
+    "px|0-3": {
+     "rmse": 7.113,
+     "bias": 1.927
+    },
+    "px|3-10": {
+     "rmse": 14.013,
+     "bias": 4.425
+    },
+    "px|10-30": {
+     "rmse": 13.749,
+     "bias": 0.732
+    },
+    "px|>30": {
+     "rmse": 28.795,
+     "bias": -19.576
+    }
+   }
+  ]
+ },
+ "NewYork_d0_B_t0": {
+  "city": "NewYork",
+  "draw": 0,
+  "condition": "B",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 34.96999540545251,
+    "weight_change_l2_rel": 21.56969608197834,
+    "px|all": {
+     "rmse": 26.513,
+     "bias": 0.37
+    },
+    "bldg|all": {
+     "rmse": 33.62,
+     "bias": -2.224
+    },
+    "px|0-3": {
+     "rmse": 17.338,
+     "bias": 4.213
+    },
+    "px|3-10": {
+     "rmse": 29.565,
+     "bias": 8.07
+    },
+    "px|10-30": {
+     "rmse": 30.545,
+     "bias": -0.419
+    },
+    "px|>30": {
+     "rmse": 43.479,
+     "bias": -13.819
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 44.272249649557416,
+    "weight_change_l2_rel": 47.92464403551424,
+    "px|all": {
+     "rmse": 37.883,
+     "bias": -1.779
+    },
+    "bldg|all": {
+     "rmse": 29.305,
+     "bias": -11.387
+    },
+    "px|0-3": {
+     "rmse": 22.769,
+     "bias": 4.484
+    },
+    "px|3-10": {
+     "rmse": 35.994,
+     "bias": 10.748
+    },
+    "px|10-30": {
+     "rmse": 46.973,
+     "bias": -1.323
+    },
+    "px|>30": {
+     "rmse": 63.217,
+     "bias": -26.532
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 41.011969686693305,
+    "weight_change_l2_rel": 2.962496801760198,
+    "px|all": {
+     "rmse": 31.871,
+     "bias": 9.344
+    },
+    "bldg|all": {
+     "rmse": 50.006,
+     "bias": 25.477
+    },
+    "px|0-3": {
+     "rmse": 15.499,
+     "bias": 3.128
+    },
+    "px|3-10": {
+     "rmse": 35.007,
+     "bias": 11.684
+    },
+    "px|10-30": {
+     "rmse": 43.013,
+     "bias": 20.558
+    },
+    "px|>30": {
+     "rmse": 54.398,
+     "bias": 20.579
+    }
+   }
+  ]
+ },
+ "NewYork_d0_B_t1": {
+  "city": "NewYork",
+  "draw": 0,
+  "condition": "B",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 51.39926767292871,
+    "weight_change_l2_rel": 34.03052197895513,
+    "px|all": {
+     "rmse": 43.302,
+     "bias": 1.382
+    },
+    "bldg|all": {
+     "rmse": 33.159,
+     "bias": -6.457
+    },
+    "px|0-3": {
+     "rmse": 26.837,
+     "bias": 5.78
+    },
+    "px|3-10": {
+     "rmse": 44.874,
+     "bias": 10.586
+    },
+    "px|10-30": {
+     "rmse": 54.173,
+     "bias": -1.024
+    },
+    "px|>30": {
+     "rmse": 70.484,
+     "bias": -13.515
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 16.997297849923815,
+    "weight_change_l2_rel": 8.4965007623304,
+    "px|all": {
+     "rmse": 16.734,
+     "bias": -2.432
+    },
+    "bldg|all": {
+     "rmse": 22.207,
+     "bias": -7.057
+    },
+    "px|0-3": {
+     "rmse": 8.797,
+     "bias": 2.277
+    },
+    "px|3-10": {
+     "rmse": 15.786,
+     "bias": 3.926
+    },
+    "px|10-30": {
+     "rmse": 16.601,
+     "bias": -2.516
+    },
+    "px|>30": {
+     "rmse": 31.777,
+     "bias": -20.142
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 13.351187380000562,
+    "weight_change_l2_rel": 2.033918179787209,
+    "px|all": {
+     "rmse": 14.868,
+     "bias": -2.997
+    },
+    "bldg|all": {
+     "rmse": 21.493,
+     "bias": -7.609
+    },
+    "px|0-3": {
+     "rmse": 7.338,
+     "bias": 2.17
+    },
+    "px|3-10": {
+     "rmse": 12.929,
+     "bias": 4.077
+    },
+    "px|10-30": {
+     "rmse": 12.192,
+     "bias": -2.311
+    },
+    "px|>30": {
+     "rmse": 29.866,
+     "bias": -23.17
+    }
+   }
+  ]
+ },
+ "NewYork_d0_B_t2": {
+  "city": "NewYork",
+  "draw": 0,
+  "condition": "B",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 18.544638743072156,
+    "weight_change_l2_rel": 1.7218523343305283,
+    "px|all": {
+     "rmse": 18.52,
+     "bias": -0.256
+    },
+    "bldg|all": {
+     "rmse": 24.619,
+     "bias": -6.66
+    },
+    "px|0-3": {
+     "rmse": 13.204,
+     "bias": 6.17
+    },
+    "px|3-10": {
+     "rmse": 15.818,
+     "bias": 3.301
+    },
+    "px|10-30": {
+     "rmse": 16.659,
+     "bias": -4.283
+    },
+    "px|>30": {
+     "rmse": 31.921,
+     "bias": -19.927
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 23.711562061599647,
+    "weight_change_l2_rel": 2.4229977061219135,
+    "px|all": {
+     "rmse": 18.877,
+     "bias": -3.189
+    },
+    "bldg|all": {
+     "rmse": 28.323,
+     "bias": -6.732
+    },
+    "px|0-3": {
+     "rmse": 9.064,
+     "bias": 1.591
+    },
+    "px|3-10": {
+     "rmse": 18.239,
+     "bias": 1.004
+    },
+    "px|10-30": {
+     "rmse": 20.467,
+     "bias": -6.295
+    },
+    "px|>30": {
+     "rmse": 35.731,
+     "bias": -17.973
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 12.833873719064139,
+    "weight_change_l2_rel": 0.5159384364988286,
+    "px|all": {
+     "rmse": 14.768,
+     "bias": -2.751
+    },
+    "bldg|all": {
+     "rmse": 21.469,
+     "bias": -6.287
+    },
+    "px|0-3": {
+     "rmse": 6.435,
+     "bias": 1.836
+    },
+    "px|3-10": {
+     "rmse": 12.513,
+     "bias": 3.771
+    },
+    "px|10-30": {
+     "rmse": 12.579,
+     "bias": -0.85
+    },
+    "px|>30": {
+     "rmse": 30.205,
+     "bias": -21.909
+    }
+   }
+  ]
+ },
+ "NewYork_d1_A_t0": {
+  "city": "NewYork",
+  "draw": 1,
+  "condition": "A",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 28.503380364807583,
+    "weight_change_l2_rel": 2.736284591945419,
+    "px|all": {
+     "rmse": 26.742,
+     "bias": 5.531
+    },
+    "bldg|all": {
+     "rmse": 31.71,
+     "bias": 0.201
+    },
+    "px|0-3": {
+     "rmse": 23.919,
+     "bias": 11.448
+    },
+    "px|3-10": {
+     "rmse": 24.289,
+     "bias": 6.564
+    },
+    "px|10-30": {
+     "rmse": 23.794,
+     "bias": -1.054
+    },
+    "px|>30": {
+     "rmse": 37.195,
+     "bias": -9.523
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 27.551069741981653,
+    "weight_change_l2_rel": 2.9885263340284003,
+    "px|all": {
+     "rmse": 26.253,
+     "bias": 4.826
+    },
+    "bldg|all": {
+     "rmse": 31.597,
+     "bias": -0.707
+    },
+    "px|0-3": {
+     "rmse": 23.298,
+     "bias": 10.931
+    },
+    "px|3-10": {
+     "rmse": 24.845,
+     "bias": 7.207
+    },
+    "px|10-30": {
+     "rmse": 23.575,
+     "bias": -1.049
+    },
+    "px|>30": {
+     "rmse": 36.691,
+     "bias": -11.783
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 13.894740896009232,
+    "weight_change_l2_rel": 0.47003837277857985,
+    "px|all": {
+     "rmse": 14.681,
+     "bias": -2.048
+    },
+    "bldg|all": {
+     "rmse": 21.274,
+     "bias": -4.777
+    },
+    "px|0-3": {
+     "rmse": 7.498,
+     "bias": 2.177
+    },
+    "px|3-10": {
+     "rmse": 13.905,
+     "bias": 4.304
+    },
+    "px|10-30": {
+     "rmse": 13.45,
+     "bias": -0.52
+    },
+    "px|>30": {
+     "rmse": 28.602,
+     "bias": -19.54
+    }
+   }
+  ]
+ },
+ "NewYork_d1_A_t1": {
+  "city": "NewYork",
+  "draw": 1,
+  "condition": "A",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 25.377897375408207,
+    "weight_change_l2_rel": 2.340090974719009,
+    "px|all": {
+     "rmse": 22.107,
+     "bias": 0.783
+    },
+    "bldg|all": {
+     "rmse": 31.28,
+     "bias": -2.373
+    },
+    "px|0-3": {
+     "rmse": 15.417,
+     "bias": 5.644
+    },
+    "px|3-10": {
+     "rmse": 23.731,
+     "bias": 6.144
+    },
+    "px|10-30": {
+     "rmse": 22.988,
+     "bias": -1.602
+    },
+    "px|>30": {
+     "rmse": 36.497,
+     "bias": -15.149
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 16.50889579129544,
+    "weight_change_l2_rel": 1.1573822557180307,
+    "px|all": {
+     "rmse": 16.198,
+     "bias": -0.688
+    },
+    "bldg|all": {
+     "rmse": 22.997,
+     "bias": -3.99
+    },
+    "px|0-3": {
+     "rmse": 10.027,
+     "bias": 3.969
+    },
+    "px|3-10": {
+     "rmse": 16.015,
+     "bias": 4.715
+    },
+    "px|10-30": {
+     "rmse": 15.744,
+     "bias": -1.119
+    },
+    "px|>30": {
+     "rmse": 29.195,
+     "bias": -17.729
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 13.573295898963451,
+    "weight_change_l2_rel": 0.3232369152778695,
+    "px|all": {
+     "rmse": 14.747,
+     "bias": -2.311
+    },
+    "bldg|all": {
+     "rmse": 21.439,
+     "bias": -4.985
+    },
+    "px|0-3": {
+     "rmse": 6.837,
+     "bias": 1.861
+    },
+    "px|3-10": {
+     "rmse": 13.417,
+     "bias": 3.79
+    },
+    "px|10-30": {
+     "rmse": 13.589,
+     "bias": -0.283
+    },
+    "px|>30": {
+     "rmse": 29.348,
+     "bias": -20.041
+    }
+   }
+  ]
+ },
+ "NewYork_d1_A_t2": {
+  "city": "NewYork",
+  "draw": 1,
+  "condition": "A",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 29.541192719594314,
+    "weight_change_l2_rel": 3.122571578066765,
+    "px|all": {
+     "rmse": 27.767,
+     "bias": 5.342
+    },
+    "bldg|all": {
+     "rmse": 33.832,
+     "bias": -0.508
+    },
+    "px|0-3": {
+     "rmse": 24.797,
+     "bias": 11.695
+    },
+    "px|3-10": {
+     "rmse": 28.253,
+     "bias": 10.109
+    },
+    "px|10-30": {
+     "rmse": 24.816,
+     "bias": -0.368
+    },
+    "px|>30": {
+     "rmse": 38.295,
+     "bias": -12.692
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 15.545697057642984,
+    "weight_change_l2_rel": 1.5460915916066549,
+    "px|all": {
+     "rmse": 17.516,
+     "bias": -4.629
+    },
+    "bldg|all": {
+     "rmse": 25.815,
+     "bias": -12.985
+    },
+    "px|0-3": {
+     "rmse": 8.189,
+     "bias": 2.937
+    },
+    "px|3-10": {
+     "rmse": 13.17,
+     "bias": 1.104
+    },
+    "px|10-30": {
+     "rmse": 15.708,
+     "bias": -8.897
+    },
+    "px|>30": {
+     "rmse": 35.176,
+     "bias": -28.482
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 21.10826088303549,
+    "weight_change_l2_rel": 1.8273349423736422,
+    "px|all": {
+     "rmse": 18.249,
+     "bias": -1.623
+    },
+    "bldg|all": {
+     "rmse": 26.89,
+     "bias": -4.305
+    },
+    "px|0-3": {
+     "rmse": 10.594,
+     "bias": 2.863
+    },
+    "px|3-10": {
+     "rmse": 19.518,
+     "bias": 4.189
+    },
+    "px|10-30": {
+     "rmse": 19.301,
+     "bias": -2.659
+    },
+    "px|>30": {
+     "rmse": 32.761,
+     "bias": -17.561
+    }
+   }
+  ]
+ },
+ "NewYork_d1_B_t0": {
+  "city": "NewYork",
+  "draw": 1,
+  "condition": "B",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 33.08474827265578,
+    "weight_change_l2_rel": 7.84792610023081,
+    "px|all": {
+     "rmse": 38.045,
+     "bias": 10.808
+    },
+    "bldg|all": {
+     "rmse": 33.035,
+     "bias": -0.827
+    },
+    "px|0-3": {
+     "rmse": 41.272,
+     "bias": 19.873
+    },
+    "px|3-10": {
+     "rmse": 34.823,
+     "bias": 14.887
+    },
+    "px|10-30": {
+     "rmse": 25.347,
+     "bias": -0.963
+    },
+    "px|>30": {
+     "rmse": 36.444,
+     "bias": -11.089
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 19.735835529481236,
+    "weight_change_l2_rel": 2.807568310670698,
+    "px|all": {
+     "rmse": 19.329,
+     "bias": -1.672
+    },
+    "bldg|all": {
+     "rmse": 28.404,
+     "bias": -4.3
+    },
+    "px|0-3": {
+     "rmse": 11.872,
+     "bias": 3.057
+    },
+    "px|3-10": {
+     "rmse": 20.767,
+     "bias": 5.948
+    },
+    "px|10-30": {
+     "rmse": 20.375,
+     "bias": -0.47
+    },
+    "px|>30": {
+     "rmse": 33.95,
+     "bias": -20.861
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 16.27744929089168,
+    "weight_change_l2_rel": 1.37345484120075,
+    "px|all": {
+     "rmse": 16.638,
+     "bias": -0.829
+    },
+    "bldg|all": {
+     "rmse": 23.519,
+     "bias": -5.089
+    },
+    "px|0-3": {
+     "rmse": 11.072,
+     "bias": 4.43
+    },
+    "px|3-10": {
+     "rmse": 16.866,
+     "bias": 6.545
+    },
+    "px|10-30": {
+     "rmse": 15.164,
+     "bias": -1.393
+    },
+    "px|>30": {
+     "rmse": 29.457,
+     "bias": -20.21
+    }
+   }
+  ]
+ },
+ "NewYork_d1_B_t1": {
+  "city": "NewYork",
+  "draw": 1,
+  "condition": "B",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 28.181512064783366,
+    "weight_change_l2_rel": 17.198787019044737,
+    "px|all": {
+     "rmse": 24.281,
+     "bias": 4.747
+    },
+    "bldg|all": {
+     "rmse": 32.912,
+     "bias": 5.592
+    },
+    "px|0-3": {
+     "rmse": 18.749,
+     "bias": 7.599
+    },
+    "px|3-10": {
+     "rmse": 26.048,
+     "bias": 8.614
+    },
+    "px|10-30": {
+     "rmse": 26.133,
+     "bias": 4.167
+    },
+    "px|>30": {
+     "rmse": 36.527,
+     "bias": -5.486
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 45.321905217297875,
+    "weight_change_l2_rel": 264.62715756499784,
+    "px|all": {
+     "rmse": 64.707,
+     "bias": 0.253
+    },
+    "bldg|all": {
+     "rmse": 28.764,
+     "bias": -2.963
+    },
+    "px|0-3": {
+     "rmse": 75.434,
+     "bias": 4.831
+    },
+    "px|3-10": {
+     "rmse": 48.123,
+     "bias": 4.04
+    },
+    "px|10-30": {
+     "rmse": 40.697,
+     "bias": -1.267
+    },
+    "px|>30": {
+     "rmse": 38.906,
+     "bias": -15.224
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 97.90695363675879,
+    "weight_change_l2_rel": 634.4129543317555,
+    "px|all": {
+     "rmse": 149.263,
+     "bias": -2.138
+    },
+    "bldg|all": {
+     "rmse": 37.952,
+     "bias": -12.555
+    },
+    "px|0-3": {
+     "rmse": 178.288,
+     "bias": 5.838
+    },
+    "px|3-10": {
+     "rmse": 106.723,
+     "bias": 4.965
+    },
+    "px|10-30": {
+     "rmse": 86.884,
+     "bias": -4.227
+    },
+    "px|>30": {
+     "rmse": 63.48,
+     "bias": -29.709
+    }
+   }
+  ]
+ },
+ "NewYork_d1_B_t2": {
+  "city": "NewYork",
+  "draw": 1,
+  "condition": "B",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 28.167708086308405,
+    "weight_change_l2_rel": 2.5645224723565034,
+    "px|all": {
+     "rmse": 25.466,
+     "bias": 4.729
+    },
+    "bldg|all": {
+     "rmse": 31.776,
+     "bias": 0.089
+    },
+    "px|0-3": {
+     "rmse": 21.633,
+     "bias": 10.386
+    },
+    "px|3-10": {
+     "rmse": 24.247,
+     "bias": 6.412
+    },
+    "px|10-30": {
+     "rmse": 23.854,
+     "bias": -0.798
+    },
+    "px|>30": {
+     "rmse": 37.075,
+     "bias": -10.493
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 13.195563113972128,
+    "weight_change_l2_rel": 0.6001837941319722,
+    "px|all": {
+     "rmse": 14.631,
+     "bias": -2.103
+    },
+    "bldg|all": {
+     "rmse": 21.065,
+     "bias": -5.535
+    },
+    "px|0-3": {
+     "rmse": 8.055,
+     "bias": 2.515
+    },
+    "px|3-10": {
+     "rmse": 13.912,
+     "bias": 5.391
+    },
+    "px|10-30": {
+     "rmse": 12.262,
+     "bias": -0.715
+    },
+    "px|>30": {
+     "rmse": 28.414,
+     "bias": -21.053
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 13.436972012069642,
+    "weight_change_l2_rel": 0.3552565394227426,
+    "px|all": {
+     "rmse": 14.456,
+     "bias": -1.655
+    },
+    "bldg|all": {
+     "rmse": 20.807,
+     "bias": -3.983
+    },
+    "px|0-3": {
+     "rmse": 7.703,
+     "bias": 2.316
+    },
+    "px|3-10": {
+     "rmse": 14.177,
+     "bias": 5.394
+    },
+    "px|10-30": {
+     "rmse": 13.047,
+     "bias": 0.853
+    },
+    "px|>30": {
+     "rmse": 27.903,
+     "bias": -19.277
+    }
+   }
+  ]
+ },
+ "NewYork_d2_A_t0": {
+  "city": "NewYork",
+  "draw": 2,
+  "condition": "A",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 26.407422528606432,
+    "weight_change_l2_rel": 12.129381822515757,
+    "px|all": {
+     "rmse": 28.324,
+     "bias": 8.981
+    },
+    "bldg|all": {
+     "rmse": 34.861,
+     "bias": 7.88
+    },
+    "px|0-3": {
+     "rmse": 25.003,
+     "bias": 12.347
+    },
+    "px|3-10": {
+     "rmse": 29.194,
+     "bias": 11.656
+    },
+    "px|10-30": {
+     "rmse": 27.606,
+     "bias": 5.702
+    },
+    "px|>30": {
+     "rmse": 38.225,
+     "bias": -0.36
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 40.29578055230321,
+    "weight_change_l2_rel": 12.409275821123389,
+    "px|all": {
+     "rmse": 43.597,
+     "bias": 15.682
+    },
+    "bldg|all": {
+     "rmse": 52.483,
+     "bias": 15.076
+    },
+    "px|0-3": {
+     "rmse": 40.059,
+     "bias": 19.36
+    },
+    "px|3-10": {
+     "rmse": 46.601,
+     "bias": 21.043
+    },
+    "px|10-30": {
+     "rmse": 40.452,
+     "bias": 11.084
+    },
+    "px|>30": {
+     "rmse": 56.175,
+     "bias": 6.021
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 34.67552415850663,
+    "weight_change_l2_rel": 17.99805333593412,
+    "px|all": {
+     "rmse": 35.484,
+     "bias": 12.093
+    },
+    "bldg|all": {
+     "rmse": 46.515,
+     "bias": 15.186
+    },
+    "px|0-3": {
+     "rmse": 29.209,
+     "bias": 13.219
+    },
+    "px|3-10": {
+     "rmse": 38.051,
+     "bias": 15.363
+    },
+    "px|10-30": {
+     "rmse": 36.89,
+     "bias": 10.494
+    },
+    "px|>30": {
+     "rmse": 50.76,
+     "bias": 9.043
+    }
+   }
+  ]
+ },
+ "NewYork_d2_A_t1": {
+  "city": "NewYork",
+  "draw": 2,
+  "condition": "A",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 35.75729215676427,
+    "weight_change_l2_rel": 6.352047579556619,
+    "px|all": {
+     "rmse": 36.521,
+     "bias": 11.383
+    },
+    "bldg|all": {
+     "rmse": 46.894,
+     "bias": 12.896
+    },
+    "px|0-3": {
+     "rmse": 31.292,
+     "bias": 13.48
+    },
+    "px|3-10": {
+     "rmse": 41.777,
+     "bias": 18.382
+    },
+    "px|10-30": {
+     "rmse": 36.75,
+     "bias": 9.202
+    },
+    "px|>30": {
+     "rmse": 50.112,
+     "bias": 4.816
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 36.03116369768346,
+    "weight_change_l2_rel": 6.621150233147644,
+    "px|all": {
+     "rmse": 35.957,
+     "bias": 8.645
+    },
+    "bldg|all": {
+     "rmse": 47.579,
+     "bias": 8.897
+    },
+    "px|0-3": {
+     "rmse": 29.611,
+     "bias": 11.495
+    },
+    "px|3-10": {
+     "rmse": 42.099,
+     "bias": 16.863
+    },
+    "px|10-30": {
+     "rmse": 36.218,
+     "bias": 5.833
+    },
+    "px|>30": {
+     "rmse": 51.732,
+     "bias": -0.211
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 12.518700198123277,
+    "weight_change_l2_rel": 0.40037115955664226,
+    "px|all": {
+     "rmse": 14.458,
+     "bias": -2.457
+    },
+    "bldg|all": {
+     "rmse": 20.876,
+     "bias": -5.972
+    },
+    "px|0-3": {
+     "rmse": 7.185,
+     "bias": 2.176
+    },
+    "px|3-10": {
+     "rmse": 12.941,
+     "bias": 4.716
+    },
+    "px|10-30": {
+     "rmse": 11.851,
+     "bias": -0.65
+    },
+    "px|>30": {
+     "rmse": 28.976,
+     "bias": -21.8
+    }
+   }
+  ]
+ },
+ "NewYork_d2_A_t2": {
+  "city": "NewYork",
+  "draw": 2,
+  "condition": "A",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 36.355455832376386,
+    "weight_change_l2_rel": 2.751702882747944,
+    "px|all": {
+     "rmse": 31.973,
+     "bias": 11.171
+    },
+    "bldg|all": {
+     "rmse": 47.741,
+     "bias": 26.128
+    },
+    "px|0-3": {
+     "rmse": 22.0,
+     "bias": 5.989
+    },
+    "px|3-10": {
+     "rmse": 41.877,
+     "bias": 20.419
+    },
+    "px|10-30": {
+     "rmse": 42.249,
+     "bias": 23.059
+    },
+    "px|>30": {
+     "rmse": 45.864,
+     "bias": 16.972
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 18.556556857638203,
+    "weight_change_l2_rel": 1.0248582679235931,
+    "px|all": {
+     "rmse": 17.032,
+     "bias": 1.451
+    },
+    "bldg|all": {
+     "rmse": 25.126,
+     "bias": 4.583
+    },
+    "px|0-3": {
+     "rmse": 10.335,
+     "bias": 2.578
+    },
+    "px|3-10": {
+     "rmse": 20.66,
+     "bias": 7.174
+    },
+    "px|10-30": {
+     "rmse": 21.019,
+     "bias": 6.466
+    },
+    "px|>30": {
+     "rmse": 27.884,
+     "bias": -8.182
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 17.406098191194,
+    "weight_change_l2_rel": 0.9598317591411871,
+    "px|all": {
+     "rmse": 16.495,
+     "bias": 0.387
+    },
+    "bldg|all": {
+     "rmse": 24.226,
+     "bias": 1.944
+    },
+    "px|0-3": {
+     "rmse": 9.736,
+     "bias": 2.383
+    },
+    "px|3-10": {
+     "rmse": 19.172,
+     "bias": 5.896
+    },
+    "px|10-30": {
+     "rmse": 19.326,
+     "bias": 3.996
+    },
+    "px|>30": {
+     "rmse": 28.142,
+     "bias": -10.985
+    }
+   }
+  ]
+ },
+ "NewYork_d2_B_t0": {
+  "city": "NewYork",
+  "draw": 2,
+  "condition": "B",
+  "try": 0,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 36.379070033937346,
+    "weight_change_l2_rel": 4.940320237411854,
+    "px|all": {
+     "rmse": 34.845,
+     "bias": 9.201
+    },
+    "bldg|all": {
+     "rmse": 48.134,
+     "bias": 12.094
+    },
+    "px|0-3": {
+     "rmse": 27.786,
+     "bias": 10.883
+    },
+    "px|3-10": {
+     "rmse": 44.393,
+     "bias": 20.881
+    },
+    "px|10-30": {
+     "rmse": 37.983,
+     "bias": 10.61
+    },
+    "px|>30": {
+     "rmse": 49.48,
+     "bias": -0.012
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 14.225225317653253,
+    "weight_change_l2_rel": 1.0229421875446965,
+    "px|all": {
+     "rmse": 14.768,
+     "bias": -0.984
+    },
+    "bldg|all": {
+     "rmse": 21.4,
+     "bias": -1.875
+    },
+    "px|0-3": {
+     "rmse": 7.742,
+     "bias": 2.205
+    },
+    "px|3-10": {
+     "rmse": 15.268,
+     "bias": 5.556
+    },
+    "px|10-30": {
+     "rmse": 15.126,
+     "bias": 2.693
+    },
+    "px|>30": {
+     "rmse": 27.713,
+     "bias": -16.835
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 15.456563641455533,
+    "weight_change_l2_rel": 1.0969665220186418,
+    "px|all": {
+     "rmse": 15.324,
+     "bias": -0.054
+    },
+    "bldg|all": {
+     "rmse": 22.239,
+     "bias": 0.496
+    },
+    "px|0-3": {
+     "rmse": 8.849,
+     "bias": 2.401
+    },
+    "px|3-10": {
+     "rmse": 17.253,
+     "bias": 6.148
+    },
+    "px|10-30": {
+     "rmse": 17.0,
+     "bias": 3.88
+    },
+    "px|>30": {
+     "rmse": 27.024,
+     "bias": -13.477
+    }
+   }
+  ]
+ },
+ "NewYork_d2_B_t1": {
+  "city": "NewYork",
+  "draw": 2,
+  "condition": "B",
+  "try": 1,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 38.63598664813442,
+    "weight_change_l2_rel": 4.8631985366618595,
+    "px|all": {
+     "rmse": 40.278,
+     "bias": 13.435
+    },
+    "bldg|all": {
+     "rmse": 49.627,
+     "bias": 12.623
+    },
+    "px|0-3": {
+     "rmse": 36.044,
+     "bias": 17.302
+    },
+    "px|3-10": {
+     "rmse": 43.091,
+     "bias": 17.643
+    },
+    "px|10-30": {
+     "rmse": 37.784,
+     "bias": 8.388
+    },
+    "px|>30": {
+     "rmse": 53.988,
+     "bias": 3.71
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 20.385404482046784,
+    "weight_change_l2_rel": 2.64161623899895,
+    "px|all": {
+     "rmse": 21.246,
+     "bias": 1.019
+    },
+    "bldg|all": {
+     "rmse": 29.519,
+     "bias": -2.668
+    },
+    "px|0-3": {
+     "rmse": 16.401,
+     "bias": 6.188
+    },
+    "px|3-10": {
+     "rmse": 25.679,
+     "bias": 13.427
+    },
+    "px|10-30": {
+     "rmse": 20.566,
+     "bias": 2.06
+    },
+    "px|>30": {
+     "rmse": 33.052,
+     "bias": -20.365
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 13.39052454394718,
+    "weight_change_l2_rel": 0.7116050770313969,
+    "px|all": {
+     "rmse": 14.49,
+     "bias": -1.237
+    },
+    "bldg|all": {
+     "rmse": 20.816,
+     "bias": -3.209
+    },
+    "px|0-3": {
+     "rmse": 8.346,
+     "bias": 2.618
+    },
+    "px|3-10": {
+     "rmse": 14.869,
+     "bias": 6.194
+    },
+    "px|10-30": {
+     "rmse": 13.349,
+     "bias": 1.497
+    },
+    "px|>30": {
+     "rmse": 27.143,
+     "bias": -18.721
+    }
+   }
+  ]
+ },
+ "NewYork_d2_B_t2": {
+  "city": "NewYork",
+  "draw": 2,
+  "condition": "B",
+  "try": 2,
+  "rounds_done": 3,
+  "failed_round": null,
+  "edits": [
+   {
+    "round": 1,
+    "train_rmse": 44.3956188182824,
+    "weight_change_l2_rel": 4.973692437578952,
+    "px|all": {
+     "rmse": 46.636,
+     "bias": 18.951
+    },
+    "bldg|all": {
+     "rmse": 57.174,
+     "bias": 20.042
+    },
+    "px|0-3": {
+     "rmse": 41.235,
+     "bias": 21.772
+    },
+    "px|3-10": {
+     "rmse": 43.5,
+     "bias": 15.063
+    },
+    "px|10-30": {
+     "rmse": 43.752,
+     "bias": 11.973
+    },
+    "px|>30": {
+     "rmse": 64.439,
+     "bias": 16.078
+    }
+   },
+   {
+    "round": 2,
+    "train_rmse": 13.554413357487618,
+    "weight_change_l2_rel": 1.0752481071424302,
+    "px|all": {
+     "rmse": 14.494,
+     "bias": -1.133
+    },
+    "bldg|all": {
+     "rmse": 20.783,
+     "bias": -3.102
+    },
+    "px|0-3": {
+     "rmse": 8.504,
+     "bias": 2.688
+    },
+    "px|3-10": {
+     "rmse": 15.144,
+     "bias": 6.426
+    },
+    "px|10-30": {
+     "rmse": 13.37,
+     "bias": 1.479
+    },
+    "px|>30": {
+     "rmse": 26.944,
+     "bias": -18.401
+    }
+   },
+   {
+    "round": 3,
+    "train_rmse": 13.961897234742183,
+    "weight_change_l2_rel": 0.79240246606266,
+    "px|all": {
+     "rmse": 15.042,
+     "bias": -1.756
+    },
+    "bldg|all": {
+     "rmse": 21.783,
+     "bias": -4.443
+    },
+    "px|0-3": {
+     "rmse": 8.328,
+     "bias": 2.506
+    },
+    "px|3-10": {
+     "rmse": 14.858,
+     "bias": 4.641
+    },
+    "px|10-30": {
+     "rmse": 14.191,
+     "bias": -0.7
+    },
+    "px|>30": {
+     "rmse": 28.43,
+     "bias": -18.943
+    }
+   }
+  ]
+ }
+}

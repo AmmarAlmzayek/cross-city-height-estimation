@@ -1,0 +1,12 @@
+Your edit gives this error on the same 10 tiles:
+
+Overall: RMSE 8.264 m, mean error (prediction minus truth) +1.098 m.
+
+| true height | RMSE (m) | mean error (m) | share of total squared error |
+|---|---|---|---|
+| 0-3 m | 5.919 | +1.631 | 20.9% |
+| 3-10 m | 8.800 | +1.895 | 9.4% |
+| 10-30 m | 10.260 | +0.718 | 62.2% |
+| >30 m | 6.970 | -0.126 | 7.5% |
+
+You may revise the 33 numbers to lower the overall error further (or keep them if you think they are best). Reply with the same JSON format.
