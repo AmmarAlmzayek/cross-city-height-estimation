@@ -44,12 +44,13 @@ Two metrics, defined in the survey:
 | UNET | U-Net, ImageNet ResNet-34 encoder | continuous regression baseline |
 | BINS | the same U-Net with an AdaBins-style head, 128 adaptive bins over 0-200 m | distribution-aware head |
 | DAV2 | Depth Anything V2 Base, fine-tuned end to end | pretrained depth prior, 4x UNET's parameters |
+| DA3 | Depth Anything 3 Base, fine-tuned end to end | newer depth prior, DAV2's size; linear output x 10 m (ReLU and softplus outputs collapsed to 0 m) |
 | RS3DAda | released SynRS3D weights | zero-shot only, never trained on DFC2023 |
 
-UNET, BINS and DAV2 share one recipe: L1 loss on raw metres, AdamW, 200
+UNET, BINS, DAV2 and DA3 share one recipe: L1 loss on raw metres, AdamW, 200
 warmup steps then cosine decay, 5000 steps at an effective batch of 8, flips
 and 90 degree rotations, fp16. The last checkpoint is scored; no target
-data is used to choose anything. 2 seeds for E1 and E2. 72 trained models
+data is used to choose anything. 2 seeds for E1 and E2. 102 trained models
 in total.
 
 ## Results
@@ -57,36 +58,43 @@ in total.
 Pixel RMSE in metres on the target test halves, E1 / E2 / gamma, mean of 2
 seeds:
 
-| City | UNET | BINS | DAV2 | RS3DAda (E2) |
-|---|---|---|---|---|
-| New York | 14.72 / 22.99 / 1.56 | 14.81 / 22.88 / 1.54 | 13.16 / 18.10 / 1.38 | 17.15 |
-| Barcelona | 8.41 / 11.08 / 1.32 | 8.28 / 10.33 / 1.25 | 6.67 / 8.55 / 1.28 | 12.79 |
-| Rio | 10.66 / 9.48 / 0.89 | 11.80 / 11.20 / 0.95 | 7.85 / 7.61 / 0.97 | 8.50 |
-| San Diego | 1.97 / 2.42 / 1.23 | 1.95 / 2.40 / 1.23 | 1.92 / 2.09 / 1.09 | 2.58 |
-| Brasilia | 1.53 / 3.88 / 2.54 | 1.58 / 5.36 / 3.40 | 1.42 / 1.90 / 1.34 | 3.30 |
+| City | UNET | BINS | DAV2 | DA3 | RS3DAda (E2) |
+|---|---|---|---|---|---|
+| New York | 14.72 / 22.99 / 1.56 | 14.81 / 22.88 / 1.54 | 13.16 / 18.10 / 1.38 | 14.87 / 22.42 / 1.51 | 17.15 |
+| Barcelona | 8.41 / 11.08 / 1.32 | 8.28 / 10.33 / 1.25 | 6.67 / 8.55 / 1.28 | 8.57 / 9.10 / 1.06 | 12.79 |
+| Rio | 10.66 / 9.48 / 0.89 | 11.80 / 11.20 / 0.95 | 7.85 / 7.61 / 0.97 | 9.54 / 9.05 / 0.95 | 8.50 |
+| San Diego | 1.97 / 2.42 / 1.23 | 1.95 / 2.40 / 1.23 | 1.92 / 2.09 / 1.09 | 2.15 / 2.27 / 1.06 | 2.58 |
+| Brasilia | 1.53 / 3.88 / 2.54 | 1.58 / 5.36 / 3.40 | 1.42 / 1.90 / 1.34 | 1.73 / 2.61 / 1.51 | 3.30 |
 
 E3 pixel rho with 10 / 25 tiles, mean of 3 draws:
 
-| City | UNET | DAV2 |
-|---|---|---|
-| New York | 0.90 / 0.95 | 0.96 / 1.08 |
-| Barcelona | 0.42 / 0.61 | 0.89 / 1.02 |
-| San Diego | 0.79 / 0.88 | 1.03 / 1.11 |
+| City | UNET | DAV2 | DA3 |
+|---|---|---|---|
+| New York | 0.90 / 0.95 | 0.96 / 1.08 | 1.00 / 1.09 |
+| Barcelona | 0.42 / 0.61 | 0.89 / 1.02 | 2.50 / 2.88 |
+| San Diego | 0.79 / 0.88 | 1.03 / 1.11 | -1.80 / 1.26 |
+
+DA3's rho is not a win: its in-domain model is weak, so its gaps are small,
+and its E3 errors stay above DAV2's in every city. One San Diego draw with 10
+tiles ended worse than E2.
 
 Findings:
 
 - Transfer costs accuracy: gamma is clearly above 1 in 4 of 5 cities.
 - The target city changes the error far more than the model does.
-- DAV2 is best everywhere and degrades least. BINS is no better than UNET,
-  so a bin head alone does not fix tall buildings.
-- Transferred UNET and BINS collapse to about 0 m on New York; 10 labelled
-  tiles undo it.
+- DAV2 is best everywhere. BINS is no better than UNET, so a bin head alone
+  does not fix tall buildings.
+- DA3, the newer Depth Anything, is worse than DAV2 in every city under the
+  same recipe, about at UNET's level.
+- Transferred UNET and BINS collapse to about 0 m on New York, and DA3 nearly
+  does (mean prediction 0.5 m); 10 labelled tiles undo it.
 - Above 30 m, buildings are underestimated by about 20 m even with local
   training, and transfer roughly doubles that.
 
 Caveats: E1 has only 36 to 42 local tiles per city (112 for Brasilia), so
 gamma is likely a lower bound; DAV2 differs from UNET in both size and
-pretraining; hyperparameters are standard defaults, not tuned; 2 seeds and
+pretraining; DA3 runs its multi-view Base checkpoint with an untuned learning
+rate; hyperparameters are standard defaults, not tuned; 2 seeds and
 3 draws give only rough spreads.
 
 Full tables, height-band errors and notes: `results/e1e2/summary.md` and
@@ -103,6 +111,14 @@ notebooks and the result tables, not for training.
 ```bash
 pip install -r requirements.txt
 pip install segmentation-models-pytorch==0.6.0 transformers==4.57.6   # for training and scoring
+```
+
+DA3 runs in a separate copy of the training env, because the full
+`depth-anything-3` dependency list would replace PyTorch:
+
+```bash
+pip install depth-anything-3==0.1.1 --no-deps
+pip install einops omegaconf addict
 ```
 
 ### Data
@@ -127,6 +143,7 @@ python -m src.data.make_splits                      # writes configs/splits/ (al
 python -m src.data.make_fewshot                     # writes configs/splits/fewshot/ (already committed)
 MODEL=unet SEEDS_E1="0 1" bash scripts/run_e1e2.sh  # E1 and E2, also MODEL=bins and MODEL=dav2
 bash scripts/run_e3.sh                              # E3 for UNET and DAV2 (needs the E2 seed-0 runs)
+bash scripts/run_da3.sh                             # all DA3 runs (env height-da3, see below)
 python -m src.eval.e1e2_table                       # results/e1e2/summary.md
 python -m src.eval.e3_table                         # results/e3/summary.md
 ```
@@ -141,12 +158,13 @@ RS3DAda zero-shot: `python -m src.eval.zero_shot_rs3dada` (weights in
 ```
 configs/splits/     split files (train halves, test halves, source train/val, few-shot draws)
 src/data/           DFC2023 loading, split and few-shot draw generation
-src/models/         BINS head, DAV2 wrapper, RS3DAda (copied from SynRS3D)
-src/train.py        training for all three models
+src/models/         BINS head, DAV2 and DA3 wrappers, RS3DAda (copied from SynRS3D)
+src/train.py        training for all four models
 src/eval/           metrics, scoring, result tables, notebook exports
-scripts/            batch runners for E1/E2 and E3
+scripts/            batch runners for E1/E2, E3 and DA3; notebook 03 generator
 results/            per-tile error sums, summaries, training logs
 notebooks/          GPU check, data viewer, RS3DAda results, experiments overview
+report/             IEEE report (main.tex), tables and figures from src/eval/report_assets.py
 docs/               experiment plan, dataset notes, discussion log
 ```
 
@@ -157,3 +175,5 @@ docs/               experiment plan, dataset notes, discussion log
   `LICENSE` file there).
 - Depth Anything V2 weights: `depth-anything/Depth-Anything-V2-Base-hf` on
   Hugging Face.
+- Depth Anything 3: the `depth-anything-3` package and `depth-anything/DA3-BASE`
+  weights (Apache 2.0).
