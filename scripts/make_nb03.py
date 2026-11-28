@@ -460,7 +460,7 @@ Inspired by the "weight-space programming" blog (an LLM reads a failing network'
 - **Information:** the same 10 labelled tiles as E3 (draws 0 to 2), so this counts as adaptation **with target labels**, like E3.
 - **How one run works:** the LLM gets the 33 numbers, the mean of each signal per true-height band on the 10 tiles, and the current error. It replies with 33 new numbers. We score them on the 10 tiles and send the new error back; it revises; 3 edits in one chat. **The 3rd edit is the result**, scored once on the test half. Edit 1 is the "one-shot" result.
 - **Two conditions:** **A** shows the error per height band, **B** only the overall error.
-- **Repeats:** 2 cities x 3 draws x 2 conditions x 3 tries (fresh chats with the same prompt) = **36 GLM runs** (z.ai `glm-5.3`, API, low reasoning effort; higher effort never answered). Claude Opus 5.5 was run by hand in claude.ai for 2 of these cells, as a side check.
+- **Repeats:** 2 cities x 3 draws x 2 conditions x 3 tries (fresh chats with the same prompt) = **36 GLM runs** (z.ai `glm-5.3`, API, low reasoning effort; higher effort never answered).
 - **Comparisons**, all from the same E2 model and the same 10 tiles: a 2-number output fix (scale and offset), a **gradient fit of the same 33 weights**, and E3 (whole network). The **ceiling** fits the 33 weights on the test half itself: a cheat, shown only as the best any such edit could do.
 """)
 
@@ -469,10 +469,9 @@ LE = ROOT / "results/llm_edit"
 ceil = json.loads((LE / "ceiling.json").read_text())
 basel = json.loads((LE / "baselines.json").read_text())
 glm = json.loads((LE / "glm-5.3/test_scores.json").read_text())
-cla = json.loads((LE / "claude-opus-5.5-chat/test_scores.json").read_text())
 e3all = pd.read_csv(ROOT / "results/e3/cities.csv")
 LC = ["NewYork", "Barcelona"]
-GCOL = {"A": "#7b3fbf", "B": "#c99ae0"}; CCOL = "#d1662b"
+GCOL = {"A": "#7b3fbf", "B": "#c99ae0"}
 
 def ref_rows(c):
     e3v = e3all[(e3all.city == c) & (e3all.model == "DAV2") & (e3all.tiles == 10) & (e3all.subset == "px") & (e3all.band == "all")].rmse
@@ -492,8 +491,6 @@ for k, c in enumerate(LC):
         ax[k].scatter(x, np.clip(v, None, refs["E2 (no edit)"] * 1.6), s=36, color=GCOL[cond], edgecolor="white", zorder=3,
                       label=f"GLM cond {cond} (final edit, one dot per chat)")
         ax[k].hlines(np.median(v), i - 0.25, i + 0.25, color=GCOL[cond], lw=3, zorder=4)
-    cv = [r["edits"][-1]["px|all"]["rmse"] for r in cla.values() if r["city"] == c]
-    ax[k].scatter([0.35] * len(cv), cv, marker="*", s=180, color=CCOL, zorder=5, label="Claude Opus 5.5 (1 chat)")
     styles = {"E2 (no edit)": ("#555", "-"), "scale+offset": ("#999", ":"), "gradient fit": ("#2a78d6", "--"),
               "ceiling (cheat)": ("#999", "-."), "E3 (whole net)": ("#1baf7a", "--"), "E1 (local)": ("#1baf7a", ":")}
     for name, val in refs.items():
@@ -503,12 +500,12 @@ for k, c in enumerate(LC):
     ax[k].set_title(f"{c}: final LLM edits vs the other fixes (thick bar = median)")
     ax[k].set_ylabel("test pixel RMSE (m)")
     h, l = ax[k].get_legend_handles_labels()
-    keep = [i for i, t in enumerate(l) if not t.startswith(("GLM", "Claude"))]
+    keep = [i for i, t in enumerate(l) if not t.startswith("GLM")]
     ax[k].legend([h[i] for i in keep], [l[i] for i in keep], fontsize=7.5, frameon=False,
                  loc="upper left", bbox_to_anchor=(1.0, 1.0))
 h, l = ax[0].get_legend_handles_labels()
-pts = [i for i, t in enumerate(l) if t.startswith(("GLM", "Claude"))]
-fig.legend([h[i] for i in pts], [l[i] for i in pts], ncol=3, fontsize=8, frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.02))
+pts = [i for i, t in enumerate(l) if t.startswith("GLM")]
+fig.legend([h[i] for i in pts], [l[i] for i in pts], ncol=2, fontsize=8, frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.02))
 plt.tight_layout(rect=(0, 0.06, 1, 1)); plt.show()
 print("Points above 1.6 x E2 are drawn at that line (New York has one GLM edit at 149 m).")
 """)
@@ -540,9 +537,6 @@ for k, c in enumerate(LC):
         rs = [r for r in glm.values() if r["city"] == c and r["condition"] == cond]
         med = [np.median([r["edits"][i]["px|all"]["rmse"] for r in rs]) for i in range(3)]
         ax[k].plot([1, 2, 3], med, "-o", color=GCOL[cond], lw=2, label=f"GLM cond {cond}")
-    for r in cla.values():
-        if r["city"] == c:
-            ax[k].plot([1, 2, 3], [e["px|all"]["rmse"] for e in r["edits"]], "-*", color=CCOL, ms=10, lw=1.5, label="Claude (1 chat)")
     refs = ref_rows(c)
     ax[k].axhline(refs["E2 (no edit)"], color="#555", lw=1.2, label="E2 (no edit)")
     ax[k].axhline(refs["gradient fit"], color="#2a78d6", ls="--", lw=1.2, label="gradient fit")
@@ -567,7 +561,6 @@ md(r"""
 - **New York:** the median GLM edit (14.75 m, rho 0.68) beats the gradient fit (15.45 m, rho 0.53). Caution: the 10 tiles hold fewer tall buildings than the test half (7.7% vs 17.7% of pixels), so edits that lift heights *more* than those tiles justify happen to suit the rest of the city. The gradient fit matches the 10 tiles best and transfers worst.
 - **Barcelona**, where the 10 tiles are representative, is the fairer test: the median GLM edit barely helps (rho 0.09) and **no GLM chat beats the gradient fit** (0 of 18).
 - **Feedback matters:** one-shot edits are mostly worse than no edit; the 2nd and 3rd edits recover. Seeing the band errors (A) helps a little over B.
-- **Claude** (2 hand-run chats) was steadier and its predictions of its own errors were closer: best of all LLM chats in Barcelona (7.92 m), between GLM's good tries in New York (14.98 m). Two chats are not enough to rank the models.
 - **No 33-weight edit gets close to E3**: the ceiling is rho about 0.8, and the 32 signals barely separate tall from mid-rise buildings, so tall buildings stay underestimated after every edit. Editing can re-weight what the network already computes, not add what it lacks.
 
 ## 9. Summary
@@ -591,7 +584,7 @@ md(r"""
 - The fixed recipes (5000 steps; E3 1000 steps at one third of the learning rate) were set in advance and not tuned.
 - Rio and San Diego gammas and rhos rest on small or uneven halves and small gaps.
 - Tiles overlap about 2x, so tile counts overstate the ground covered.
-- LLM edits: GLM 5.3 at its lowest reasoning effort (higher effort never answered); Claude only 2 hand-run chats in claude.ai; New York's LLM gain is partly because its 10 tiles under-represent tall buildings; only DAV2's last layer and 2 cities.
+- LLM edits: GLM 5.3 at its lowest reasoning effort (higher effort never answered); New York's LLM gain is partly because its 10 tiles under-represent tall buildings; only DAV2's last layer and 2 cities.
 """)
 
 nb = nbf.v4.new_notebook(cells=cells)
