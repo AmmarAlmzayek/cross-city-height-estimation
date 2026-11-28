@@ -37,7 +37,7 @@ def load(path: Path) -> list[dict]:
         return [{k: (v if k in ("tile", "city") else float(v)) for k, v in r.items()} for r in csv.DictReader(f)]
 
 
-MODELS = ["UNET", "DAV2", "BINS"]  # trained by us; run dirs e1_*/e2_* (UNET) or <model>_e1_* etc.
+MODELS = ["UNET", "DAV2", "BINS", "DA3"]  # trained by us; run dirs e1_*/e2_* (UNET) or <model>_e1_* etc.
 
 
 def main() -> None:

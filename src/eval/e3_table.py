@@ -27,7 +27,7 @@ from src.eval.e1e2_table import load
 from src.eval.height_metrics import BANDS, summarise
 
 TARGETS = ["NewYork", "Barcelona", "SanDiego"]
-MODELS = {"UNET": "", "DAV2": "dav2_"}
+MODELS = {"UNET": "", "DAV2": "dav2_", "DA3": "da3_"}
 E1E2, RES, SPLITS = Path("results/e1e2"), Path("results/e3"), Path("configs/splits")
 
 
