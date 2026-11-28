@@ -51,7 +51,7 @@ height, and the mean of each signal over those pixels.
 Choose new values for the 33 numbers so that the overall root mean squared error of the predicted \
 height over ALL pixels of these tiles is as low as possible. The same edited layer will then be \
 used on other images of this city, so prefer changes you can justify from the data over fitting \
-noise.
+noise. Reason approximately from the tables: exact least-squares arithmetic is not needed and you cannot run code, so keep your reasoning focused and give your best estimate.
 
 Reply with exactly this JSON (32 weights in the order w_1..w_32):
 {{"explanation": "<what you changed and why, under 200 words>", "weight": [w_1, ..., w_32], "bias": b}}"""

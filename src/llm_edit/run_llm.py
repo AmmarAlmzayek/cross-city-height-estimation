@@ -61,6 +61,8 @@ def one_run(backend, model, city, d, cond, t, out: Path, dev) -> None:
             reply = chat(backend, model, SYSTEM, msgs)
             log["calls"].append({"round": r, "fix": fix, "seconds": round(time.time() - t0, 1),
                                  "request": msgs[-1]["content"], **reply})
+            if reply.get("finish_reason") in ("length", "max_tokens") and not reply["text"].strip():
+                continue  # ran out of budget while reasoning: retry the same request, history unchanged
             msgs.append({"role": "assistant", "content": reply["text"]})
             try:
                 w, b, why = parse_reply(reply["text"])
