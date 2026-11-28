@@ -172,7 +172,8 @@ Read these before doing anything substantive:
   and softplus collapsed to 0 m). E1 / E2 / gamma: NewYork 14.87 / 22.42 /
   1.51, Barcelona 8.57 / 9.10 / 1.06, Rio 9.54 / 9.05 / 0.95, SanDiego
   2.15 / 2.27 / 1.06, Brasilia 1.73 / 2.61 / 1.51. Worse than DAV2 in all 10
-  cells, about UNET level. E3 rho looks high (Barcelona 2.5 to 2.9) only
+  cells, about UNET level, nearly collapses on NewYork (mean pred 0.5 m).
+  E3 rho looks high (Barcelona 2.5 to 2.9) only
   because its E1 is weak; E3 RMSE stays above DAV2 everywhere.
 
 - Report draft: report/main.tex (IEEE, 7 pages), plan in
