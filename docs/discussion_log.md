@@ -125,3 +125,27 @@ One-line verdict per point, in order. Add new points at the bottom.
     account; upload only after an explicit go. DFC2023 terms also require
     citing Huang et al. 2022 (UBC) and the DataPort entry, plus an
     Acknowledgement section (added to report/draft.tex).
+
+16. Report review, Introduction: gamma and rho had no formula there.
+    Verdict: formulas stay in Section IV-E (Eqs. 1 and 2); the Introduction
+    names the equations and gives their plain meaning (gamma = 1 no loss,
+    rho = 1 gap fully closed).
+
+17. Report review, Introduction: research questions were only implied.
+    Verdict: RQ1 to RQ5 listed in the Introduction; the five Results
+    subsections are tagged RQ1 to RQ5.
+
+18. Report review, Introduction: RQs and contributions. Verdict: keep both;
+    RQs state the questions, contributions state the deliverables and point
+    to the RQs. Added split files, code and weights as contribution 5.
+
+19. Report review, Introduction: result numbers. Verdict: no result numbers
+    in the Introduction; the Protocol S vs L head-only contrast paragraph is
+    dropped (contribution 4 and Section VII carry it, with the model and
+    metric caveats: DAV2 pixel RMSE vs U-Net building-pixel MAE).
+
+20. Report review, RQ3 (LLM weight edits). Verdict: name it weight-space
+    programming (WSP), no citation for the term; lead with what works (New
+    York: 10 of 18 final edits beat the gradient fit, median 14.75 m vs
+    15.45 m, best 14.46 m vs ceiling 14.05 m), then the feedback mechanism,
+    then the limits (disastrous tail, Barcelona never beats the fit).

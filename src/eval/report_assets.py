@@ -117,6 +117,73 @@ def table_gamma(subset="px", name="gamma"):
     (TAB / f"{name}.tex").write_text("\n".join(out) + "\n")
 
 
+def table_gamma_t(subset="bldg", name="gamma_bldg"):
+    """Same numbers as table_gamma, transposed (models as rows, cities as columns) to fit one column."""
+    m = seed_mean(e12(), subset)
+    models = [mo for mo in TRAINED if (m.model == mo).any()]
+    best = {c: np.nanmin([lookup(m, c, mo, "E2") for mo in models]) for c in TARGETS}
+    out = [r"\begin{tabular}{@{}ll" + "r" * len(TARGETS) + "@{}}", r"\toprule",
+           "Model & & " + " & ".join(NAMES[c] for c in TARGETS) + r" \\", r"\midrule"]
+    for i, mo in enumerate(models):
+        if i:
+            out.append(r"\addlinespace")
+        e1 = [lookup(m, c, mo, "E1") for c in TARGETS]
+        e2 = [lookup(m, c, mo, "E2") for c in TARGETS]
+        out.append(f"{mo} & E1 & " + " & ".join(f2(v) for v in e1) + r" \\")
+        out.append(" & E2 & " + " & ".join(f"\\textbf{{{v:.2f}}}" if v == best[c] else f"{v:.2f}"
+                                          for v, c in zip(e2, TARGETS)) + r" \\")
+        out.append(r" & $\gamma$ & " + " & ".join(f2(b / a) for a, b in zip(e1, e2)) + r" \\")
+    out += [r"\addlinespace", "RS3DAda & E2 & " + " & ".join(f2(lookup(m, c, "RS3DAda", "E2")) for c in TARGETS) + r" \\",
+            r"\bottomrule", r"\end{tabular}"]
+    (TAB / f"{name}.tex").write_text("\n".join(out) + "\n")
+
+
+def table_bands_full():
+    """Appendix: pixel RMSE and signed bias per true-height band, every model, city and setting (seed means)."""
+    d = e12()
+    models = [(mo, se) for mo in TRAINED for se in ("E1", "E2")] + [("RS3DAda", "E2")]
+    out = [r"\begin{tabular}{@{}lll" + "rr" * len(BANDS) + "@{}}", r"\toprule",
+           " & & & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{b.replace('>', '$>$').replace('-', ' to ')} m}}" for b in BANDS) + r" \\",
+           " ".join(rf"\cmidrule(lr){{{4 + 2 * i}-{5 + 2 * i}}}" for i in range(len(BANDS))),
+           "City & Model & Set. & " + " & ".join(["RMSE & bias"] * len(BANDS)) + r" \\", r"\midrule"]
+    ms = {b: seed_mean(d, "px", b) for b in BANDS}
+    for i, c in enumerate(TARGETS):
+        if i:
+            out.append(r"\addlinespace")
+        for j, (mo, se) in enumerate(models):
+            cells = []
+            for b in BANDS:
+                r, bi = lookup(ms[b], c, mo, se), lookup(ms[b], c, mo, se, "bias")
+                if np.isnan(r):  # no true heights in this band (San Diego, Brasilia above 30 m)
+                    cells += ["n/a", "n/a"]
+                else:
+                    cells += [f"{r:.1f}", "0.0" if abs(bi) < 0.05 else f"{bi:+.1f}".replace("-", "$-$")]
+            out.append(f"{NAMES[c] if j == 0 else ''} & {mo} & {se} & " + " & ".join(cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "bands_full.tex").write_text("\n".join(out) + "\n")
+
+def table_training():
+    """Appendix: training settings per model. Values as passed by scripts/run_e1e2.sh and scripts/run_e3.sh
+    to src/train.py (defaults from src/train.py where a script passes nothing)."""
+    rows = [
+        ("Initial weights", "ImageNet", "ImageNet", "DAV2", "DA3"),
+        ("Output", "linear", "128 bins", "ReLU", r"lin.\,$\times$10"),
+        ("Extra loss", "none", "chamfer", "none", "none"),
+        ("LR, E1 and E2", "3e-4", "3e-4", "5e-5", "5e-5"),
+        ("Backbone LR", "same", "same", "5e-6", "5e-6"),
+        ("LR, E3", "1e-4", "n/a", "1.7e-5", "1.7e-5"),
+        ("Batch", "8", "8", r"4$\times$2", r"4$\times$2"),
+        ("Steps, E1 and E2", "5000", "5000", "5000", "5000"),
+        ("Steps, E3", "1000", "n/a", "1000", "1000"),
+        ("Warm-up, E1 and E2 / E3", "200/50", "200", "200/50", "200/50"),
+        ("Input size (px)", "512", "512", "518", "518"),
+    ]
+    out = [r"\begin{tabular}{@{}lllll@{}}", r"\toprule", r" & UNET & BINS & DAV2 & DA3 \\", r"\midrule"]
+    out += [" & ".join(r) + r" \\" for r in rows]
+    out += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "training.tex").write_text("\n".join(out) + "\n")
+
+
 def e3_frame():
     d = pd.read_csv("results/e3/cities.csv")
     d = d[(d.subset == "px") & (d.band == "all")]
@@ -283,8 +350,13 @@ def table_settings():
     ]
     out = [r"\begin{tabular}{@{}llL{1.35cm}L{1.3cm}L{0.85cm}L{1.65cm}@{}}", r"\toprule",
            r"P. & Setting & Trains on & Target labels & Target images & Selection data \\", r"\midrule"]
-    for r in rows:
-        out.append(r[0] + r" \\" if r[1] is None else " & ".join(r) + r" \\")
+    for i, r in enumerate(rows):
+        if r[1] is None:  # group heading: space above (except the first), bold
+            if i:
+                out.append(r"\addlinespace")
+            out.append(r[0].replace(r"\emph{", r"\textbf{") + r" \\")
+        else:
+            out.append(" & ".join(r) + r" \\")
     out += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "settings.tex").write_text("\n".join(out) + "\n")
 
@@ -342,13 +414,8 @@ def table_output():
     row("Scale and offset", lambda c: cells([base[c][d]["affine"]["px|all"]["rmse"] for d in ("d0", "d1", "d2")], c))
     row("Gradient fit", lambda c: cells([base[c][d]["head_fit"]["px|all"]["rmse"] for d in ("d0", "d1", "d2")], c))
     for cond in ("A", "B"):
-        for k, name in ((-1, "final"), (0, "first edit")):
-            row(f"GLM {cond}, {name}, mean", lambda c: cells(glm_vals(c, cond, k), c))
-            def med(c, cond=cond, k=k):
-                v = glm_vals(c, cond, k)
-                E2 = ceil[c]["E2"]["px|all"]["rmse"]
-                return [f"{st.median(v):.2f}", f"{sum(x > E2 for x in v)}/{len(v)}"]
-            row(r"\quad median; worse than E2", med)
+        row(f"WSP (GLM) {cond}, mean", lambda c, cond=cond: cells(glm_vals(c, cond, -1), c))
+        row(f"WSP (GLM) {cond}, median", lambda c, cond=cond: cells([st.median(glm_vals(c, cond, -1))], c))
     row("E3, whole network", lambda c: cells(e3[(e3.city == c) & (e3.model == "DAV2") & (e3.tiles == 10)]["rmse"].tolist(), c))
     out.append(r"\midrule")
     row("Ceiling (diagnostic)", lambda c: cells([ceil[c]["ceiling_head"]["px|all"]["rmse"]], c))
@@ -413,12 +480,41 @@ def fig_grid():
     plt.close(fig)
 
 
+def fig_wsp():
+    """WSP test error over the three edits: median and interquartile range of the nine runs."""
+    R = Path("results/llm_edit")
+    base = json.loads((R / "baselines.json").read_text())
+    ceil = json.loads((R / "ceiling.json").read_text())
+    glm = json.loads((R / "glm-5.3" / "test_scores.json").read_text())
+    col = {"A": "#1baf7a", "B": "#8a5cd6"}
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.8))
+    for ax, c in zip(axes, ["NewYork", "Barcelona"]):
+        for cond in ("A", "B"):
+            runs = np.array([[e["px|all"]["rmse"] for e in v["edits"]] for v in glm.values()
+                             if v["city"] == c and v["condition"] == cond and v["rounds_done"] == 3])
+            q1, med, q3 = np.percentile(runs, [25, 50, 75], axis=0)
+            x = [1, 2, 3]
+            ax.plot(x, med, color=col[cond], marker="o", ms=3, lw=1, label=f"WSP {cond}")
+            ax.fill_between(x, q1, q3, color=col[cond], alpha=0.2, lw=0)
+        fit = st.mean(base[c][d]["head_fit"]["px|all"]["rmse"] for d in ("d0", "d1", "d2"))
+        ax.axhline(ceil[c]["E2"]["px|all"]["rmse"], color="0.3", lw=0.8, ls="--", label="E2")
+        ax.axhline(fit, color="0.3", lw=0.8, ls=":", label="gradient fit")
+        ax.axhline(ceil[c]["ceiling_head"]["px|all"]["rmse"], color="0.3", lw=0.8, ls="-.", label="ceiling")
+        ax.set_title(NAMES[c]); ax.set_xticks([1, 2, 3]); ax.set_xlabel("edit")
+    axes[0].set_ylabel("pixel RMSE (m)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=5, frameon=False, fontsize=6, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    fig.savefig(FIG / "wsp.pdf")
+    plt.close(fig)
+
+
 def main():
     TAB.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
-    table_split(); table_models(); table_gamma("px", "gamma"); table_gamma("bldg", "gamma_bldg"); table_rho()
+    table_split(); table_models(); table_gamma("px", "gamma"); table_gamma_t("bldg", "gamma_bldg"); table_rho()
     fig_split(); fig_gamma(); fig_fewshot(); fig_bands()
-    numbers(); table_settings(); table_protocols(); table_output(); fig_bandshare(); fig_grid()
+    numbers(); table_settings(); table_protocols(); table_output(); fig_bandshare(); fig_grid(); fig_wsp(); table_bands_full(); table_training()
     print("wrote", sorted(p.name for p in TAB.iterdir()), sorted(p.name for p in FIG.iterdir()))
 
 
