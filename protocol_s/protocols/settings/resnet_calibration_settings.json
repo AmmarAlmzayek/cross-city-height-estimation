@@ -1,0 +1,65 @@
+{
+  "stage": "E1_COPENHAGEN_CALIBRATION_ABLATION_V1",
+  "purpose": "Development-only posthoc parameter ablation after frozen D4 results",
+  "source_city": "Berlin",
+  "development_city": "Copenhagen",
+  "source_epoch": 7,
+  "source_settings_sha256": "2700ac439f2542b508e0b1e0f7526b6f7d1c6334b5b363fa9bcd1f24fdf912e3",
+  "geographical_manifest_sha256": "1072833dcedaa8e4d6102f868923b5dfd467ba8fdb219c3793a318bc56f9e628",
+  "b4_grid_settings_sha256": "e458dd8a40efb5635b8a2f77ded3c02f9fba70e0c3b3b95edaa595db9884b50c",
+  "seed_list": [
+    154,
+    271,
+    389,
+    523,
+    701
+  ],
+  "budgets": [
+    1,
+    5,
+    10,
+    25,
+    86
+  ],
+  "shot_manifest_sha256": {
+    "154_1": "46de7ff031c29ad34c5ead3ac5c4817bef13e719034fc8a55422cc612bf69d18",
+    "154_5": "4a21d427518c57be7cdc0f4cbb54cbe4bd8bcfe1a8785f95bd769ef72829170d",
+    "154_10": "56a26733988e4c7165ef43050325fbef657073564213a09a890ca17f6e8f6882",
+    "154_25": "45bf397524a09f15b9b23f25d5f9c5ef5975ca4f0e7041529413db64ee226044",
+    "271_1": "24e93c7350ccdbcd5bd50e88b689552b73aad1877a6ef2a32e336b0d501a847b",
+    "271_5": "03bae6378f128d814b6f415729ff83f9cbd1f65a51274bd016d48057d5dfe090",
+    "271_10": "78f756e0d3098b76125aa400acf44d441fff29652aee6aee95fd1350dfe32bb4",
+    "271_25": "40dd7c67bbdd6c9173cb4a7716a5d6b7ecc25f4b9a715f6095c538d79e49e332",
+    "389_1": "aa973f89aa08c755baffd3a34f93b172bf01ac8dfd56105694759f53288ef25f",
+    "389_5": "e80cbe8aff7d4837b092edbe36345bb5b2f92804f1561f8584498393421c770f",
+    "389_10": "d55d157993d26c216b38660e9225f2a5b6f3a0fea7fac9d74486ecd9e4166df6",
+    "389_25": "10f9fc3e7c5eed1706785baafc30848eeed1d2c7b448fdc21d46cb4774ff1bd9",
+    "523_1": "cf4cc5e1d70e5fd910ab387c5e482ea0ff7615a959cf3bef159540cc506ff820",
+    "523_5": "c5a8b051e3af1c57a5dbed8724d8cad8ac4e2c6c56985522e563e946cc1b21dd",
+    "523_10": "74e32a5add6031501ebf9469cbd1d707e793b086ab04c79be44450824face4fc",
+    "523_25": "734a69a91d46d96fd82c55cd26c1ac043b10bb4cafa22120c03684f4a1812533",
+    "701_1": "c4e5c29eb43f8151afcaf0a1a66d15e15dc967714a4dd2745dd6ebc472a17a82",
+    "701_5": "1bd8b35f2344e9525d304403cc5b666412e97b5aef97e8b860c4602e911093fd",
+    "701_10": "4f552695794a3adeddc2e8ece9e60b7445ce7188e44d28b15c3439e35fbcdf77",
+    "701_25": "79f7af0065bd09cd80c04d9ba22cec718c9812e8eebbd3b468c4849a547fe77b"
+  },
+  "sample_rule": "For each (image,seed), choose up to 10000 valid building pixels with the original B4 per-file SHA salt",
+  "positive_reference_mask": "COCO building and finite positive nDSM",
+  "calibration_methods": [
+    "huber_bias_1p",
+    "huber_gain_1p",
+    "huber_affine_2p"
+  ],
+  "reused_methods": [
+    "source_median_residual_offset",
+    "height_head_only_200_updates"
+  ],
+  "fit": "Huber delta 2m /4 using sampled labeled adaptation pixels, with nonnegative output clamp",
+  "fit_optimizer": "L-BFGS-B, analytical gradient, train-subset-only multi-start",
+  "inference": "max(0, a*source_height+b), same frozen segmentation threshold 0.50",
+  "scoring": "B4-style raw height MAE/RMSE/bias, gated building/scene MAE, equal-image and equal-block",
+  "evaluation_images": 80,
+  "adaptation_images": 86,
+  "checkpoint_selection": "no new neural-network training, no dev_eval used to fit calibration parameters",
+  "final_test": "New York and San Diego frozen: do not touch, tune, evaluate or compare new calibrations there"
+}

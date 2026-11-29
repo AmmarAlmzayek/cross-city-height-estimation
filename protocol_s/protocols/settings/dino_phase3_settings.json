@@ -1,0 +1,35 @@
+{
+  "config_sha256": "3cb6306a8dd2811696edc4f5d4954fb46701c000f4a08940a473c43f3f30c7ac",
+  "config": {
+    "stage": "DINOv3_BERLIN_FROZEN_ENCODER_DUAL_HEAD_SOURCE_V1",
+    "model_id": "timm/vit_small_patch16_dinov3_qkvb.lvd1689m",
+    "model_sha256": "71aedea5ea914657b8fd641beadbd97c012f87e3116d4d081eb143aa520ab53c",
+    "geo_manifest_sha256": "1072833dcedaa8e4d6102f868923b5dfd467ba8fdb219c3793a318bc56f9e628",
+    "berlin_train_images": 395,
+    "berlin_val_images": 118,
+    "resolution": [
+      512,
+      512
+    ],
+    "seed": 154,
+    "batch_size": 2,
+    "learning_rate": 0.00015,
+    "weight_decay": 0.0001,
+    "decoder_parameters": 473938,
+    "backbone_parameters": 21595392,
+    "frozen_backbone": true,
+    "initialization": "new random decoder with seed 154; Phase 2 smoke decoder NOT reused",
+    "optimizer": "AdamW",
+    "gradient_clip_norm": 5.0,
+    "precision": "FP32",
+    "max_epochs": 20,
+    "early_stop_patience": 5,
+    "augmentation": "per-image deterministic rotate90/horizontal flip/vertical flip on full aligned tensors",
+    "loss": "masked Huber(delta=2m)/4 + 0.5*BCEWithLogits",
+    "val_selection": "lowest Berlin validation raw building-height MAE only",
+    "segmentation_threshold": 0.5,
+    "checkpoint_frequency_steps": 50,
+    "no_final_city_access": true,
+    "no_copenhagen_training_or_evaluation": true
+  }
+}

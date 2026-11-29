@@ -1,0 +1,87 @@
+{
+  "status": "FROZEN_GEOGRAPHIC_MANIFESTS_v1",
+  "audit_scope": "DFC2023 Track2 labeled training collection; labels accessed for quality audit only; no models trained on final target labels",
+  "dataset_file": "datasets/DFC2023/track2.zip",
+  "outer_archive_bytes": 4161902788,
+  "source_city": "Berlin",
+  "adaptation_development_city": "Copenhagen",
+  "final_target_cities": [
+    "NewYork",
+    "SanDiego"
+  ],
+  "rgb_only_at_inference": true,
+  "read_restriction": "Do not inspect final test prediction errors or use final test labels for training, calibration, hyperparameter tuning, checkpoint selection, or architecture choices",
+  "geo_buffer_m": 512,
+  "geo_roles": {
+    "Berlin": {
+      "training_or_adaptation_role": "source_train",
+      "evaluation_role": "source_val",
+      "count_a": 395,
+      "count_b": 118,
+      "count_excluded": 53,
+      "minimum_edge_separation_m": 588.0,
+      "crs": "EPSG:32633"
+    },
+    "Copenhagen": {
+      "training_or_adaptation_role": "dev_adapt",
+      "evaluation_role": "dev_eval",
+      "count_a": 86,
+      "count_b": 80,
+      "count_excluded": 50,
+      "minimum_edge_separation_m": 588.0,
+      "crs": "EPSG:32633"
+    },
+    "NewYork": {
+      "training_or_adaptation_role": "final_adapt",
+      "evaluation_role": "final_test",
+      "count_a": 36,
+      "count_b": 48,
+      "count_excluded": 24,
+      "minimum_edge_separation_m": 624.0,
+      "crs": "EPSG:32618"
+    },
+    "SanDiego": {
+      "training_or_adaptation_role": "final_adapt",
+      "evaluation_role": "final_test",
+      "count_a": 36,
+      "count_b": 72,
+      "count_excluded": 0,
+      "minimum_edge_separation_m": 535.0,
+      "crs": "EPSG:32611"
+    }
+  },
+  "fewshot_seeds": [
+    154,
+    271,
+    389,
+    523,
+    701
+  ],
+  "fewshot_budgets_in_labeled_512px_patches": [
+    1,
+    5,
+    10,
+    25
+  ],
+  "shot_selection": "Nested greedy maximum additional geospatial area. Start is seeded-random among adaptation patches; ties broken by seeded RNG. No evaluation labels used.",
+  "patch_size_pixels": [
+    512,
+    512
+  ],
+  "ground_resolution_m_per_pixel": 0.5,
+  "height_supervision_primary_mask": "rasterized_COCO_building & isfinite(nDSM) & (nDSM>0)",
+  "segmentation_supervision_mask": "rasterized_COCO_building independent of height validity",
+  "height_evaluation_primary_mask": "same COCO&positive finite nDSM condition applied to every model; report valid coverage and excluded zeros",
+  "avoid_height_clamping": "Do not clamp height at 60m; this is visual-only colorbar; tall buildings substantially exceed 60m",
+  "cross_dataset_caveat": "DFC2023 stereo nDSM differs from DFC2019 LiDAR; report results separately and avoid naive absolute MAE ranking across datasets",
+  "related_images": "Overlaps within evaluation groups allowed; use unique-geography-area primary evaluation and geographic block bootstrap where possible",
+  "final_metric_notes": "raw height MAE/RMSE/bias/height-band; segmentation IoU/F1; RGB-only end-to-end MAE; zero-shot vs few-shot delta; simple source-statistic constant",
+  "checksums": {
+    "per_image_quality_csv": "d4810d802329ea38b585f24b8db5b39c7ca13f0c8d640c09abe5e461cab9d93d",
+    "provisional_spatial_roles_csv": "66df2e18affeaf8bd3461c0c25787fa26edc26ae106bc0d0d12c3d3c079c4324",
+    "all_city_roles_csv": "1072833dcedaa8e4d6102f868923b5dfd467ba8fdb219c3793a318bc56f9e628"
+  },
+  "shot_manifest_hashes_sha256": "0fd1814be3b08dfc2fd4197ee5f3fb38d63653d1ddc4cf3f5ed63c5d197beb0d",
+  "manifest_count": 60,
+  "limits": "Visual QC only 12 samples/6 cities; labels show missing height inside plausible footprint roofs. Further label sensitivity evaluation required. Sensor held SV across four cities."
+}

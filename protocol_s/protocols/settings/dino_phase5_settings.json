@@ -1,0 +1,45 @@
+{
+  "config_sha256": "1739bfee5078daad09285f6ebb268ee883e5fded6475455ea34735b60cc8b8c9",
+  "config": {
+    "stage": "DINOv3_COPENHAGEN_MATCHED_10SHOT_HEAD_ONLY_V1",
+    "description": "Post-final Copenhagen development comparison, not independent target test",
+    "source_epoch": 17,
+    "source_config_sha256": "3cb6306a8dd2811696edc4f5d4954fb46701c000f4a08940a473c43f3f30c7ac",
+    "source_weights_sha256": "71aedea5ea914657b8fd641beadbd97c012f87e3116d4d081eb143aa520ab53c",
+    "manifest_sha256": "1072833dcedaa8e4d6102f868923b5dfd467ba8fdb219c3793a318bc56f9e628",
+    "source_validation_selected_checkpoint": true,
+    "seed_list": [
+      154,
+      271,
+      389,
+      523,
+      701
+    ],
+    "budget": 10,
+    "updates": 200,
+    "shot_manifest_sha256": {
+      "154": "56a26733988e4c7165ef43050325fbef657073564213a09a890ca17f6e8f6882",
+      "271": "78f756e0d3098b76125aa400acf44d441fff29652aee6aee95fd1350dfe32bb4",
+      "389": "d55d157993d26c216b38660e9225f2a5b6f3a0fea7fac9d74486ecd9e4166df6",
+      "523": "74e32a5add6031501ebf9469cbd1d707e793b086ab04c79be44450824face4fc",
+      "701": "4f552695794a3adeddc2e8ece9e60b7445ce7188e44d28b15c3439e35fbcdf77"
+    },
+    "trainable_parameters": 17,
+    "trained_layer": "height_head only",
+    "frozen": "DINOv3 backbone + shared decoder + RGB skip + segmentation head",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "micro_batch": 2,
+    "precision": "FP32",
+    "gradient_clip_norm": 5.0,
+    "loss": "masked height Huber(delta=2m)/4",
+    "schedule": "same seeded 200-step 2-image cyclic shuffle as archived ResNet B4",
+    "augmentation": "same step-seeded 90degree rotations and horizontal flips as ResNet B4",
+    "checkpoint_every_steps": 25,
+    "checkpoint_policy": "terminal 200-step; NEVER select on Copenhagen dev_eval",
+    "evaluation": "all 80 Copenhagen dev_eval images with fixed 0.5 source segmentation threshold",
+    "minimum_adapt_eval_edge_gap_m": 588.0,
+    "final_city_access": false
+  }
+}

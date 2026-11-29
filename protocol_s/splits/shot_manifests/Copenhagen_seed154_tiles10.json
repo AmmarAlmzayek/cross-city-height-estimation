@@ -1,0 +1,26 @@
+{
+  "dataset": "DFC2023 Track2 labeled training collection",
+  "selection_type": "spatial_coverage_greedy_nested",
+  "source_file": "per_image_quality.csv",
+  "city": "Copenhagen",
+  "seed": 154,
+  "budget_patches": 10,
+  "filename_order": [
+    "SV_Copenhagen_55.6745_12.5345.tif",
+    "SV_Copenhagen_55.6770_12.5343.tif",
+    "SV_Copenhagen_55.6766_12.5855.tif",
+    "SV_Copenhagen_55.6771_12.5412.tif",
+    "SV_Copenhagen_55.6786_12.5459.tif",
+    "SV_Copenhagen_55.6711_12.5634.tif",
+    "SV_Copenhagen_55.6762_12.5631.tif",
+    "SV_Copenhagen_55.6723_12.5540.tif",
+    "SV_Copenhagen_55.6710_12.5590.tif",
+    "SV_Copenhagen_55.6791_12.5829.tif"
+  ],
+  "coverage_unique_km2": 0.65536,
+  "coverage_nominal_km2": 0.65536,
+  "coverage_redundancy_ratio": 1.0,
+  "greedy_disjoint_selected_count": 10,
+  "selected_footprint_positive_pixels": 681126,
+  "label_use": "Only these training/adaptation patch labels may be used in a few-shot run; never holdout eval labels"
+}

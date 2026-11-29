@@ -126,6 +126,10 @@ Read these before doing anything substantive:
   weights in data/weights/, saved predictions in data/preds/).
 - configs/: split files and run configs go here (configs/splits/ planned).
 - Local Python: .venv (uv); Jupyter kernel "Python (cross-city-height)".
+- protocol_s/: Protocol S (Berlin source, sealed New York and San Diego
+  tests) as shared from Colab: notebooks with outputs, Phase A scripts,
+  frozen splits and few-shot lists, protocol notes, CHECKSUMS.csv. Not
+  runnable here (needs the team Drive); never rerun its final evaluation.
 
 ## Results so far
 
@@ -189,8 +193,9 @@ Read these before doing anything substantive:
   barely on the final. Even the ceiling leaves NewYork towers about 19 m
   low. Manual Claude chat runs are kept but not reported.
 
-- Report draft: report/main.tex (IEEE, 7 pages), plan in
-  docs/report_plan.md, tables and figures from src/eval/report_assets.py.
+- Report: submitted 2026-11-29. The LaTeX source now lives outside the repo
+  (report/ is gitignored); src/eval/report_assets.py still writes its tables
+  and figures to report/tables and report/figures.
 
 ## The project
 

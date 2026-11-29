@@ -1,0 +1,17 @@
+{
+  "dataset": "DFC2023 Track2 labeled training collection",
+  "selection_type": "spatial_coverage_greedy_nested",
+  "source_file": "per_image_quality.csv",
+  "city": "SanDiego",
+  "seed": 701,
+  "budget_patches": 1,
+  "filename_order": [
+    "SV_SanDiego_32.7112_-117.2456.tif"
+  ],
+  "coverage_unique_km2": 0.065536,
+  "coverage_nominal_km2": 0.065536,
+  "coverage_redundancy_ratio": 1.0,
+  "greedy_disjoint_selected_count": 1,
+  "selected_footprint_positive_pixels": 21467,
+  "label_use": "Only these training/adaptation patch labels may be used in a few-shot run; never holdout eval labels"
+}

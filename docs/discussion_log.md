@@ -149,3 +149,9 @@ One-line verdict per point, in order. Add new points at the bottom.
     York: 10 of 18 final edits beat the gradient fit, median 14.75 m vs
     15.45 m, best 14.46 m vs ceiling 14.05 m), then the feedback mechanism,
     then the limits (disastrous tail, Barcelona never beats the fit).
+
+21. Protocol S code in the repo. Verdict: added as protocol_s/ (notebooks
+    with outputs, Phase A scripts, frozen splits, protocol notes), without
+    the duplicate code exports, the inner zip or the Google Drive links;
+    one README covers both protocols. Its result JSONs are not in the
+    bundle yet.
