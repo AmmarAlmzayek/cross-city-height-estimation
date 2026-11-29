@@ -44,6 +44,13 @@ def spread(xs):
     return f"{fmt(st.mean(xs))} (median {fmt(st.median(xs))}, {fmt(min(xs))} to {fmt(max(xs))})"
 
 
+def rhos(xs, rho) -> str:
+    """rho of the mean and of the median RMSE (rho is linear in RMSE, so these equal mean and median rho)."""
+    if len(xs) == 1:
+        return fmt(rho(xs[0]))
+    return f"mean {fmt(rho(st.mean(xs)))}, median {fmt(rho(st.median(xs)))}"
+
+
 def main() -> None:
     ceil = json.loads((R / "ceiling.json").read_text())
     base = json.loads((R / "baselines.json").read_text())
@@ -62,8 +69,8 @@ def main() -> None:
         e3d = e3(c)
         md += [f"## {c}", "", "| Row | Test RMSE | rho |", "|---|---|---|",
                f"| E2, no edit | {fmt(E2)} | 0 |",
-               f"| Scale and offset (2 numbers), 3 draws | {spread(aff)} | {fmt(rho(st.mean(aff)))} |",
-               f"| Gradient fit (33 weights), 3 draws | {spread(head)} | {fmt(rho(st.mean(head)))} |"]
+               f"| Scale and offset (2 numbers), 3 draws | {spread(aff)} | {rhos(aff, rho)} |",
+               f"| Gradient fit (33 weights), 3 draws | {spread(head)} | {rhos(head, rho)} |"]
         for m, label in MODELS.items():
             if m not in scores:
                 continue
@@ -73,9 +80,9 @@ def main() -> None:
                     continue
                 fin = [v["edits"][-1]["px|all"]["rmse"] for v in runs]
                 one = [v["edits"][0]["px|all"]["rmse"] for v in runs]
-                md.append(f"| {label}, cond {cond}, final, {len(runs)} runs | {spread(fin)} | {fmt(rho(st.median(fin)))} (median) |")
-                md.append(f"| {label}, cond {cond}, one-shot, {len(runs)} runs | {spread(one)} | {fmt(rho(st.median(one)))} (median) |")
-        md += [f"| E3, whole network, 10 tiles, 3 draws | {spread(list(e3d.values()))} | {fmt(rho(st.mean(e3d.values())))} |",
+                md.append(f"| {label}, cond {cond}, final, {len(runs)} runs | {spread(fin)} | {rhos(fin, rho)}; {sum(x > E2 for x in fin)} of {len(fin)} worse than E2 |")
+                md.append(f"| {label}, cond {cond}, one-shot, {len(runs)} runs | {spread(one)} | {rhos(one, rho)}; {sum(x > E2 for x in one)} of {len(one)} worse than E2 |")
+        md += [f"| E3, whole network, 10 tiles, 3 draws | {spread(list(e3d.values()))} | {rhos(list(e3d.values()), rho)} |",
                f"| Ceiling (33 weights fitted on test; diagnostic) | {fmt(ceil[c]['ceiling_head']['px|all']['rmse'])} | "
                f"{fmt(rho(ceil[c]['ceiling_head']['px|all']['rmse']))} |",
                f"| E1, trained locally | {fmt(E1)} | 1 |", ""]
