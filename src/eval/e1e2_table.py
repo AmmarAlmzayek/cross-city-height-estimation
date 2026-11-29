@@ -73,7 +73,7 @@ def main() -> None:
                     long_rows.append({"city": city, "model": "RS3DAda" if model == "RS3D" else model,
                                       "setting": exp or "E2 (zero-shot)", "seed": seed, "test_tiles": len(rows),
                                       "subset": subset, "band": band,
-                                      **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()}})
+                                      **{k: (round(v, 6) if isinstance(v, float) else v) for k, v in s.items()}})
     with (RES / "cities.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(long_rows[0]))
         w.writeheader()

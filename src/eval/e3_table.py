@@ -59,7 +59,7 @@ def main() -> None:
                     for i, d in enumerate(draws):
                         for band in BANDS:
                             long_rows.append({"city": city, "model": model, "tiles": n, "draw": i, "subset": subset,
-                                              "band": band, **{k: round(v, 3) for k, v in d[(subset, band)].items()}})
+                                              "band": band, **{k: round(v, 6) for k, v in d[(subset, band)].items()}})
                     cells = []
                     for band in BANDS:
                         b1 = st.mean(e[(subset, band)]["bias"] for e in e1s)
