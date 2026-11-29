@@ -11,7 +11,7 @@ is that the field lacks a comparable cross-city evaluation.
 The model input is RGB only. The label is an nDSM: the height of every
 pixel above the ground, in metres.
 
-## Survey and report
+## Survey, report and weights
 
 - **Survey:** [Cross-City Generalization and Transfer Learning for
   Building-Height Estimation from Optical Remote-Sensing Imagery: A
@@ -19,6 +19,12 @@ pixel above the ground, in metres.
 - **Report:** [How Well Does Single-Image Building-Height Estimation
   Transfer Across Cities? Two Protocols on DFC2023](docs/report.pdf). The
   final course report on the experiments in this repo.
+- **Trained weights:** the four Protocol L source models on Hugging Face:
+  [UNET](https://huggingface.co/AmmarAlmzayek/dfc2023-crosscity-unet-e2s0),
+  [BINS](https://huggingface.co/AmmarAlmzayek/dfc2023-crosscity-bins-e2s0),
+  [DAV2](https://huggingface.co/AmmarAlmzayek/dfc2023-crosscity-dav2-e2s0),
+  [DA3](https://huggingface.co/AmmarAlmzayek/dfc2023-crosscity-da3-e2s0)
+  (details under Protocol L, Models).
 
 The repo holds two transfer protocols on the same dataset:
 
