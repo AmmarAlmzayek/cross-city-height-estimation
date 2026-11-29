@@ -100,7 +100,7 @@ One-line verdict per point, in order. Add new points at the bottom.
     misstate the history and undersell its sealed test. Not an experiment
     section: its numbers share no protocol with ours and would invite
     ranking. Present it as a parallel study with its own protocol (short
-    section after Results, credited to the teammate); it becomes a real
+    section after Results); it becomes a real
     experiment row only if its Berlin checkpoint is scored on our test halves.
 
 13. Narrate the Atlas as a pilot anyway? Verdict: no claim that it shaped
@@ -108,7 +108,7 @@ One-line verdict per point, in order. Add new points at the bottom.
     give it equal billing as one of two team studies: Study A (Atlas,
     single-source Berlin, sealed New York and San Diego test, head-only
     adaptation) and Study B (leave-city-out benchmark), its own section of
-    about 0.6 page, the teammate as co-author, and a contributions note.
+    about 0.6 page.
 
 14. Two-studies layout reads as uncoordinated work. Verdict: one project,
     two protocols on the same data, results organised by research question
