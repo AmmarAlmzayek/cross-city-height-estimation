@@ -193,6 +193,8 @@ Read these before doing anything substantive:
   barely on the final. Even the ceiling leaves NewYork towers about 19 m
   low. Manual Claude chat runs are kept but not reported.
 
+- Weights: the four seed-0 E2 models are public on Hugging Face as
+  AmmarAlmzayek/dfc2023-crosscity-{unet,bins,dav2,da3}-e2s0 (linked in README).
 - Report: submitted 2026-11-29. The LaTeX source now lives outside the repo
   (report/ is gitignored); src/eval/report_assets.py still writes its tables
   and figures to report/tables and report/figures.

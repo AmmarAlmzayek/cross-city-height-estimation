@@ -75,6 +75,14 @@ and 90 degree rotations, fp16. The last checkpoint is scored; no target
 data is used to choose anything. 2 seeds for E1 and E2. 102 trained models
 in total.
 
+Trained weights: the four seed-0 E2 source models (trained on the six
+source cities only) are on Hugging Face, each with a model card, its
+`config.json` and the target-city results:
+[UNET](https://huggingface.co/AmmarAlmzayek/dfc2023-crosscity-unet-e2s0),
+[BINS](https://huggingface.co/AmmarAlmzayek/dfc2023-crosscity-bins-e2s0),
+[DAV2](https://huggingface.co/AmmarAlmzayek/dfc2023-crosscity-dav2-e2s0) (CC-BY-NC-4.0, from Depth Anything V2 Base),
+[DA3](https://huggingface.co/AmmarAlmzayek/dfc2023-crosscity-da3-e2s0) (Apache 2.0).
+
 ### Results
 
 Pixel RMSE in metres on the target test halves, E1 / E2 / gamma, mean of 2
