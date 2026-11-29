@@ -41,8 +41,11 @@ LLM runs: 3 edits per run (first edit, then two revisions after seeing the
 new errors on the same 10 tiles). The final (third) edit is the one tested;
 edit 1 gives the one-shot result. 3 independent tries per draw. Per city:
 3 draws x 3 tries x 2 conditions = 18 runs. All prompts and replies logged.
-Model: z.ai `glm-5.3` (reasoning_effort high, JSON mode) for the first round; Claude
-Opus 5.5 (`claude-opus-5-5`) planned as a rerun with the same code (`--backend anthropic`).
+Model: z.ai `glm-5.3` (JSON mode, reasoning_effort low: high spent 32k and 64k
+tokens without answering, see results/llm_edit/glm-5.3/failed/).
+Decided 2026-11-29: the report uses glm-5.3 only. The manual chat-app runs
+(Claude Opus 5.5, GPT-6 astra) are kept in results/llm_edit/ but are not
+reported (one run per city, different interface and settings).
 Runs on the Mac (key stays local); test scoring on the server (`score_llm.py`).
 
 ## Metrics and decision rules (fixed before running)

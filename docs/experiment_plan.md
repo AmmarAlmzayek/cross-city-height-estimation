@@ -23,7 +23,7 @@ Concretely, on DFC2023 Track 2 (one label process, 11 cities):
   0.16 m of the best height network. We take its QUESTION: does that parity
   survive a change of city? We take its model families and its Depth
   Anything V2 setup (Base, fine-tuned). We do not compare to its numbers.
-- THE Benchmark (Xiong et al., arXiv 2112.14985): synthetic GTAH pretraining,
+- THE Benchmark (Xiong et al., TGRS 2023, survey ref. [4]): synthetic GTAH pretraining,
   zero-shot and 1%/5% few-shot on five real targets. We take its
   zero-shot plus few-shot PROTOCOL, but with fixed tile counts and repeated
   random draws, because 1% of a DFC2023 city is about one tile.
@@ -54,8 +54,10 @@ Delhi mix two sensors (Gaofen-2 0.8 m, SuperView-1 0.5 m); New Delhi max
   with a buffer of at least one tile (256 m) between halves (tile centres
   from the filename lat/lon). Every result for a target city is scored on
   the SAME test half.
-- Source training uses a small validation subset of source tiles for early
-  stopping; no target tiles are used for model selection.
+- Source training logs a small validation subset of source tiles for
+  monitoring only. There is no early stopping: every run uses a fixed step
+  budget and the last checkpoint is the one scored (src/train.py). No target
+  tiles are used for model selection.
 
 ## Models (all trained by us with the same recipe unless noted)
 
@@ -67,7 +69,7 @@ Delhi mix two sensors (Gaofen-2 0.8 m, SuperView-1 0.5 m); New Delhi max
 | RS3D | RS3DAda (SynRS3D), released weights, zero-shot only | T2+T3 | Already run on all tiles; re-score on the test halves |
 
 Training recipe (same for UNET, BINS, DAV2): fp16 mixed precision (the GPU
-has no fast bf16 or TF32), AdamW, fixed epoch budget, L1 or scale-invariant
+has no fast bf16 or TF32), AdamW, fixed step budget (last checkpoint scored), L1 or scale-invariant
 loss on raw heights (no log: nDSM is mostly zero). At least 2 seeds for
 source models.
 

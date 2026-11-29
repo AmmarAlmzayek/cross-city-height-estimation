@@ -80,3 +80,48 @@ One-line verdict per point, in order. Add new points at the bottom.
     RMSE): different adaptation (head-only vs full), source (Berlin vs six
     cities) and metric. Worth borrowing: the 2-parameter affine calibration
     as a cheap E3 baseline. Team must pick one main protocol for the report.
+
+## 2026-11-29: report
+
+11. How to combine the teammate's Experiment Atlas with our benchmark.
+    Verdict: one main protocol (ours: 6 sources, 5 targets, E1 so gamma and
+    rho exist); the Atlas enters as a protocol-sensitivity case in the
+    Discussion (same New York question, different source, model, adaptation
+    and metric, opposite few-shot direction), shown as within-protocol
+    before/after changes, never as scores side by side with ours. Its
+    Copenhagen result (2-parameter affine beats 17-parameter head) is cited
+    as agreeing with our cheap-calibration baseline. The only way to put
+    numbers on one scale is to run its frozen Berlin checkpoints on our
+    target test halves with our evaluator; optional, only if done today.
+
+12. Call the Atlas a "pilot study" or a separate experiment? Verdict:
+    neither. Not a pilot: it ran in parallel (dated 26 Nov, after our plan of
+    24 Nov) and only the affine baseline was borrowed, so "pilot" would
+    misstate the history and undersell its sealed test. Not an experiment
+    section: its numbers share no protocol with ours and would invite
+    ranking. Present it as a parallel study with its own protocol (short
+    section after Results, credited to the teammate); it becomes a real
+    experiment row only if its Berlin checkpoint is scored on our test halves.
+
+13. Narrate the Atlas as a pilot anyway? Verdict: no claim that it shaped
+    the benchmark design (only the affine baseline came from it). Instead
+    give it equal billing as one of two team studies: Study A (Atlas,
+    single-source Berlin, sealed New York and San Diego test, head-only
+    adaptation) and Study B (leave-city-out benchmark), its own section of
+    about 0.6 page, the teammate as co-author, and a contributions note.
+
+14. Two-studies layout reads as uncoordinated work. Verdict: one project,
+    two protocols on the same data, results organised by research question
+    (gap, few-shot, where the error sits, backbone), each question answered
+    under both protocols in labelled paragraphs, directions compared, scores
+    never pooled. Common ground stated up front (DFC2023, New York and San
+    Diego targets, RGB only, fixed label budgets with repeats, frozen splits,
+    no target data for selection). No claim that one protocol shaped the other.
+
+15. Releasing trained weights. Verdict: Hugging Face, the four seed-0 E2
+    source models (UNET, BINS, DAV2, DA3, about 950 MB); each keeps its base
+    model's license (DAV2 CC-BY-NC-4.0, DA3 Base Apache 2.0, UNET/BINS from
+    ImageNet ResNet-34). Weights only, no DFC2023 data. Ammar creates the
+    account; upload only after an explicit go. DFC2023 terms also require
+    citing Huang et al. 2022 (UBC) and the DataPort entry, plus an
+    Acknowledgement section (added to report/draft.tex).
