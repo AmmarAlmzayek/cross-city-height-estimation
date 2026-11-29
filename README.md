@@ -11,6 +11,15 @@ is that the field lacks a comparable cross-city evaluation.
 The model input is RGB only. The label is an nDSM: the height of every
 pixel above the ground, in metres.
 
+## Survey and report
+
+- **Survey:** [Cross-City Generalization and Transfer Learning for
+  Building-Height Estimation from Optical Remote-Sensing Imagery: A
+  Survey](docs/survey.pdf). Reviews 58 papers and motivates this project.
+- **Report:** [How Well Does Single-Image Building-Height Estimation
+  Transfer Across Cities? Two Protocols on DFC2023](docs/report.pdf). The
+  final course report on the experiments in this repo.
+
 The repo holds two transfer protocols on the same dataset:
 
 | | Protocol L (leave-city-out) | Protocol S (single source, sealed test) |
@@ -237,7 +246,7 @@ scripts/            batch runners for E1/E2, E3 and DA3; notebook 03 generator
 results/            per-tile error sums, summaries, training logs
 notebooks/          GPU check, data viewer, RS3DAda results, experiments overview
 protocol_s/         Protocol S code, frozen splits and notes (see above)
-docs/               experiment plan, dataset notes, discussion log
+docs/               survey and report PDFs, experiment plan, dataset notes, discussion log
 ```
 
 ## Credits
