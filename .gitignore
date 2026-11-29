@@ -233,8 +233,5 @@ __marimo__/
 runs/
 logs/
 
-# survey PDF is joint work, kept local
-docs/survey.pdf
-
 # Report lives outside the repository
 report/
