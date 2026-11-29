@@ -114,10 +114,12 @@ days of GPU time in total.
 
 ## Optional stretch (only after the above)
 
-LLM weight editing of the output head to fix tall-building underestimation
-(analogue of experiment 4 in rikiyat.github.io/blog/weight-space-programming),
-with a gradient-recalibration control under the same information. Counts as
-target-label adaptation if target labels are used.
+LLM weight editing of the output head (analogue of experiment 4 in
+rikiyat.github.io/blog/weight-space-programming), with a gradient-recalibration
+control under the same information. Goal changed on 2026-11-28 from tall
+buildings to the same goal as E3 (lowest overall error); bands analysed
+afterwards. Counts as target-label adaptation (the 10 E3 tiles). Full design
+in docs/llm_edit_plan.md.
 
 ## Status
 
@@ -133,3 +135,4 @@ target-label adaptation if target labels are used.
 | Report | Draft in report/main.tex |
 | E3 | UNET and DAV2 done, 3 targets x n 10/25 x 3 draws, rho in results/e3/summary.md |
 | E4 | UNET, DAV2, BINS and RS3D bands, BINS out-of-range share, in results/e1e2/summary.md |
+| LLM edit (stretch) | Done: glm-5.3, NewYork and Barcelona, 36 runs, ceiling and baselines (results/llm_edit/summary.md, notebook 03 section 8) |

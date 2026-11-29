@@ -176,6 +176,19 @@ Read these before doing anything substantive:
   E3 rho looks high (Barcelona 2.5 to 2.9) only
   because its E1 is weak; E3 RMSE stays above DAV2 everywhere.
 
+- LLM edit (stretch, docs/llm_edit_plan.md, results/llm_edit/summary.md,
+  notebook 03 section 8): glm-5.3 rewrites the last layer (33 numbers) of
+  DAV2 E2 seed 0 from the stats of the 10 E3 tiles, 3 edits per run, final
+  edit tested once; 36 runs (2 cities x 3 draws x 3 tries x conditions A
+  band errors / B overall only). Median final test pixel RMSE: NewYork
+  A 14.75 / B 15.04 (E2 18.08, gradient fit 15.45, E3 13.36, ceiling
+  14.05), Barcelona A 8.49 / B 8.85 (E2 8.67, gradient fit 7.32, E3 6.89).
+  NewYork works (10 of 18 beat the gradient fit), Barcelona does not (0 of
+  18). One-shot edits are mostly worse than E2 and some runs blow up (worst
+  149 m), so the feedback rounds do the work. A beats B on the first edit,
+  barely on the final. Even the ceiling leaves NewYork towers about 19 m
+  low. Manual Claude chat runs are kept but not reported.
+
 - Report draft: report/main.tex (IEEE, 7 pages), plan in
   docs/report_plan.md, tables and figures from src/eval/report_assets.py.
 
@@ -203,8 +216,8 @@ of city.
 
 Follow the order in docs/experiment_plan.md and update its status table as
 items finish. Split files, model code and E1/E2 for UNET,
-DAV2 and BINS and E3 few-shot are done; the agreed core plan is complete.
-Remaining: write-up, and optionally the stretch items. Consider a contrast
+DAV2 and BINS and E3 few-shot are done; the agreed core plan is complete,
+and so is the LLM-edit stretch item. Remaining: write-up. Optional: a contrast
 normalisation or colour augmentation check for the NewYork collapse, applied
 to every model alike.
 
